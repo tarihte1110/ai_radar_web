@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "generatedAt": "2027-01-01T15:24:32.083Z",
+  "generatedAt": "2027-01-01T15:51:03.331Z",
   "items": [
     {
       "id": "3c8da843a2a4",
@@ -9,37 +9,516 @@
       "source": "Simon Willison",
       "author": null,
       "published": "2026-12-31T23:33:36.000Z",
+      "category": "Sektör",
+      "topic": "büyük modeller",
+      "titleTr": "SpaceX Super Intelligence'tan Grok 5 ve River'dan River-1-Base Duyurusu",
+      "summaryTr": "Simon Willison'ın aktardığına göre 2026'nın son gününde Grok 5 ve River-1-Base olmak üzere iki yeni model duyuruldu. SpaceX Super Intelligence tarafından geliştirilen Grok 5, 1,8 trilyon parametreli bir looped transformer modeli olup 100 trilyon token ile eğitildi. River girişimi ise xAI kurucu ortaklarından Igor Babuschkin liderliğinde 2,66 trilyon parametreli River-1-Base açık ağırlıklı modelini tanıttı. Her iki laboratuvar da model eğitiminde kullanılan donanım, süre ve güç tüketimi konularında dikkat çekici veriler paylaştı.",
+      "why": "Grok 5 ve River-1-Base, trilyon parametreli modellerin eğitim altyapısı, GPU saatleri ve enerji kullanım verimliliği gibi kapalı tutulan kurumsal mühendislik detaylarının doğrudan paylaşılması açısından kritik bir şeffaflık örneği sunmaktadır.",
+      "details": {
+        "whatsNew": "SpaceXSI (SpaceX Super Intelligence), yeni C++ yazılım altyapısını kullanan ilk model olan Grok 5'i tanıttı; model 220.000 adet NVIDIA GPU üzerinde yalnızca 11 günde eğitildi ve donanım güç verimliliği oranları kamuoyuyla paylaşıldı. Diğer yandan eski xAI kurucu ortağı Igor Babuschkin'in 4 kişilik ekibi, River-1-Base modelini NVIDIA GB300 GPU'lar kullanarak yaklaşık 60 günde uçtan uca eğitmeyi başardı.",
+        "technical": [
+          "Grok 5 mimarisi: Looped transformer",
+          "Grok 5 parametre sayısı: 1,8 trilyon",
+          "Grok 5 eğitim verisi: 100 trilyon token",
+          "Grok 5 altyapısı: Yeni C++ yazılım yığını, 220.000 NVIDIA GPU, 11 gün eğitim süresi",
+          "Grok 5 güç kullanımı: Her GB300 NVL72 kabini 136 kW gücünde; eğitim sırasında medyan kabin nominal gücünün %86'sında çalıştı (sonraki model için %91)",
+          "River-1-Base parametre sayısı: 2,66 trilyon toplam parametre, 52,8 milyar aktif parametre",
+          "River-1-Base bağlam uzunluğu: 1 milyon (1M) token",
+          "River-1-Base eğitim verisi ve hesabı: ~1,38 milyon GB300 GPU saati, 4 kişilik ekip tarafından ~60 günde eğitildi",
+          "River-1-Base dosya boyutu: Hugging Face üzerinde 5,32 TB"
+        ],
+        "results": [
+          "Grok 5 (SpaceX ve Tesla mühendislik benchmark'ları): Tüm halka açık modelleri geride bıraktığı şirket içi testlerde raporlandı.",
+          "Grok 5 (Artificial Analysis): 60 puan alarak Gemini 4 Neon ile eşit, OpenAI ve Anthropic'in en iyi modellerinin hemen arkasında konumlandı; önceki model Grok 4.7'den 25 puan daha yüksek.",
+          "River-1-Base maliyeti: Örnek olarak 5,45 $/saat piyasa kuruyla yaklaşık 7,5 milyon dolar (kararlı hızda ~6 milyon dolar)."
+        ],
+        "usage": "Simon Willison, Grok 5 beta sürümüne Grok Build üzerinden erişim sağladığını belirtmiştir. River-1-Base ise Hugging Face üzerinde açık ağırlık olarak yayımlanmıştır (yazar ileride OpenRouter'a eklenmesini beklemektedir).",
+        "limits": "Grok 5 kapalı kaynaklı bir modeldir. River-1-Base ise açık ağırlıklı lisansa sahip olmakla birlikte, bu modelden türetilen tüm alt modellerin adında 'River' ibaresinin bulunmasını zorunlu tutmaktadır."
+      }
+    },
+    {
+      "id": "d7c31a933606",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "title": "Qwen/Qwen4-35B-A3B",
+      "source": "Hugging Face Trending",
+      "author": "Qwen",
+      "published": "2026-12-03T02:45:46.000Z",
       "category": "Model",
-      "topic": "büyük dil modelleri",
-      "titleTr": "SpaceX Super Intelligence'tan Grok 5 ve 2.66T Parametreli River-1-Base Duyuruldu",
-      "summaryTr": "Yılın son gününde iki farklı laboratuvar büyük modellerini paylaştı. SpaceX Super Intelligence dahili testlere dayalı yeni amiral gemisi Grok 5'i duyururken, River AI ise 2.66 trilyon parametreli açık ağırlıklı modeli River-1-Base'i yayımladı.",
-      "why": "Açık ağırlıklı devasa parametreli bir model ve önde gelen bir laboratuvarın yeni amiral gemisi modeli aynı anda duyuruldu."
+      "topic": "çok modlu llm",
+      "titleTr": "Qwen4-35B-A3B: Hibrit Dikkat ve Ajan Odaklı Açık Ağırlıklı Model",
+      "summaryTr": "Qwen4 serisinin açık modeli Qwen4-35B-A3B, 35 milyar toplam ve token başına 3 milyar aktif parametreye sahip seyrek bir MoE yapısıyla yayımlandı. Model, doğrusal dikkat (Gated DeltaNet) ve seyrek dikkatin hibrit olarak kullanıldığı mimarisi sayesinde yerel olarak 1 milyon tokenlik bağlam penceresini desteklemektedir. Görsel kodlama ve uzun vadeli otonom ajan görevleri için tasarlanan model, n-gram gömmeleri ve çoklu token tahmini (MTP) ile verimliliği artırmaktadır. Model, Apache 2.0 lisansı ile Transformers uyumlu formatta dağıtılmaktadır.",
+      "why": "3 milyar aktif parametre ile 1 milyon token bağlamı işleyebilen hibrit dikkat mimarisi, yerel ve maliyet odaklı ajanik sistemler geliştiren AI mühendisleri için yüksek verimli bir açık kaynak alternatif sunmaktadır.",
+      "details": {
+        "whatsNew": "Model mimarisinde Gated DeltaNet (doğrusal dikkat) ile Qwen Sparse Attention bileşenleri hibritleştirilerek uzun dizilerde önbellek (cache) ayak izi azaltılmış ve yerel 1.048.576 token bağlam desteği sağlanmıştır. İkinci katmanda 10 milyon n-gram gömmesi entegre edilmiş, token başına daha az düşünme adımıyla görevleri tamamlaması için token verimliliği ve 'reasoning_effort' seviyeleri (xhigh, high, low, off) ayrıştırılmıştır.",
+        "technical": [
+          "Mimari: Görüntü kodlayıcılı (vision encoder) Causal Language Model, hibrit doğrusal ve seyrek dikkat MoE",
+          "Parametre sayısı: 35 milyar toplam, 3 milyar aktif; ayrıca 20 milyar n-gram gömme ve 2 milyar Multi-Token Prediction (MTP) katmanı",
+          "Gizli boyut (Hidden Dimension): 2048, Katman sayısı: 40",
+          "Katman dizilimi: 10 × (3 × (Gated DeltaNet → MoE) → 1 × (Qwen Sparse Attention → MoE))",
+          "Gated DeltaNet: 32 V, 16 QK doğrusal dikkat başlığı, kafa boyutu 128",
+          "Qwen Sparse Attention: 16 Q, 2 KV başlığı, 4 sorgu ve 1 paylaşımlı anahtar başlıklı MQA indeksleyici, bütçe 512 blok / 2048 token",
+          "Uzman Yapısı (MoE): 256 uzman (8 yönlendirilen + 1 paylaşımlı aktif), ara boyut 512, 4 dallı Gated Residual",
+          "Bağlam uzunluğu: Yerel 1.048.576 (1M) token",
+          "Girdi/Çıktı sözlüğü: 248.320 dolgulu belirteç boyutu; tiktoken tabanlı Qwen4 Tokenizer"
+        ],
+        "results": [],
+        "usage": "Apache-2.0 lisanslıdır. SGLang, vLLM ve TokenSpeed gibi çıkarım sunucularıyla veya yerel olarak llama.cpp, ollama, unsloth, mlx-vlm ve LiteRT-LM üzerinde çalıştırılabilir. Ayrıca Qwen Cloud üzerinden yönetilen API aracılığıyla veya OpenAI uyumlu Chat Completions API formatıyla çağrılabilir.",
+        "limits": "Tokenizer için `trust_remote_code=True` ve `tiktoken` bağımlılığı gereklidir. Geriye dönük uyumluluk için sağlanan Jinja şablonu, kontrol belirteçlerinin ID seviyesindeki ayrımı nedeniyle referans tokenizer ile farklı token ID'leri üretebilir. Çok adımlı ajan görevlerinde düşünme seviyesini (reasoning_effort) düşürmek, yetersiz analiz ve tekrar denemelere yol açarak gecikmeyi artırabilir."
+      }
     },
     {
-      "id": "84c7dd9ab1ca",
-      "url": "https://arxiv.org/abs/2612.49230",
-      "title": "TokenDSP: Training-Free Prompt Compression via Spectral Residual and Information-Theoretic Analysis of Token Embeddings",
-      "source": "arXiv",
-      "author": "Muhammad Mohsin Khadim, Salman Liaquat, Abeer Nasir Chaudhry",
-      "published": "2027-01-01T05:00:00.000Z",
-      "category": "Makale",
-      "topic": "verimlilik",
-      "titleTr": "TokenDSP: Spektral Artık ile Eğitimsiz Prompt Sıkıştırma",
-      "summaryTr": "LLMLingua-2 gibi denetimli sınıflandırıcılar ek gecikme ve bellek maliyeti getirirken, TokenDSP token gömmelerinin bilgi kuramı ve spektral analiziyle ek eğitime ihtiyaç duymadan prompt sıkıştırmayı hedefliyor. Yöntem, LLM çıkarımında maliyet ve gecikmeyi doğrudan düşürmeyi amaçlıyor.",
-      "why": "Harici bir model veya ek eğitim gerektirmeden LLM girdi maliyetlerini düşüren pratik bir optimizasyon yöntemi sunuyor."
+      "id": "6dd2adaed787",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source": "Hugging Face Trending",
+      "author": "deepseek-ai",
+      "published": "2026-12-12T15:40:56.000Z",
+      "category": "Model",
+      "topic": "llm",
+      "titleTr": "DeepSeek-V4.1-Flash-1214: Paralel Araç Çağrısı ve Gelişmiş Ajan Performansı",
+      "summaryTr": "DeepSeek, V4.1-Flash serisinin yeni sürümü olan DeepSeek-V4.1-Flash-1214 modelini duyurdu. Güncelleme, önceki sürümlerdeki sınırlamaları gidererek paralel araç çağırma (parallel tool calling) özelliğiyle görev tamamlama sürelerini önemli ölçüde kısaltmaktadır. Çok modlu girdileri destekleyen model, 1 milyon tokenlik bağlam penceresine sahiptir. Kodlama ve terminal tabanlı ajan değerlendirmelerinde kendi boyutunun katbekat üzerindeki açık modellerle yarışmaktadır.",
+      "why": "Paralel araç çağırma optimizasyonu ile uzun soluklu ajanik süreçlerde gecikmeyi ve API gidiş-dönüş maliyetlerini düşürmek isteyen mühendisler için güçlü ve MIT lisanslı bir seçenektir.",
+      "details": {
+        "whatsNew": "DeepSeek-V4.1-Flash-1017 sürümüne kıyasla çıktı uzunluğu korunurken paralel araç çağırma desteği eklenmiştir; bu sayede araç çağırma gidiş-dönüşleri ve bekleme süreleri azaltılarak uçtan uca görev bitirme hızı ve başarım/süre Pareto eğrisi belirgin şekilde iyileştirilmiştir.",
+        "technical": [
+          "Mimari: Görüntü ve metin girişli, metin çıkışlı çok modlu dil modeli (image-text-to-text)",
+          "Bağlam uzunluğu: 1.000.000 (1M) token",
+          "Maksimum çıktı belirteci: ≥ 256K tokens",
+          "Önerilen örnekleme parametreleri: Sıcaklık (temperature) 1.0, top_p 1.0",
+          "Altyapı/Araçlar: Rust tabanlı Python bağlamalı 'deepseek-recipe' istem kütüphanesi ve `encoding.py` referans kodlama aracı"
+        ],
+        "results": [
+          "Terminal-Bench 4.1: 61,1 puan (DS-V4.1-Flash-1017: 39,2; Minimax M4: 56,6; Kimi K3.1 Pro: 68,2; GPT 6.2 Sol: 61,5; Claude Opus 5.5: 66,4)",
+          "Terminal-Bench Science 0.1: 46,5 puan (DS-V4.1-Flash-1017: 11,3; Minimax M4: 42,9; Kimi K3.1 Pro: 38,1; GPT 6.2 Sol: 67,1; Claude Opus 5.5: 63,3)",
+          "SWE-sweep: 13,1 puan (DS-V4.1-Flash-1017: 4,9; Minimax M4: 3,9; Kimi K3.1 Pro: 2,9; GPT 6.2 Sol: 11,6; Claude Opus 5.5: 10,1)",
+          "OSWorld V2.1 (çevrimdışı alt küme): 83,3 puan (DS-V4.1-Flash-1017: 74,9; Minimax M4: 80,0; Kimi K3.1 Pro: 79,6; GPT 6.2 Sol: 75,5; Claude Opus 5.5: 87,2)",
+          "THU-ResearchMath: 65,7 puan (DS-V4.1-Flash-1017: 42,7; Minimax M4: 44,3; Kimi K3.1 Pro: 53,9; GPT 6.2 Sol: 86,2; Claude Opus 5.5: 81,3)"
+        ],
+        "usage": "MIT lisansı altında yayımlanmıştır. Ağırlık dönüşümü ve yerel çıkarım için depodaki `inference` rehberi ve Rust tabanlı `deepseek-recipe` kütüphanesi kullanılabilir. Ayrıca chat.deepseek.com üzerinden doğrudan denenebilir.",
+        "limits": "Açık kaynaklı daha büyük modellerle rekabet edebilse de lider kapalı ticari modellerin gerisinde kalmaktadır. Kodlama testleri Claude Code çerçevesinde yapılmıştır."
+      }
     },
     {
-      "id": "ed8be17efa55",
-      "url": "https://arxiv.org/abs/2612.49216",
-      "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
-      "source": "arXiv",
-      "author": "Shih-Hsuan Chiu, Ming-Syan Chen",
-      "published": "2027-01-01T05:00:00.000Z",
+      "id": "5133a256bb64",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "source": "Hugging Face Trending",
+      "author": "mistralai",
+      "published": "2026-12-16T13:29:19.000Z",
+      "category": "Model",
+      "topic": "çok modlu llm",
+      "titleTr": "Mistral 5 Nano (NemoChonk 95B): Tek GPU'da Çalışabilen MoE Modeli",
+      "summaryTr": "Mistral AI ve NVIDIA ortaklığıyla (Nemotron Coalition) geliştirilen Mistral 5 Nano Preview (NemoChonk 95B), toplam 95,2 milyar, aktif 6,7 milyar parametreye sahip çok modlu bir MoE modelidir. Tek bir H100 veya H200 GPU üzerinde sunulabilecek şekilde tasarlanan model, 1 milyon tokenlik bağlam penceresi ve ayarlanabilir düşünme çabası (low, high, max) sunar. Yaklaşık 50 dilde çok dilli işlem yapabilmekte ve görsel girdileri işleyebilmektedir.",
+      "why": "Tek bir kurumsal GPU üzerinde 1M bağlam ve siber güvenlik/kodlama yetenekleri sunması, yüksek hacimli üretim sistemleri için operasyonel maliyeti radikal biçimde düşürür.",
+      "details": {
+        "whatsNew": "NVIDIA ile ortak ön eğitilen ilk Nemotron Coalition modelidir. 95,2B parametreli MoE mimarisinde aktif parametre sayısı 6,7B'ye indirilerek tek bir H100/H200 GPU (FP8) üzerinde çalışabilme imkanı sunulmuş ve 3 belirteçli MTP (Multi-Token Prediction) spekülatif kod çözme desteği entegre edilmiştir.",
+        "technical": [
+          "Mimari: Karışık Uzmanlar (MoE), çok modlu (metin ve görsel girdi, metin çıktı)",
+          "Parametre sayısı: 95,2B toplam, 6,7B aktif",
+          "Bağlam penceresi: 1.048.576 (1M) token",
+          "Hassasiyet: MXFP4",
+          "Belirteçleyici (Tokenizer): n4-v6 (~262k kelime haznesi)",
+          "Desteklenen diller: Türkçe (tr), İngilizce, Fransızca, Almanca, İspanyolca, İtalyanca, Rusça, Çince, Arapça, Japonca ve Korece dahil yaklaşık 50 dil",
+          "Donanım gereksinimi: 1x H100 veya 1x H200 (FP8)"
+        ],
+        "results": [
+          "Artificial Analysis Intelligence Index v5.0.2: 35.6 toplam puan",
+          "AutomationBench-AA: 70.2 puan",
+          "Terminal-Bench 4.1: 32.8 puan",
+          "Terminal-Bench-Science 0.1: 18.1 puan",
+          "CritPt v2 Hard: 40.0 puan",
+          "FrontierCode 2.0-AA: 28.2 puan",
+          "AA-Omniscience v1.1 Non-hallucination: %82.4",
+          "Artificial Analysis Cyber Index v1: 64.4 puan (CWE-Bench-AA: 68.3, DeepsecBench-AA: 41.6, CyberGym-E2E-AA: 83.2)",
+          "Artificial Analysis Coding Agent Index v2.1: 31.1 puan (GLM-5.3-Flash: 36.8)"
+        ],
+        "usage": "Mistral 5 Ecosystem Open-Weight lisansına tabidir. Mistral'in vLLM çatalı (fork) üzerinden FlashMLA SM100 veya Triton sparse-MQA çekirdekleriyle kaynak koddan ya da hazır ikili dosyalarla kurulabilir. `vllm serve` komutuyla OpenAI uyumlu bir API sunucusu olarak çalıştırılır.",
+        "limits": "Tıbbi teşhis, hukuki danışmanlık veya insan incelemesi olmaksızın yüksek riskli kararlar içeren senaryolar için uygun değildir. vLLM referans uygulaması henüz nihai maksimum hız optimizasyonuna sahip değildir."
+      }
+    },
+    {
+      "id": "5249928fe810",
+      "url": "https://huggingface.co/riverai-org/River-1-Base",
+      "title": "riverai-org/River-1-Base",
+      "source": "Hugging Face Trending",
+      "author": "riverai-org",
+      "published": "2026-12-31T02:52:44.000Z",
+      "category": "Model",
+      "topic": "açık ağırlıklı llm",
+      "titleTr": "River-1-Base: 2,66 Trilyon Parametreli Hibrit MoE Temel Modeli",
+      "summaryTr": "River tarafından geliştirilen River-1-Base, 2,66 trilyon toplam parametreye ve belirteç başına 52,8 milyar aktif parametreye sahip devasa bir açık ağırlıklı temel modeldir. 15,42 trilyon token ile eğitilen model, yerel 1.048.576 token bağlam desteğine ve 50,4 kat seyreklik oranına sahiptir. Mimarisi; kayan pencereli yerel dikkat, global izdüşümlü MLA, Engram koşullu bellek ve 4 akışlı dinamik artık bağlantıları bir araya getirir. Ağırlıkları Hugging Face üzerinde yaklaşık 5,32 TB boyutunda safetensors formatında sunulmuştur.",
+      "why": "Engram tablolarının CPU'ya aktarılması ve NVFP4/MXFP8 hibrit kuantizasyon tasarımı, trilyon parametreli modellerin dağıtık donanımlarda nasıl verimli ölçeklenebileceğini gösteren ileri seviye bir mimari örneğidir.",
+      "details": {
+        "whatsNew": "Model, 46 katman yerel SWA ve 16 katman global izdüşümlü MLA'dan oluşan hibrit bir dikkat yapısı ile 4 akışlı DS-mHC (Sinkhorn tabanlı) artık topolojisini kullanır. Ek olarak 1. ve 30. katmanlarda yer alan ve ana belleğe (CPU DRAM) devredilebilen (offload) 469 GB'lık 'Engram' n-gram koşullu bellek tabloları ile parametre verimliliğini artırmaktadır.",
+        "technical": [
+          "Parametre sayısı: 2,66T toplam, 52,8B aktif belirteç başı matmul parametresi (50,4× seyreklik)",
+          "Eğitim verisi: 15,42 trilyon token",
+          "Katmanlar ve Dikkat: Toplam 62 katman; 46 katman yerel SWA (GQA 64 Q, 16 KV başlığı, window=2048) + 16 katman global projected-MLA (latent=512, 64 Q, 32 KV başlığı)",
+          "Artık Topoloji: 4 akışlı DS-mHC (20 iterasyonlu Sinkhorn, simplex pre, softcap 3.0 post)",
+          "Uzman Yapısı (MoE): Latent MoE (latent_dim=4096), 1.536 yönlendirilen uzman (top-16) + 2 paylaşımlı uzman",
+          "Koşullu Bellek (Engram): Katman 1 ve 30'da 4-gram destekli, 8 başlıklı, katman başı ~733,3M satırlı tablolar (SplitMix64 karma fonksiyonlu)",
+          "Bağlam uzunluğu: Yerel 1.048.576 (1M) token, Sözlük boyutu: 128.256",
+          "Hassasiyet ve Biçim: BF16 safetensors (FP32 kontrolcülerle); çıkarımda dinamik NVFP4 ve MXFP8 düşük hassasiyet sözleşmesi desteği"
+        ],
+        "results": [],
+        "usage": "River Open Model License altındadır. 254 safetensors parçasından (5,32 TB) oluşur. PyTorch ve Transformers kütüphaneleriyle `AutoModelForCausalLM` üzerinden `trust_remote_code=True` parametresiyle yüklenebilir. Engram tablolarının (`layers.1.engram` ve `layers.30.engram`) GPU HBM yerine doğrudan ana CPU DRAM'e yerleştirilmesi (`device_map` ile CPU'ya verilmesi) önerilir.",
+        "limits": "Model talimat uyarlamalı (instruct/chat) değil, ham bir temel (base) modeldir; doğrudan doküman/kod tamamlama istemleri ve açık BOS belirteci (128000) gerektirir. 2,66 trilyonluk ölçeği nedeniyle dağıtık sunucuda uzman ve tensör paralelliği şarttır, tek düğümde doğrudan `device_map=\"auto\"` yetersiz kalabilir."
+      }
+    },
+    {
+      "id": "8d83c6f157ba",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "title": "zai-org/GLM-5.4",
+      "source": "Hugging Face Trending",
+      "author": "zai-org",
+      "published": "2026-12-01T12:44:53.000Z",
+      "category": "Model",
+      "topic": "çok modlu llm",
+      "titleTr": "GLM-5.4: Loop Transformer Mimarisiyle Genelleştirilmiş Kodlama",
+      "summaryTr": "GLM-5.4, Loop Transformer mimarisi üzerine kurulan ilk amiral gemisi çok modlu (görsel-metin) model olarak duyuruldu. Model, geliştiricilerine göre 2T-3T parametreli modellerle karşılaştırılabilir bir zeka seviyesine ulaşıyor. Kodlamayı çok daha geniş bir görev yelpazesini çözmek için bir temel haline getiren 'Genelleştirilmiş Kodlama' yaklaşımını başlatmayı hedefliyor. Model yerel dağıtımlar için transformers, vLLM, SGLang ve TokenSpeed gibi popüler çatıları destekliyor.",
+      "why": "Geleneksel Transformer blokları yerine Loop mimarisini benimseyerek 2T-3T parametreli dev modellerin başarımını vadetmesi ve kod üretimini tüm görevlerin merkezine alan ajan yaklaşımı açısından kritik bir mimari adımdır.",
+      "details": {
+        "whatsNew": "Modelin en büyük yeniliği, ilk kez kullanılan Loop Transformer mimarisidir. Ekip bu mimariyle, devasa ölçekteki (2T-3T parametreli) modellerin sunduğu akıl yürütme ve zeka seviyesine ulaşıldığını iddia etmektedir. Ayrıca kodlamayı yalnızca yazılım geliştirme aracı olmaktan çıkarıp genel görevlerin çözümünde çekirdek bir katman haline getiren Genelleştirilmiş Kodlama (Generalized Coding) vizyonunu getirmektedir.",
+        "technical": [
+          "Mimari: Loop Transformer mimarisi, görüntüden metne (image-text-to-text) çok modlu pipeline",
+          "Zeka seviyesi iddiası: 2T-3T parametreli modellerle kıyaslanabilir düzeyde",
+          "Desteklenen Diller: İngilizce (en), Çince (zh)",
+          "Entegrasyon: transformers, SGLang, vLLM, TokenSpeed"
+        ],
+        "results": [],
+        "usage": "Z.ai API Platform üzerinden bulut tabanlı API servisi olarak kullanılabilir. Yerel kurulum için SGLang, vLLM, TokenSpeed ve Transformers kütüphaneleri desteklenmektedir. Lisansı 'other' olarak belirtilmiştir.",
+        "limits": "Modelin tam ağırlık parametre boyutu veya açık donanım gereksinimleri metinde detaylandırılmamıştır."
+      }
+    },
+    {
+      "id": "53dcb33cbd44",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "title": "meta-models/Muse-Glimmer-1.5-30B",
+      "source": "Hugging Face Trending",
+      "author": "meta-models",
+      "published": "2026-12-10T21:32:05.000Z",
+      "category": "Model",
+      "topic": "görsel dil modeli",
+      "titleTr": "Muse Glimmer 1.5: Yerel Dağıtıma Optimize Edilmiş 30B Ajan Modeli",
+      "summaryTr": "Meta Superintelligence Labs, uç birimlerde ve tüketici donanımlarında verimli çalışacak şekilde optimize edilmiş 29.6B parametreli çok modlu modeli Muse Glimmer 1.5'i tanıttı. Model, bünyesinde ~1.8B parametrelik özel bir algı kodlayıcı (ViT-G/14) barındırıyor ve 1M+ token bağlam uzunluğunu destekliyor. Ajan odaklı iş akışları ve kodlama için tasarlanan model, NVFP4 ve INT4 kuantizasyon şemaları ve 'muse-inference' motoru ile geliyor. Çok sayıda otonom ajan ve kodlama testinde kendi sınıfındaki modellere kıyasla yüksek skorlar elde ediyor.",
+      "why": "Tüketici sınıfı donanımlarda çalışabilen, video ve görseli yerel olarak anlayan, 1M bağlam penceresine ve DFlash-2 spekülatif hızlandırmasına sahip son derece optimize bir açık kaynaklı ajan omurgasıdır.",
+      "details": {
+        "whatsNew": "Muse Glimmer 1.0 mimarisine dayanan sürüm, parametre sayısını artırmadan daha güçlü ajan ve kodlama yetenekleri, daha kısa akıl yürütme izleri ve daha özlü araç çağırma dizileri sunuyor. Uzatılmış bağlam eğitimiyle 1M+ token penceresine erişirken, kuantizasyon duyarlı damıtma (QAD), DFlash-2 spekülatif kod çözücüler ve yerel kernel füzyonuna odaklanan 'muse-inference' motoru ile donanım üzerinde yüksek hız sağlıyor.",
+        "technical": [
+          "Toplam Parametre: ~29.6B (Algı kodlayıcı dahil)",
+          "Mimari: Algı kodlayıcılı Dense Causal Transformer; 52 katman, 6656 gizli boyut, SwiGLU FFN (19,968 ara boyut)",
+          "Dikkat Mekanizması: [Local, Local, Local, Global] tekrarlayan örüntü, SWA boyutu 2048, GQA (32 Q / 2 KV kafası, 16:1 oran), Gated Attention",
+          "Pozisyon Kodlama: RoPE (θ = 500,000), yalnızca yerel katmanlarda",
+          "Algı Kodlayıcı: ~1.8B parametreli ViT-G/14, 50 katman, 1536 genişlik, 14 yama boyutu (Görüntü başına maks 4,096 görsel token)",
+          "Bağlam Uzunluğu: 1M+ token",
+          "Kelime Dağarcığı: 202,048 (200,000 BPE + 2,048 özel token)",
+          "Modality: Girdi: Metin + Görsel + Video; Çıktı: Metin",
+          "Kuantizasyon: NVFP4 (NVIDIA Blackwell için) ve Asimetrik INT4 (Apple M5+, x86, AMD için)",
+          "DFlash2 Drafter: ~2.8B parametreli, 5 katmanlı, QAT W4A16 taslak modeli",
+          "Bilgi Kesim Tarihi: 28 Şubat 2026"
+        ],
+        "results": [
+          "Artificial Analysis Intelligence Index v5.0.2: 34 (Muse Glimmer 1.0: 6, Inkling 2 Mini: 20, Qwen 3.8-27B: 20, Qwen4-35B-A3B: 25)",
+          "AA Görev Başına Çıktı Tokenı: 66.2K (Inkling 2 Mini: 151.8K, Qwen4: 205.1K)",
+          "AA-Briefcase v1.1: 1547 Elo",
+          "DeepSWE v1.1 (mini_swe_agent_v2): %74.1 (Glimmer 1.0: %4.4, Qwen4-35B: %63.0)",
+          "FrontierCode-AA 2.0: %26.2",
+          "AutomationBench: %65.0",
+          "OSWorld v2.1: %32.1",
+          "MMMU Pro: 80",
+          "VideoMME v2: %66.0",
+          "Kuantizasyon Doğruluk Kaybı: NVFP4 için ortalama %1.3, INT4 için %2.0"
+        ],
+        "usage": "Apache 2.0 lisanslıdır. 'uv pip install muse-inference', 'muse-inference pull glimmer_1_5' ve 'muse-inference serve' komutlarıyla yerel HTTP sunucusu başlatılabilir. Blackwell mimarisinde NVFP4, Apple M5+ ve diğer GPU/CPU sistemlerinde INT4/INT8 ile hızlandırılır. Önerilen örnekleme: temp=1.0, top_p=0.95, top_k=64; reasoning_effort ayarı desteklenir (varsayılan xhigh).",
+        "limits": "Açık ağırlıklı yapısı nedeniyle ince ayar (fine-tuning) yapıldığında yerleşik güvenlik korkulukları ve reddetme davranışları zayıflayabilir veya devre dışı kalabilir. AA-Omniscience v1.1 testinde -5.9 skoru almıştır."
+      }
+    },
+    {
+      "id": "a165e9e9cd9a",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "title": "TelegramMessenger/TinyASR",
+      "source": "Hugging Face Trending",
+      "author": "TelegramMessenger",
+      "published": "2026-12-17T03:48:21.000Z",
+      "category": "Model",
+      "topic": "ses tanıma",
+      "titleTr": "TinyASR: Cihaz Üstü Kullanım İçin 30 MB Boyutunda INT4 Konuşma Tanıma",
+      "summaryTr": "Telegram Messenger ekibi tarafından paylaşılan TinyASR, 75 dilde çalışan ultra hafif bir konuşma tanıma (ASR) kütüphanesidir. INT4 olarak kuantize edilmiş Zipformer modelleriyle sunulan sistem, model başına yalnızca ~30-38 MiB indirme boyutuna ve RAM'de yaklaşık 100 MiB ayak izine sahiptir. WebAssembly, mobil ve masaüstü dahil tüm platformlarda sıfır bağımlılıkla ve gerçek zamanlı katbekat yüksek hızlarda çalışabilir.",
+      "why": "Sunucu maliyetlerini ve ağ gecikmesini ortadan kaldırarak tarayıcıda veya mobil cihazlarda doğrudan sıfır bağımlılıkla ve 100 MB RAM ile çok dilli profesyonel ASR çalıştırmayı mümkün kılar.",
+      "details": {
+        "whatsNew": "Zipformer mimarisini INT4 kuantizasyonla birleştirerek tam model boyutunu 30-38 MiB seviyesine çekmiştir. Canlı yayın (streaming) sırasında gerçek zamanlı kelime güncellemeleri yaparken, kayıt bittiğinde daha yüksek doğruluk sağlayan tam bağlamlı ikinci bir geçiş (second pass) uygular. 78 dilli ~4 MiB boyutunda sesli dil tanıma modeli ('tinylid') ve paragraf bölme modülü ('tinypar') entegre edilmiştir.",
+        "technical": [
+          "Mimari: INT4 kuantize edilmiş Zipformer / Zapformer ve float32 safetensors kontrol noktaları",
+          "Model Boyutu: Model başına ~30-38 MiB (gzipped), RAM tüketimi ~100 MiB",
+          "Desteklenen Dil Sayısı: 75 dil/alfabe varyantı",
+          "Çoklu İş Parçacığı & SIMD Desteği: ARM (i8mm, dotprod, NEON), x86_64 (AVX-512 VNNI, AVX-VNNI, AVX2, AVX) ve WebAssembly (SIMD128)",
+          "Bileşenler: Silero VAD, tinylid (78 dilli, 4-bit Whisper-tiny kodlayıcı, ~4 MiB), tinypar (700 KB paragraf bölücü)",
+          "Çıktı Özellikleri: Noktalama işaretleri, büyük/küçük harf, kelime zaman damgaları, konuşma sonu algılama"
+        ],
+        "results": [
+          "Inference Hızı: Samsung Galaxy Z Fold7'de ~39× realtime; Apple Silicon M5 Pro (4 thread) üzerinde ~120× realtime; Chrome tarayıcısında (WASM) ~60× realtime (ikinci geçiş, beam=4)",
+          "FLEURS İngilizce WER / CER: TinyASR 7.8 / 3.4 (MLKit: 11.6 / 5.6, Apple Dict: 12.1 / 5.6)",
+          "FLEURS Rusça WER / CER: TinyASR 5.1 / 1.4 (MLKit: 11.6 / 3.4)",
+          "FLEURS Hintçe WER / CER: TinyASR 10.4 / 3.9 (MLKit: 26.5 / 10.3, Apple Speech: 26.1 / 10.0)",
+          "FLEURS Arapça WER / CER: TinyASR 5.0 / 2.0 (Apple Dict: 19.1 / 6.9)"
+        ],
+        "usage": "Apache 2.0 lisanslıdır. Rust ile yazılmıştır, C API ve WebAssembly destekler. Git üzerinden klonlanıp 'cargo build --release --features c-api' ile derlenebilir ya da Hugging Face'ten doğrudan '.tzf.gz' dosyaları indirilerek kullanılabilir.",
+        "limits": "Gelişmiş donanımlarda Apple Speech gibi yerel modeller bazı dillerde (ör. İngilizce ve İspanyolca) marjinal olarak daha düşük WER değerleri yakalayabilmektedir."
+      }
+    },
+    {
+      "id": "efa3ee19f2b5",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "title": "CohereLabs/cohere-transcribe-2.0",
+      "source": "Hugging Face Trending",
+      "author": "CohereLabs",
+      "published": "2026-12-04T16:26:20.000Z",
+      "category": "Model",
+      "topic": "ses tanıma",
+      "titleTr": "Cohere Transcribe 2.0: Zaman Damgalı ve İki Modlu 2B Konuşma Modeli",
+      "summaryTr": "Cohere Transcribe 2.0, Cohere Labs tarafından geliştirilen 2 milyar parametreli açık ağırlıklı yeni nesil bir konuşma tanıma (ASR) modelidir. 14 dili destekleyen model, sıfırdan eğitilmiş olup otomatik dil algılama, kelime düzeyinde zaman damgalama ve zorlamalı hizalama (forced alignment) yeteneklerine sahiptir. Transkripsiyon sırasında konuşmadaki duraksamaları ve tekrarları koruyan 'verbatim' veya bunları temizleyen 'clean' olmak üzere iki farklı metin modu sunmaktadır.",
+      "why": "ASR çıktılarında verbatim/clean ayrımı sunması, dahili zorlamalı hizalama özelliği ve 10 ms hassasiyetinde kelime zaman damgası üretmesi sayesinde gelişmiş ses işleme hatları için anahtar teslim bir çözümdür.",
+      "details": {
+        "whatsNew": "Önceki 'cohere-transcribe-03-2026' sürümünün devamı olan model; 10 ms veya 80 ms çözünürlüklü kelime düzeyinde zaman damgaları, konuşma dili tespiti ve iki farklı transkripsiyon modu (harfi harfine konuşulan 'verbatim' veya dikteye uygun 'clean') getirmiştir. Ek olarak, eldeki bir metni ses dosyasıyla eşleştiren bağımsız bir zorlamalı hizalayıcı (forced aligner) olarak da çalışabilmektedir.",
+        "technical": [
+          "Model Boyutu: 2B parametre (Ayrıca 450M parametreli Nano versiyonu mevcuttur)",
+          "Mimari: Conformer tabanlı kodlayıcı-kod çözücü (Encoder-Decoder)",
+          "Kodlayıcı: FastConformer (RoPE, QK normalizasyonu, SwiGLU, RMSNorm ve iki adet zaman damgası başlığı)",
+          "Kod Çözücü: Grouped-Query Attention (GQA) kullanan hafif Transformer kod çözücü",
+          "Girdi Formatı: Ses dalga formu -> log-Mel spektrogramı (16 kHz mono)",
+          "Eğitim Yöntemi: Çıktı tokenlarında denetimli çapraz entropi; zaman damgası başlıkları için Bayes-risk CTC ve ikili çapraz entropi",
+          "Desteklenen Diller (14 Dil): İngilizce, Fransızca, Almanca, İtalyanca, İspanyolca, Portekizce, Yunanca, Felemenkçe, Lehçe, Mandarin Çincesi, Japonca, Korece, Vietnamca, Arapça"
+        ],
+        "results": [],
+        "usage": "Apache 2.0 lisansına sahiptir. Python 3.11+ ve Transformers >= 5.27.0 sürümü gerektirir. 'AutoModelForSpeechSeq2Seq' ve 'AutoProcessor' sınıflarıyla doğrudan kullanılabilir. vLLM entegrasyonu ile yüksek verimli çevrimiçi ve toplu çıkarımı destekler.",
+        "limits": "4 saniyenin altındaki çok kısa ses kayıtlarında otomatik dil algılama yerine dil kodunun manuel verilmesi önerilmektedir. Çince ve Japonca dillerinde zaman damgaları kelime yerine token bazında üretilir; 35 saniyeden uzun sesler otomatik olarak sessiz noktalardan parçalanır."
+      }
+    },
+    {
+      "id": "f35a1a65b163",
+      "url": "https://huggingface.co/sand-ai/MAGI-2",
+      "title": "sand-ai/MAGI-2",
+      "source": "Hugging Face Trending",
+      "author": "sand-ai",
+      "published": "2026-12-20T10:55:29.000Z",
+      "category": "Model",
+      "topic": "video üretimi",
+      "titleTr": "MAGI-2: 482B Parametreli Eşzamanlı Ses ve Video Üretim Modeli",
+      "summaryTr": "Sand AI tarafından geliştirilen MAGI-2, toplam 482 milyar parametreye sahip (token başına ~27B aktif) bir ses ve video üretim modelidir. Video ve bu videoya ait sesi tek bir geçişte senkronize olarak üretebilir. Metinden videoya (T2V), görselden videoya (I2V) ve referanslardan videoya (R2V) üretimleri destekler. 16 adımlı difüzyon süreciyle doğrudan 540p veya 720p çözünürlükte, 44.1 kHz stereo ses ile çıktı sağlar.",
+      "why": "Ses ve görüntüyü bağımsız modellerle üretip birleştirmek yerine, MoE tabanlı tek bir difüzyon modeliyle senkronize video ve stereo ses üreten öncü ve devasa ölçekli bir mimaridir.",
+      "details": {
+        "whatsNew": "Model, video ve ses tokenlarını ortak bir zaman ekseninde tek bir diziye yerleştirerek sesi ve görüntüyü aynı anda ve tek geçişte üretmektedir. Ayrıca Classifier-Free Guidance (CFG) mekanizmasına ihtiyaç duymadan yalnızca 16 adımlı gürültü giderme (denoising) ile doğrudan hedef çözünürlükte video ve stereo ses oluşturabilmektedir.",
+        "technical": [
+          "Toplam Parametre: 482B; Token başına aktif parametre: ~27B",
+          "Mimari: 40 katmanlı Difüzyon Transformer (DiT), 6144 gizli boyut",
+          "MoE Yapısı: 2. ile 37. katmanlar arası MoE (Kafa başına 256 uzman, token başına 8 aktif uzman); ilk ve son iki katman dense",
+          "Çıktı Özellikleri: 540p veya 720p çözünürlük, 25 veya 12.5 fps, stereo 44.1 kHz ses",
+          "Örnekleme: 16 adımlı denoising (Classifier-free guidance olmadan)",
+          "Hassasiyet: bf16 (Ağırlıklar yaklaşık 965 GB)",
+          "Bağlı Bileşenler: Metin Kodlayıcı (Qwen3.5-27B), Video VAE (Wan2.2-TI2V-5B), Ses VAE (EAR_VAE 44k), Video Dekoder (MAGI-2-TurboVAED)"
+        ],
+        "results": [],
+        "usage": "bf16 çıkarımı için GPU başına en az ~240 GB belleğe sahip 8 GPU'lu sistem gereklidir (GPU başına düşen model ağırlığı ~146 GB, tepe nokta ~195 GB; 80 GB veya 141 GB GPU'lar tek başlarına yetersizdir). vLLM-Omni ve SGLang Diffusion ile FP8/NVFP4 kuantizasyon ve katman bazlı offload kullanarak 80 GB+ GPU'larda da çalıştırılabilir. MAGI Model Community License ile yayınlanmıştır; ticari kullanım için yazılı lisans şarttır, ticari olmayan kullanım ücretsizdir.",
+        "limits": "Çok yüksek donanım kaynağı gerektirir; 80 GB ve 141 GB GPU'lar tam hassasiyette (bf16) yetersiz kalmaktadır. Model çıktıları başka modellerin eğitimi veya damıtılması (distillation) amacıyla kullanılamaz."
+      }
+    },
+    {
+      "id": "88462254983c",
+      "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta",
+      "title": "unsloth Creative Studio Fixes + Faster Qwen4",
+      "source": "GitHub Release",
+      "author": "shimmyshimmer",
+      "published": "2026-12-31T14:18:44.000Z",
+      "category": "Araç",
+      "topic": "model eğitimi",
+      "titleTr": "Unsloth v0.1.945-beta Güncellemesi ve Qwen4 Performans İyileştirmeleri",
+      "summaryTr": "Unsloth, görseller, video, ses, sohbet ve eğitim alanlarında 350'den fazla iyileştirme ve hata düzeltmesi içeren v0.1.945-beta sürümünü yayınladı. Bu güncelleme ile modellerin ilk açılış süreleri hızlandırıldı ve Qwen4 modellerinin farklı GPU'larda daha hızlı çalışması sağlandı. Ayrıca yerel API, ChatGPT, Claude ve diğer modeller için kullanım takibi eklendi. Gelişmiş hafıza yönetimi sayesinde yüklenen görseller ve ayarlar kaybolmuyor.",
+      "why": "AI mühendisleri için yerel model çalıştırma performansını artıran, bağlam pencerelerini genişleten ve eğitim/çıkarım sürelerini optimize eden kritik bir güncellemedir.",
+      "details": {
+        "whatsNew": "Bu sürüm, önceki sürümlere kıyasla dosya kontrolü beklemeyen daha hızlı bir ilk yükleme mekanizması getiriyor. Qwen4 istemleri (prompts) 12 GB NVIDIA GPU'larda 1.45 kata, M5 Mac'lerde ise 1.4 kata kadar daha hızlı okunuyor. Aynı zamanda 12 GB NVIDIA GPU'larda bağlam uzunluğu (context) 32K'dan 131K'ya çıkarıldı. Video birleştirme, transkripsiyon iyileştirmeleri ve FastWan 2.2 5B GGUF desteği gibi ek özellikler de sisteme dahil edildi.",
+        "technical": [
+          "Mimari: Çeşitli MoE ve yoğun modeller (Qwen4, FastWan 2.2, NemoChonk-Nano-95B, vb.)",
+          "Bağlam uzunluğu: Qwen4 için 12 GB NVIDIA GPU'larda 131K'ya kadar",
+          "Desteklenen Donanımlar: NVIDIA GPU'lar (GTX 10, RTX 30, vb.), M5 Mac'ler, Radeon GPU'lar, Linux",
+          "Yöntem: GRPO adımları büyük 4-bit MoE modelleri için %26 ila %30 kısalttıldı, LoRA güncellemeleri iyileştirildi"
+        ],
+        "results": [
+          "Qwen4 istem okuma hızı: 12 GB NVIDIA GPU'larda 1.23x - 1.45x, M5 Mac'lerde 1.4x daha hızlı",
+          "Qwen4 bağlam kapasitesi: 12 GB NVIDIA GPU'larda 32K'dan 131K'ya yükseldi",
+          "SDXL indirme boyutu: RTX 30 ve üzeri kartlarda 13.9 GB'tan 6.9 GB'a düştü",
+          "GRPO adımları: 12 ve 16 GB GPU'larda büyük 4-bit MoE modelleri için %26-30 daha kısa",
+          "Muse Glimmer 1.5 yanıt süresi: Linux üzerinde 24 GB RTX 40 GPU ile 2.2x daha hızlı"
+        ],
+        "usage": "Donanım İhtiyacı: Çeşitli NVIDIA, AMD Radeon GPU'lar veya Apple M5 Mac'ler. Kurulum: 'Enable Fast Generation' düğmesi kullanılarak PyTorch ve hızlı üretim araçları kurulabilir.",
+        "limits": "M5 Mac'lerde Qwen4 hızlandırması için macOS 26.2 veya üzeri gereklidir. Windows üzerinde NVIDIA GPU ve 64 GB RAM'e sahip sistemlerde NemoChonk-Nano-95B başlatma çökmesi düzeltilmiştir."
+      }
+    },
+    {
+      "id": "073bf38c5572",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels",
+      "title": "DeadInternetStudios/wet-pixels",
+      "source": "GitHub",
+      "author": "DeadInternetStudios",
+      "published": "2026-12-30T17:21:59.000Z",
+      "category": "Araç",
+      "topic": "oyun yapay zekası",
+      "titleTr": "Wet Pixels: Gerçek 2D Piksel Sanatı ve Yapay Zeka Beceri Entegrasyonu",
+      "summaryTr": "Wet Pixels, oyun motorlarında akıllı nesneler olarak davranan gerçek 2D piksel sanatını tuvalinize getiren bir araçtır ve yapay zeka ajanları (Claude Code, Codex) üzerinden komut verilerek kurulabilir. Godot veya diğer motorlar için piksel sanatı oyunları yapmanızı sağlar ve Godot içinde gerçek zamanlı 3D aydınlatma, hava durumu ve günün saatini kontrol etmenize imkan tanır. Tutarsız sanat, karışık piksel boyutları ve sabit gölgeler gibi yaygın piksel sanatı sorunlarını çözer.",
+      "why": "Oyun geliştirme süreçlerinde yapay zeka ajanlarının piksel sanatı, animasyon ve sahne aydınlatması üzerinde doğrudan ve tutarlı kontrol sahibi olmasını sağlayan yenilikçi bir yaklaşımdır.",
+      "details": {
+        "whatsNew": "Bu araç, ajanların diskteki dosyaları düzenlemesine ve komut satırından Python ile çizim, animasyon ve sprite sheet dışa aktarımı yapmasına olanak tanır. Her sahnede karşılaşılan sorunları sonraki sahneler için birer araca dönüştürerek çalışır; örneğin bir el soketi (hand socket) karakterin elinde fener, kılıç veya olta tutmasını sağlayabilir.",
+        "technical": [
+          "Mimari: Godot 4.8 stabil sürümü tabanlı gerçek zamanlı aydınlatma ve hava durumu render motoru",
+          "Desteklenen Formatlar: PNG, JSON, WebP, Aseprite dışa aktarımları, ZIP paketleri"
+        ],
+        "results": [
+          "Desteklenen Donanım/Yazılım Gereksinimleri: Python 3.10+, Pillow 10+, Godot 4.8 stable"
+        ],
+        "usage": "Kurulum için ajanınızı sayfaya yönlendirip Claude Code'da '/pixel XXX' veya Codex'te '$pixel XXX' yazmanız yeterlidir. Python ile yerel olarak çalıştırmak için `.venv` oluşturup 'pip install .' komutunu çalıştırmak gerekir.",
+        "limits": "Godot 4.8 stabil sürümü ve belirli Python kütüphaneleri gerektirir. Alfa aşamasında olduğu için bazı deneysel kontrollerde ve render sınırlarında aksaklıklar yaşanabilir."
+      }
+    },
+    {
+      "id": "c56f67721112",
+      "url": "https://github.com/pingdotgg/t3os",
+      "title": "pingdotgg/t3os",
+      "source": "GitHub",
+      "author": "pingdotgg",
+      "published": "2026-12-21T09:14:37.000Z",
+      "category": "Araç",
+      "topic": "ajan altyapısı",
+      "titleTr": "t3os: Yapay Zeka Ajanları İçin Başsız İşletim Sistemi",
+      "summaryTr": "t3os, normal kullanıcılar için değil, doğrudan yapay zeka ajanları için tasarlanmış Ubuntu 26.04 tabanlı başsız (headless) bir işletim sistemidir. Eski bir yedek bilgisayarı ajanların tam kontrolünde çalıştırmak üzere optimize edilmiştir. SSH anahtarlarıyla güvenli erişim sağlar ve ajanların sudo şifresi sormadan, izin hatası almadan veya ekran görüntüsü alma engeliyle karşılaşmadan çalışmasına olanak tanır.",
+      "why": "Yapay zeka ajanlarının donanım kısıtlamalarına takılmadan, tam yetkiyle ve paralel çalışabilmesi için özel olarak tasarlanmış ilk ajan odaklı işletim sistemi denemelerinden biridir.",
+      "details": {
+        "whatsNew": "Sistem, normal bir Ubuntu 26.04 sunucusuna Claude Code, Codex ve T3 Code araçlarını entegre ederek ajanların ihtiyaç duyduğu ortamı otomatik kurar. Yazarın kendi ifadelerine göre, bu işletim sistemi günlük işlerde ajanların yaşadığı makine kaynaklı hataları Mac'lere kıyasla yaklaşık %70 oranında azaltmıştır.",
+        "technical": [
+          "Temel Altyapı: Ubuntu 26.04 Server tabanlı, özelleştirilmiş başsız işletim sistemi",
+          "Dahil Olan Araçlar: Claude Code, Codex, T3 Code",
+          "Ağ ve Güvenlik: Yalnızca SSH anahtar erişimi, harici bağlantıları reddeden güvenlik duvarı, disk şifrelemesi yok"
+        ],
+        "results": [
+          "Hata Azaltma: Günlük işlerde ajan hatalarında %70 azalma (yazarın ölçümüne göre)",
+          "Donanım Gereksinimi: 64-bit Intel veya AMD işlemci, en az 8 GB RAM, 128 GB (önerilen 256 GB+) disk alanı, 8 GB+ USB sürücü"
+        ],
+        "usage": "Kendi bilgisayarınızda bir kodlama ajanı (T3 Code, Claude Code veya Codex) açarak verilen kurulum komutunu (curl ile çekilen tar.gz betiği) çalıştırmanız ve ajanın talimatlarını takip etmeniz gerekir.",
+        "limits": "Yedek bilgisayardaki tüm diski siler (veri kaybına yol açar), disk şifrelemesi yoktur, ARM işlemcileri desteklemez, DHCP adres dağıtan ağ gerektirir (birçok kiralı sunucuda bekleyebilir), Wi-Fi giriş sayfalarını desteklemez."
+      }
+    },
+    {
+      "id": "838dd5a35c07",
+      "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+      "title": "thom-heinrich/piratecontextprotocol",
+      "source": "GitHub",
+      "author": "thom-heinrich",
+      "published": "2026-12-20T12:23:43.000Z",
+      "category": "Araç",
+      "topic": "ajan protokolü",
+      "titleTr": "Freebotter ve Pirate Context Protocol (PCP)",
+      "summaryTr": "Freebotter, macOS, Windows ve Linux için geliştirilmiş ücretsiz bir masaüstü uygulamasıdır ve chatbot'unuzu bilgisayarınıza tek bir Pirate Context Protocol (PCP) bağlantısıyla bağlamanızı sağlar. Ücretli bir yapay zeka aboneliğine ihtiyaç duymadan, bağlantı açabilen herhangi bir ücretsiz chatbot hesabına hafıza, projeler, bilgisayar kullanımı ve dosya paylaşım özellikleri kazandırır. PCP ise herhangi bir eklenti veya API anahtarı gerektirmeden yapay zeka ajanlarını normal bir HTTPS bağlantısıyla bağlayan açık bir protokoldür.",
+      "why": "Ücretli API aboneliklerine bağımlı kalmadan, yerel dosyalara ve sistem kaynaklarına güvenli bir şekilde web tabanlı chatbot'ların erişmesini sağlayan popüler ve açık kaynaklı bir alternatiftir.",
+      "details": {
+        "whatsNew": "PCP protokolü sayesinde kullanıcılar, web sohbetleri üzerinden geçici okuma bağlantıları paylaşabilir, yapay zekaya kişisel hafızalarına geçici okuma/yazma izni verebilir ve bilgisayar kullanım özellikleri (terminal, ekran paylaşımı, canlı dosya erişimi) sağlayabilir. Her istekte sunucu izinleri kontrol eder.",
+        "technical": [
+          "Protokol: Pirate Context Protocol (PCP), HTTPS tabanlı açık protokol",
+          "Desteklenen Platformlar: macOS, Windows, Linux",
+          "Mimari: Sunucu tarafında her istek için izin kontrolü, GET istekleri üzerinden yazma işlemleri"
+        ],
+        "results": [
+          "GitHub / Hacker News Başarıları: HackerGit üzerinde #2 Show HN of the Week, Trendar üzerinde #1 yeni AI Agents depoları, MCP Radar üzerinde #1 (yıldız sayısına göre)"
+        ],
+        "usage": "Freebotter masaüstü uygulamasını indirerek veya `pcp cockpit` komutu ile yerelde başlatarak kullanılabilir. Ücretsiz 60 dakikalık çalışma alanı pcp.cx üzerinden kayıt olmadan denenebilir.",
+        "limits": "Windows yükleyicisi henüz dijital olarak imzalanmamıştır, bu nedenle Microsoft Defender SmartScreen uyarısı gösterebilir. PCP protokolü GET metodunu yazma işlemleri için kullanır, bu da standart HTTP güvenli metot semantiği ile çelişebilir."
+      }
+    },
+    {
+      "id": "2b56bbb76b0c",
+      "url": "https://github.com/erfanzar/inferrax",
+      "title": "erfanzar/inferrax",
+      "source": "GitHub",
+      "author": "erfanzar",
+      "published": "2026-12-22T23:17:36.000Z",
+      "category": "Araç",
+      "topic": "çıkarım motoru",
+      "titleTr": "Inferrax: Apple Silicon İçin Saf Rust ve Native Metal Çıkarım Motoru",
+      "summaryTr": "Inferrax, Apple Silicon cihazlar için geliştirilmiş saf Rust ve native Metal tabanlı bir çıkarım motoru ile OpenAI/Anthropic sunucusudur. Python, MLX runtime veya llama.cpp bağımlılığı olmaksızın MLX SafeTensors, önceden paketlenmiş '.rax' kontrol noktalarını ve doğrudan Hugging Face depolarını okuyabilir. DeepSeek-V4.1 gibi devasa MoE modellerini yüksek hızda çalıştırabilir ve SSD üzerinde sıfır boşta RAM ayak izine sahip kalıcı ön ek KV önbellekleri (prefix KV cache) tutabilir.",
+      "why": "Apple Silicon donanımlarında devasa LLM ve MoE modellerini (763B parametreye kadar) Python bağımlılığı olmadan, sıfır swap ve inanılmaz hızlı önbellek geri yüklemesiyle çalıştırmak isteyen AI mühendisleri için devrim niteliğinde bir araçtır.",
+      "details": {
+        "whatsNew": "Sistem, MoE uzmanlarını önceden yüklemek yerine mmap kullanarak okur ve GPU slab havuzunda önbellekler; böylece test edilen bütçelerde macOS swap kullanımı 0 B kalır. Kalıcı sıfır RAM SSD ön ek önbelleği (`IRXKV001`) sayesinde decoder durumu asenkron olarak diske serileştirilir ve sunucu yeniden başlatmalarında prefill adımları tekrarlanmaz.",
+        "technical": [
+          "Mimari: Rust ve native Metal (Metal 4.1 NAX / Metal 4.0 / Metal 3.2 fallback), sıfır eager mmap depolama, asenkron G/Ç",
+          "Desteklenen Modeller: Qwen4-35B-A3B, Inkling-2-Mini, Mistral 5 95B, Muse Glimmer 1.5 30B, DeepSeek-V4.1 763B",
+          "Desteklenen Formatlar: MLX SafeTensors, önceden paketlenmiş .rax arşivleri, Hugging Face depoları"
+        ],
+        "results": [
+          "DeepSeek-V4.1 (763B) Performansı: 36.7 tok/s (çevrimdışı) / 29.8 tok/s (canlı sunucu), 28.8 GiB dinamik kapasite, 0 B swap",
+          "SSD Önbellek Hızlandırması (DeepSeek-V4.1 763B): 25,308 token ön ek ile soğuk TTFT 71.97 saniyeden SSD-Hit TTFT 3.72 saniyeye düştü (19.3x hızlanma)",
+          "SSD Önbellek Hızlandırması (Muse Glimmer 1.5 30B): 24,296 token ön ek ile soğuk TTFT 29.84 saniyeden 0.65 saniyeye düştü (45.6x hızlanma)"
+        ],
+        "usage": "Yalnızca Apple Silicon macOS işletim sistemini destekler. `cargo build --release --locked` ile derlenir ve `./target/release/inferrax` komutlarıyla sunucu veya sohbet arayüzü başlatılır.",
+        "limits": "Yalnızca Apple Silicon macOS sistemlerinde çalışır ve çıkarım (inference-only) odaklıdır. M1-M4 donanım doğrulamaları hâlâ devam etmektedir."
+      }
+    },
+    {
+      "id": "b44df0c948bf",
+      "url": "https://huggingface.co/papers/2612.47164",
+      "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "source": "Hugging Face Papers",
+      "author": "Suhwan Choi, Jaeyoon Jung, Seonghu Jeon, Woojin Cheong, MinSeo Kim, Tongmin Kim, Jin Hyeon Kim, Junsu Kim, Kyochul Jang, Junhyeok Choi, Hyunkoo Lee, Seungryong Kim, Youngjae Yu, Sunghwan Hong, Yunsung Lee",
+      "published": "2026-12-31T00:00:00.000Z",
       "category": "Makale",
-      "topic": "çıkarım optimizasyonu",
-      "titleTr": "SLMCoach: Küçük Dil Modelleri İçin LM-Head Önbellekleme",
-      "summaryTr": "Küçük dil modellerinin uç cihazlarda çalıştırılması sırasında LM-head katmanının yarattığı bellek ve veri aktarımı darboğazları önemli bir kısıttır. SLMCoach, bağlama uyarlanabilir ve turlar arası yeniden kullanılabilir LM-head önbelleklemesi sunarak bu kısıtları hafifletmeyi hedefliyor.",
-      "why": "Uç cihazlarda yerel çalışan küçük modellerin gecikme ve bellek tüketimini azaltan somut bir çıkarım tekniğidir."
+      "topic": "robotik",
+      "titleTr": "WoRV-0: Simülasyon Verileriyle Bellek ve Akıl Yürütme Becerisine Sahip Robot Kontrol Modeli",
+      "summaryTr": "WoRV-0, karmaşık manipülasyon görevlerini hafıza ve akıl yürütme kullanarak yerine getirebilen 9 milyar parametreli bir görsel dil modelidir (VLM). Model, açık ağırlıklı robot kontrol modellerinin aksine, artık görünmeyen geçmiş bilgileri hatırlayabilmekte ve eylemlerinin sonuçlarından kurallar çıkarabilmektedir. Robot hareketlerini ve geri bildirim kontrol noktalarını metin tabanlı 'Adaptive Keypose' biçimiyle üretir. 26 bin simülasyon gösterimi üzerinden sadece 401 H200 GPU saatiyle eğitilen tek bir kontrol noktası, zorlu robotik kıyaslamalarında kapalı öncü modellerle yarışır seviyeye ulaşmaktadır.",
+      "why": "Özel mimari eylem başlıklarına veya aşırı GPU maliyetlerine gerek kalmadan, kompakt bir açık ağırlıklı VLM'in doğru veri kurgusu ve metin tabanlı arayüzle kapalı öncü sistemler düzeyinde bellek ve manipülasyon performansı sergileyebileceğini kanıtlamaktadır.",
+      "details": {
+        "whatsNew": "Ayrı bir eylem başlığı (action head) kullanmak yerine robot kontrolünü doğrudan çok turlu bir metin diyaloğu olarak ele alır. Yeni tanıtılan 'Adaptive Keypose' formatı sayesinde model, her bir kontrol adımı için tek tek model çağrısı yapmak yerine zamanlanmış bir dizi tutucu (gripper) pozu ve bir sonraki gözlem için son teslim tarihini (deadline) tek bir metin yanıtında planlar. Ayrıca geliştirilen veri motoru, reaktif uzmanların bir görevi yürütürken neyi gözlemlediğini, hafızasında neleri güncellediğini ve nasıl karar aldığını adım adım kaydederek gözetimli eğitime aktarır.",
+        "technical": [
+          "Mimari: Qwen3.5-9B dil kod çözücüsü tabanlı VLM, vLLM çıkarım motoru, önek önbellekleme (prefix caching), çoklu belirteç tahmini (multi-token prediction)",
+          "Parametre sayısı: 9B (9 milyar)",
+          "Eğitim verisi: LIBERO, RoboMME ve Mind2Act World simülasyonlarından derlenen 26K gösterim (84 görev) ile görsel akıl yürütme örnekleri",
+          "Yöntem: Aşamalı eğitim (nesne/uzam/hareket görsel akıl yürütmesi üzerine WoRV-0-Base, ardından ortak robot eğitimi); çevrimiçi RL kullanılmamıştır",
+          "Eylem temsili: Adaptive Keypose (metin tabanlı mutlak poz, varış zamanı ve gözlem son tarihi)"
+        ],
+        "results": [
+          "RoboMME: %93.1 başarı oranı (GPT-6 Astra %92.1, PEAR/PEAR-Go/SPAR %2.6–%18.5)",
+          "Mind2Act World (Clean validasyon): 33.8 skor (Mind alt kümesinde 56.7)",
+          "LIBERO-PRO: %71.5 başarı (PEAR'dan 9.4 puan, PEAR-Go'dan 8.2 puan daha yüksek)",
+          "Eğitim verimliliği: 401 H200 GPU saati (PEAR için bildirilen robot eğitim süresinin yaklaşık 1/82'si)",
+          "Çıkarım hızı: LIBERO-PRO bölümü başına ortalama 6.78 saniye model süresi (PEAR'ın yaklaşık 1/84'ü)"
+        ],
+        "usage": "Model ağırlıkları, kodları ve verileri 'https://worv-ai.github.io/worv-0/' adresinde açık olarak sunulmaktadır. vLLM çalışma zamanı ile çalıştırılabilir. Donanım olarak H200 GPU'lar ile eğitilmiştir.",
+        "limits": "Kamera kalibrasyonuna bağımlıdır (uzamsal hedefler için piksel ve tahmini yükseklik üzerinden robot çerçevesine koordinat dönüşümü yapılır). Simülasyon uzman verilerine dayanmaktadır."
+      }
+    },
+    {
+      "id": "6bde4231d722",
+      "url": "https://huggingface.co/papers/2612.48994",
+      "title": "Omni Agents' Last Exam",
+      "source": "Hugging Face Papers",
+      "author": "Jiahao Wang, Yize Zhang, Yukai Huang, Tong Wu, Qize Yang, Jiafu Tang, Zhongmou Ji, Jiaming Wang, An Ping, Junxian Zhang, Yinlong Zhou, Siyi Xie, Bofan Hua, Yiyan Ji, Jiangtao Wu, Yuxuan Wang, Jin Xu, Dayiheng Liu, Jiaheng Liu",
+      "published": "2026-12-31T00:00:00.000Z",
+      "category": "Makale",
+      "topic": "kıyaslama",
+      "titleTr": "OmniALE: Otonom Ajanlar İçin Gerçek Dünya Ses-Görüntü İş Akışları Test Paketi",
+      "summaryTr": "OmniALE, otonom ajanların profesyonel ses ve video iş akışlarını bağımsız tamamlama yeteneklerini ölçen 88 uzun erimli görevden oluşan kapsamlı bir değerlendirme paketidir. Mevcut çok modlu testlerin sadece metin tabanlı soru-cevap veya izole video düzenlemeleriyle sınırlı kalmasına alternatif olarak geliştirilmiştir. Ajanların, hem sesin hem de görüntünün zorunlu olduğu 8 farklı profesyonel alanda üretime hazır teslimatlar üretmesi beklenmektedir. Değerlendirilen 17 öncü ajan konfigürasyonunda en başarılı model olan Claude Opus 5.6 bile 100 üzerinden yalnızca 62.34 ortalama puana ulaşabilmiştir.",
+      "why": "Çok modlu modellerin teorik akıl yürütme becerilerinin, karmaşık ve üretime hazır profesyonel medya araçlarını pratik olarak uçtan uca yönetmede henüz yetersiz olduğunu somut verilerle ortaya koymaktadır.",
+      "details": {
+        "whatsNew": "Yalnızca metin yanıtı veya tek adımlı komut yürütme yerine; Blender, profesyonel medya yazılımları ve yerel uzman modeller içeren birleşik bir GPU ortamında çalışır. Ajanların teslim ettiği çıktıları bütünlük kontrolü, proje dosyalarının yeniden render edilmesi, deterministik metrikler ve MLLM tabanlı hakemlik içeren 3 katmanlı bağımsız bir doğrulayıcı ile doğrudan üretime uygunluk açısından değerlendirir. Hem ses hem görsel modalitenin iş akışı boyunca birbirine bağımlı olduğu görevleri şart koşar.",
+        "technical": [
+          "Kapsam: 8 profesyonel ses-görüntü alanı, 88 uzun vadeli görev",
+          "Medya verisi: 379 video, 995 ses girdisi; 13 çoklu uygulama projesi",
+          "Çalışma ortamı: Profesyonel medya yazılımları, isteğe bağlı sanal masaüstü ve 24 yerel uzman model barındıran izole GPU konteyneri",
+          "Değerlendirme: 3 katmanlı sunucu doğrulayıcısı (bütünlük/yeniden render, deterministik alan metrikleri, çok modlu LLM değerlendirmesi)"
+        ],
+        "results": [
+          "Claude Opus 5.6: 17 öncü model-çalışma çerçevesi konfigürasyonu arasında 1. sırada ancak yalnızca 62.34/100 ortalama skor",
+          "Hata analizi: Alınan sıfır puanların %70.5'i teslimatların eksik olmasından veya doğrulama kapılarından geçememekten kaynaklanmıştır",
+          "Hata kaynağı: Algılama ve anlama eksiklikleri en yaygın hata kaynağı olarak belirlenmiştir"
+        ],
+        "usage": "Benchmark materyalleri, izole GPU konteyneri ve değerlendirme kodları 'https://github.com/NJU-LINK/OmniALE' ve proje web sitesinde paylaşılmıştır.",
+        "limits": "Gelişmiş modeller bile araç kullanımı, proje render doğrulama kapıları ve profesyonel standartları tutturma konusunda yüksek oranda başarısız olmaktadır. Testler yüksek işlem gücü ve yerel GPU ortamı gerektirmektedir."
+      }
     },
     {
       "id": "bc28f0d12d73",
@@ -49,114 +528,88 @@
       "author": "Yuhan Guo, Pengfei Wang, Qiankun Shi, Feng Ji, Wang Qi, Yidong He, Sicong Xie, Guannan Zhang, Xin Jin, Wenjun Zeng",
       "published": "2026-12-31T00:00:00.000Z",
       "category": "Makale",
-      "topic": "ajanlar",
-      "titleTr": "SkyCUA: Bilgisayar Kullanan Ajanlar İçin Gerçek Zamanlı Çift Hızlı Çerçeve",
-      "summaryTr": "Bilgisayar kullanan görsel-dil modellerinin her tıklamadan önce muhakeme adımı üretmesi ciddi gecikmelere yol açmaktadır. SkyCUA, dondurulmuş ortak bir omurga üzerinde doğrudan aksiyon tahminini açık muhakemeyle birleştiren çift hızlı bir yapı kullanarak işlem sürelerini hızlandırıyor.",
-      "why": "Bilgisayar kontrol eden arayüz ajanlarının en büyük engeli olan çıkarım gecikmesini çözmeye odaklanıyor."
+      "topic": "bilgisayar kullanımı",
+      "titleTr": "SkyCUA: İki Hızlı Mimarisiyle Gerçek Zamanlı Bilgisayar Kontrol Ajanı",
+      "summaryTr": "SkyCUA, bilgisayar kullanan ajanlarda ekran görüntüsünden eyleme geçerken karşılaşılan gecikme sorununu çözmek amacıyla geliştirilmiş iki hızlı (dual-speed) bir çerçevedir. Model, her tıklamadan önce metin tabanlı akıl yürütme (reasoning trace) üretmenin getirdiği gecikmeyi ortadan kaldırmak için doğrudan eylem tahmini ile açık akıl yürütmeyi dondurulmuş tek bir omurga üzerinde birleştirir. Hızlı politika tek bir ileri geçişte (forward pass) tıklama kararı alırken, zorlu veya tıkanan durumlarda yavaş akıl yürütme politikası devreye girerek sonraki adımlar için kısa planlar aktarır. Bu sayede hem Aim Trainer gibi gerçek zamanlı senaryolarda hem de masaüstü ve web kıyaslamalarında yüksek başarı ve hız sağlar.",
+      "why": "GUI ajanlarında akıl yürütme kalitesinden ödün vermeden otoregresif gecikmeyi sıfırlayan ve milisaniye seviyesinde hızlı tepki veren gerçek zamanlı bilgisayar kullanım mimarilerinin yolunu açmaktadır.",
+      "details": {
+        "whatsNew": "Her tıklama öncesinde otoregresif düşünce zinciri üretme zorunluluğunu kaldırır. Öğrenilmiş düşünme yuvaları (thinking slots) ve yapılandırılmış uzamsal başlıklar sayesinde tek bir ileri geçişte hem işlem türünü hem de koordinatları tahmin eder. Yavaş öğretmen modelin eylem öncesi gizli durumunu (pre-action hidden state) hızlı modele damıtarak (distillation), modelin gerekçe metni üretmeden de akıl yürütme bilgisini eyleme yansıtmasını sağlar. Gerektiğinde ise yavaş politika devreye girerek tek adımlık müdahalede bulunur ve sonraki hızlı adımları yönlendirecek kısa bir plan devreder.",
+        "technical": [
+          "Mimari: Dondurulmuş VLM omurgası (SkyCUA-9B ve SkyCUA-27B sürümleri), LoRA adaptörleri, yapılandırılmış uzamsal başlıklar ve offset başlığı (64 noktadan biri)",
+          "Gizli boyutlar: SkyCUA-9B için katman 32 çıktısı (4,096 boyutlu), SkyCUA-27B için katman 64 çıktısı (5,120 boyutlu)",
+          "Çalışma mantığı: Hızlı yolda 8 öğrenilmiş düşünme yuvası ve 1 eylem yuvası; tam dikkat katmanlarında çift yönlü önek maskesi (bidirectional prefix mask)",
+          "Eğitim: 4 aşamalı süreç (Uzamsal yerelleştirme, yapılandırılmış eylem modelleme, eylem öncesi gizli durum damıtması, hızlı-yavaş iş birliği)"
+        ],
+        "results": [
+          "Aim Trainer: Ortalama yanıt süresi 2,091 ms'den 208.3 ms'ye düşürüldü (SkyCUA-9B)",
+          "WebArena-282: Görev tamamlama oranı %54.26'dan %62.77'ye çıktı; görev başına model süresi 134.0 sn'den 32.8 sn'ye indi (SkyCUA-27B)",
+          "OSWorld-50: %65.62 başarı oranı (SkyCUA-27B)",
+          "ScaleWoB-162: %84.57 başarı oranı (SkyCUA-27B)",
+          "Temel model karşılaştırması: Orijinal 27B modelde açık akıl yürütme kapatıldığında WebArena başarısı %54.26'dan %40.78'e gerilerken, SkyCUA damıtması bu kaybı telafi edip skoru artırmıştır"
+        ],
+        "usage": "",
+        "limits": "Gerçek zamanlı oyunlar ve yoğun statik görsel yerelleştirme senaryolarında halen sınırları ve zorlandığı noktalar bulunmaktadır."
+      }
     },
     {
-      "id": "3e1a63f97017",
-      "url": "https://arxiv.org/abs/2612.49345",
-      "title": "Self-Critic Reinforcement Learning: Learning to Critique Transfers to Generation",
-      "source": "arXiv",
-      "author": "Jun Qin, Moustafa Alzantot, Zhen Lin, Chu-Cheng Lin, Yunting Song",
-      "published": "2027-01-01T05:00:00.000Z",
-      "category": "Makale",
-      "topic": "pekiştirmeli öğrenme",
-      "titleTr": "Self-Critic Reinforcement Learning: Kendi Çıktısını Eleştirerek Gelişen Modeller",
-      "summaryTr": "LLM'lerin eğitim sonrası iyileştirmesi çoğunlukla daha güçlü öğretmen modellerden veya harici ödül mekanizmalarından gelen denetime dayanır. Bu çalışma, harici süpervizyon yerine modelin kendi çıktılarını belirlenen kurallara göre değerlendirip üretimine aktardığı bir pekiştirmeli öğrenme yaklaşımını inceliyor.",
-      "why": "Dışarıdan gelen veriye veya öğretmen modellere bağımlılığı azaltarak kendi kendine öğrenmeyi mümkün kılan bir post-training yöntemi öneriyor."
-    },
-    {
-      "id": "53f01f9d4d73",
-      "url": "https://arxiv.org/abs/2612.49247",
-      "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
-      "source": "arXiv",
-      "author": "Mir Arshad Ali Talpur",
-      "published": "2027-01-01T05:00:00.000Z",
-      "category": "Makale",
-      "topic": "düzenleme ve uyumluluk",
-      "titleTr": "Yapay Zekâ Ajanları İçin AB Yapay Zekâ Yasası ve GDPR Uyumlu Veritabanı Mimarisi",
-      "summaryTr": "Düzenlemeye tabi sektörlerde otonom yapay zekâ ajanlarının kullanımı, eylemlerin kayıt altına alınmasını, silme haklarını (GDPR) ve insan gözetimini (EU AI Act) zorunlu kılmaktadır. Makale, bu gereksinimleri karşılamak amacıyla kurcalamaya karşı korumalı ve doğrulanabilir kayıt tutan ajan-yerel bir veritabanı mimarisi sunuyor.",
-      "why": "Ajanların kurumsal ve yasal çerçevelere uyumlu biçimde dağıtıma alınabilmesi için pratik bir mimari temel ortaya koyuyor."
-    },
-    {
-      "id": "a445a69c7dd3",
-      "url": "https://huggingface.co/papers/2612.51119",
-      "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+      "id": "80aa29dd13a8",
+      "url": "https://huggingface.co/papers/2612.48479",
+      "title": "R-DiT: Recursive Diffusion Transformers",
       "source": "Hugging Face Papers",
-      "author": "Zengyi Wo, Yukang Cao, Shiyu Zhang, Zeyu Lou, Chengjing Yuan, Wende Tan, ZY Cui, Jingkang Yang, Shiqi Yang, Liang Wang, Chenyang Si",
-      "published": "2027-01-01T00:00:00.000Z",
-      "category": "Makale",
-      "topic": "robotik",
-      "titleTr": "RoboITT: Robot Hatalarının Proaktif ve Reaktif Devralmalarla Tekrarından Öğrenme",
-      "summaryTr": "Görme-dil-eylem politikalarında başarısız denemeler nerelerde zorlanıldığını gösterse de doğrudan doğru eylemi öğretmez. RoboITT, başarısız denemeyi hem görünür hatadan önce (proaktif) hem de hemen sonra (reaktif) devralarak politikanın önleme ve düzeltme yapmasını sağlayan bir eğitim sonrası yöntemidir.",
-      "why": "Robotik politikalarda başarısızlık verilerini doğrudan etkili bir denetim sinyaline dönüştürerek veri verimliliğini artırıyor."
-    },
-    {
-      "id": "c9ba2bda871e",
-      "url": "https://huggingface.co/papers/2612.29415",
-      "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
-      "source": "Hugging Face Papers",
-      "author": "Jungwon Choi, Saehoon Kim, Byungseok Roh, Juho Lee",
+      "author": "Hojung Jung, Youngrok Park, Sihyun Yu, Jaehyeong Jo, Sangwon Jang, Juhyeong Kim, Sangmin Bae, Se-Young Yun",
       "published": "2026-12-31T00:00:00.000Z",
       "category": "Makale",
-      "topic": "ses",
-      "titleTr": "DuplexKV: Tam Çift Yönlü Konuşma Modellerinde KV Önbellek Tahliyesi",
-      "summaryTr": "Aynı anda hem dinleyip hem konuşan tam çift yönlü diyalog modellerinde sessizlik anlarında dahi KV önbelleği zamana bağlı olarak sürekli büyümektedir. DuplexKV, önbelleğin içeriğini analiz ederek gereksiz durumları tahliye eden akıllı bir bellek yönetimi yaklaşımı getiriyor.",
-      "why": "Gerçek zamanlı ve kesintisiz sesli asistanların uzun süreli konuşmalardaki bellek darboğazını adresliyor."
-    },
-    {
-      "id": "50aac09a6721",
-      "url": "https://huggingface.co/papers/2612.44359",
-      "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
-      "source": "Hugging Face Papers",
-      "author": "Xuanwang Zhang, Yuteng Han, Xinyu Liu, Junze Zhu, Kaiyuan Peng, Yumeng Zhang, Kunze Meng, Yanquan Chen, Mingyu Pei, Zheng Ma, Lewei Lu, Zhen Wu, Xinyu Dai",
-      "published": "2027-01-01T00:00:00.000Z",
-      "category": "Makale",
-      "topic": "kodlama ajanları",
-      "titleTr": "webProgramBench: Kodlama Ajanlarının Sıfırdan Uygulama İnşa Yeteneğini Ölçen Kriter",
-      "summaryTr": "Mevcut kodlama ajanları hata düzeltme ve mevcut depolara özellik ekleme konusunda başarılı olsa da sıfırdan eksiksiz web uygulamaları oluşturmada zorlanmaktadır. webProgramBench, ajanların kara kutu etkileşimi yoluyla canlı uygulamaları baştan sona yeniden üretme kabiliyetini sınamaktadır.",
-      "why": "Yazılım geliştiren yapay zekâ ajanlarının tekil görevler yerine uçtan uca sistem kurma kapasitesini gerçekçi şekilde değerlendiriyor."
-    },
-    {
-      "id": "beab61504d73",
-      "url": "https://huggingface.co/papers/2612.47860",
-      "title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
-      "source": "Hugging Face Papers",
-      "author": "Yan Jiang, Yanran Tang, Ruihong Qiu, Zi Huang",
-      "published": "2027-01-01T00:00:00.000Z",
-      "category": "Makale",
       "topic": "difüzyon modelleri",
-      "titleTr": "HiBlock: Difüzyon LLM'lerinde Hiyerarşik Blok Boyutu Politikası",
-      "summaryTr": "Difüzyon tabanlı büyük dil modelleri tek bir alanda sabit blok boyutlarıyla verimli üretim yapabilirken, çoklu alan senaryolarında genelleme zorlukları yaşamaktadır. HiBlock, alanlar arası performansı artırmak üzere hiyerarşik blok boyutu belirleme stratejisi öneriyor.",
-      "why": "Oto-regresif olmayan difüzyon temelli dil modellerinin farklı alanlara genellenmesindeki temel bloklama sorununu çözüyor."
+      "titleTr": "R-DiT: Özyinelemeli Difüzyon Transformer Modelleri ile Parametre Tasarrufu",
+      "summaryTr": "R-DiT, difüzyon modellerinde hesaplama ölçeklemesine 'özyineleme derinliği' (recursion depth) adını verdiği yeni bir boyut kazandıran bir mimaridir. Standart modellerde kaliteyi artırmak için ya örnekleme adım sayısı (sampling depth) artırılmakta ya da parametre sayısı büyütülmektedir; ancak her ikisi de ya doygunluğa ulaşmakta ya da bellek maliyetini katlamaktadır. R-DiT, paylaşılan Transformer bloklarını tek bir gürültü giderme adımı içinde tekrar tekrar çalıştırarak gizli temsilleri rafine eder. Bu sayede model, çok az sayıda katman ve düşük parametre sayısıyla çok daha derin ağların üretim kalitesini yakalar.",
+      "why": "Generatif modellerin uç cihazlarda ve kısıtlı bellekli ortamlarda parametre boyutunu onlarca kat küçülterek amiral gemisi modeller düzeyinde yüksek kaliteli üretim yapabilmesini sağlar.",
+      "details": {
+        "whatsNew": "Gürültü giderme adımı içindeki hesaplama derinliğini parametre sayısını artırmadan ölçeklendirmek için 'recursion modulation' ve 'time-adaptive recursion' mekanizmalarını sunar. Recursion modulation, paylaşılan parametrelerin farklı yinelemelerde farklı işlemler yapabilmesi için hesaplamayı hem difüzyon zamanına hem de özyineleme adımına göre koşullandırır. Time-adaptive recursion ise sabit bir çıkarım bütçesi altında, difüzyonun daha çok hesaplama gerektiren aşamalarına dinamik olarak daha fazla yineleme derinliği atar.",
+        "technical": [
+          "Mimari: Recursive Diffusion Transformer (R-DiT); gürültü giderme adımında paylaşılan bloklar üzerinden özyineleme",
+          "Yöntem: Recursion modulation (difüzyon ve özyineleme zamanına duyarlı modülasyon), Time-adaptive recursion (zamana göre değişen özyineleme adımı R_t), gizli durum özyinelemesi (hidden-state recursion)",
+          "Uygulama alanları: Görüntü (ImageNet, Metin-Görüntü), Doğal Dil (LM1B) ve Moleküler difüzyon (MOSES)"
+        ],
+        "results": [
+          "ImageNet 256x256: Yalnızca tek bir blokla (43M parametre) 2.25 FID; 3 blokla (90.8M parametre) 1.65 FID",
+          "Örnekleme derinliği kıyaslaması: 7 katmanlı DiT'te örnekleme T=50'den T=200'e çıkarıldığında FID 4.18'den 4.75'e kötüleşirken; 4 özyineleme geçişi 28 katmanlı dev denoiser FID'sine yaklaşmıştır",
+          "Metin-Görüntü (T2I): Tek bir çok modlu blok içinde özyineleme ölçeklemesiyle GenEval skoru 13.46'dan 81.12'ye, DPG-Bench skoru 42.90'dan 80.86'ya yükseltilmiştir",
+          "LM1B (Dil difüzyonu): 3 katmanlı modelde R=8 ile test perplexity değeri 43.4'ten 34.6'ya indirilmiştir",
+          "MOSES (Moleküler difüzyon): Moleküler geçerlilik oranı %56.0'dan %95.4'e çıkmıştır"
+        ],
+        "usage": "Kodlar 'github.com/cosmosjhj/R-DiT' adresinde kullanıma sunulmuştur.",
+        "limits": "Paylaşılan blokların her yinelemede doğru işlev görmesi ek modülasyon gerektirir; token uzayında özyineleme yerine gizli durum uzayında özyineleme kurgusuna dikkat edilmelidir."
+      }
     },
     {
-      "id": "5093f817dcce",
-      "url": "https://arxiv.org/abs/2612.49266",
-      "title": "CIMA: Toolkit for Circuit Investigation and Model Analysis",
-      "source": "arXiv",
-      "author": "Nura Aljaafari, Andr\\'e Freitas",
-      "published": "2027-01-01T05:00:00.000Z",
-      "category": "Araç",
-      "topic": "yorumlanabilirlik",
-      "titleTr": "CIMA: Mekanistik Yorumlanabilirlik ve Devre Analizi Araç Kiti",
-      "summaryTr": "Dil modellerinde mekanistik araştırmalar; görev oluşturma, devre keşfi, nedensel doğrulama ve temsil analizinin koordinasyonunu gerektirir. CIMA, bu bağımsız adımları tek bir çatıda toplayarak sistematik karşılaştırma ve tekrarlanabilir model analizi sağlamaktadır.",
-      "why": "Modellerin iç işleyişini inceleyen mekanistik yorumlanabilirlik araştırmaları için kapsamlı ve birleşik bir araç seti sunuyor."
-    },
-    {
-      "id": "4c6ab9431c9c",
-      "url": "https://news.ycombinator.com/item?id=51139671",
-      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
-      "source": "Hacker News",
-      "author": "matt3210",
-      "published": "2026-12-31T22:33:02.000Z",
-      "category": "Sektör",
-      "topic": "güvenlik ve lisanslama",
-      "titleTr": "Geliştiriciler Claude Modellerinde Katılaşan Lisans ve Güvenlik Filtrelerini Raporluyor",
-      "summaryTr": "Kullanıcılar Opus 5.5 modelinin lisans uyumluluğunu agresif bir şekilde denetlediğini, belirli coğrafi kısıtlamalara sahip açık kaynaklı projelerle çalışmayı doğrudan reddettiğini aktarıyor. Benzer şekilde müdahaleci güvenlik davranışlarının geliştirici iş akışlarını aksattığı bildirilmektedir.",
-      "why": "Sınır modellerin geliştirici araçlarında beklenmedik kısıtlar uygulamasının ve katı güvenlik katmanlarının pratik etkilerini gösteriyor."
+      "id": "6721465e5ec5",
+      "url": "https://huggingface.co/papers/2612.48633",
+      "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+      "source": "Hugging Face Papers",
+      "author": "Zhixiang Wei, Yongxiang Hua, Yunhang Shen, Zhangquan Chen, Mingkong Tang, Haodong Lin, Zewen Ding, Zhouyang Jiang, Kai Wang, Deqiang Jiang, Yinsong Liu, Xin Li, Haoyu Cao, Zhengye Zhang, Shizhuo Hou, Cankun Guo, Jinliang Zeng, Hongze Shen, Xinghua Jiang, Shuangyin Liu, Kun Yin, Ke Li, Di Yin, Qianyu Li, Zhongpeng Cai, Bing Liu, Yunfei Wu, Xiaotian Li, Yanqiu Qu, Peng Li, Yi Zhang, Zhaoxu Zhong, Shunxing Zhong, Kaijing Chen, Huijun Cheng",
+      "published": "2026-12-31T00:00:00.000Z",
+      "category": "Makale",
+      "topic": "bilgisayar kullanımı",
+      "titleTr": "Youtu-VL-GUI: Yalnızca Ekran ve Fare/Klavye ile Çalışan Kompakt Masaüstü Ajanı",
+      "summaryTr": "Youtu-VL-GUI; macOS, Windows ve Ubuntu işletim sistemlerini harici API'lar veya terminal kabukları olmadan, yalnızca ekran görüntüleri, klavye ve fare kullanarak yönetebilen açık ve kompakt bir bilgisayar kullanım ajanıdır. Mevcut açık kaynaklı ajanların çoğu sistem kabuklarına veya özel yazılım API'larına ihtiyaç duyarken, bu çalışma insan benzeri doğrudan grafik arayüz (GUI) kontrolüne odaklanmaktadır. Doğrulanmış gösterimler üzerinde kısa bağlamdan uzun bağlama doğru denetimli ince ayar ve pekiştirmeli öğrenme (RL) ile eğitilmiştir. Model, kendisinden kat kat büyük açık kaynaklı sistemlerle yarışır veya onları geride bırakan bir GUI performansı sergilemektedir.",
+      "why": "Büyük sunucu ölçekli modeller ya da API arka kapıları olmadan, küçük parametreli açık bir VLM'in sadece ekran piksellerine bakarak çoklu işletim sistemlerinde karmaşık işleri başarıyla tamamlayabileceğini göstermektedir.",
+      "details": {
+        "whatsNew": "Yalnızca GUI girdisi ve çıktısı kullanmasına rağmen üç ana işletim sisteminde (macOS, Windows, Ubuntu) yüksek başarı gösterir. Canlı masaüstü ortamlarında pekiştirmeli öğrenmeyle eğitilmiş olup, bireysel turlara kredi atamak (credit assignment) için önek ağaçları (prefix trees) kullanır. Veri toplama, eğitim ve değerlendirme süreçlerinin tamamı tek bir birleşik etkileşim döngüsü (harness) üzerinden yürütülür.",
+        "technical": [
+          "Mimari / Tür: Kompakt Görsel-Dil Modeli (VLM) GUI ajanı",
+          "Girdi / Çıktı: Yalnızca ekran görüntüleri (screenshot), fare hareketleri/tıklamaları ve klavye komutları",
+          "Eğitim yöntemi: Çıktısı programatik doğrulanabilen görevler, kısa-uzun bağlamlı SFT (denetimli ince ayar), canlı masaüstünde pekiştirmeli öğrenme (RL) ve önek ağaçları (prefix trees) tabanlı kredi ataması",
+          "Desteklenen platformlar: macOS, Ubuntu, Windows"
+        ],
+        "results": [
+          "MacAgentBench (macOS): %75.0 başarı (kıyaslamadaki açık kaynaklı modeller arasında lider)",
+          "MacArena (macOS): %89.6 başarı (açık kaynaklı modeller arasında lider)",
+          "OSWorld2.1 (Ubuntu): Uzun erimli iş akışlarında %56.1 skor (kıyaslamadaki en yüksek GUI-only skor)",
+          "Windows Agent Arena (Windows): %67.5 başarı (kendisinden bir mertebe daha büyük açık kaynaklı modellerle rekabetçi)"
+        ],
+        "usage": "Youtu-VL-GUI açık kaynaklı bir proje olarak sunulmuştur (arXiv makale bağlantıları üzerinden erişilebilir).",
+        "limits": "Kompakt bir modeldir ve kabuk/API erişimi kullanmadan yalnızca piksel ve çevre birim girdileriyle çalıştığı için GUI öğelerinin görsel olarak doğru tespiti kritik önem taşır."
+      }
     }
   ],
   "errors": []

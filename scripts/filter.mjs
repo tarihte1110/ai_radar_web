@@ -13,7 +13,7 @@ export function canonicalUrl(url) {
   return u.href;
 }
 
-export function candidates(items, seen, now, cap = 150, since = null) {
+export function candidates(items, seen, now, cap = 200, since = null) {
   // 48h normally; after an outage reach back to the last bulletin, at most 7 days.
   const oldest = Math.max(now - 168 * HOUR, Math.min(now - 48 * HOUR, since ? Date.parse(since) : Infinity));
   const taken = new Set(seen);
@@ -21,8 +21,8 @@ export function candidates(items, seen, now, cap = 150, since = null) {
   for (const item of items) {
     const key = canonicalUrl(item.url);
     if (!key || taken.has(key)) continue;
-    // Trending models are news because they trend now, however old; `seen` stops repeats.
-    const fresh = item.source === 'Hugging Face Trending'
+    // Trending models and rising repos are news because they trend now; `seen` stops repeats.
+    const fresh = item.source === 'Hugging Face Trending' || item.source === 'GitHub'
       || (item.published && Date.parse(item.published) >= oldest);
     if (!fresh) continue;
     taken.add(key);

@@ -19,6 +19,10 @@ test('canonicalUrl unifies arXiv paper links', () => {
   assert.equal(new Set(urls.map(canonicalUrl)).size, 1);
 });
 
+test('new GitHub repos are exempt from the 48h rule', () => {
+  assert.equal(candidates([item('https://github.com/o/r', { source: 'GitHub', published: '2026-12-25T00:00:00.000Z' })], new Set(), now).length, 1);
+});
+
 test('candidates drops seen, duplicate, invalid and old items', () => {
   const items = [
     item('https://a.com/seen'),

@@ -32,10 +32,9 @@ test('parsePicks keeps at most 15', () => {
   assert.equal(parsePicks(reply(items.map((i) => pick(i.id))), items).length, 15);
 });
 
-test('parsePicks throws on non-JSON or too few picks', () => {
+test('parsePicks throws on non-JSON or only invalid picks', () => {
   assert.throws(() => parsePicks('oops', items));
-  assert.throws(() => parsePicks(reply(five.slice(0, 4)), items));
-  assert.equal(parsePicks(reply(five.slice(0, 2)), items.slice(0, 2)).length, 2);
+  assert.throws(() => parsePicks(reply([pick('nope')]), items));
 });
 
 test('summarize retries after 429 and sends the key as a header', async () => {
@@ -51,4 +50,20 @@ test('summarize gives up after 3 requests', async () => {
   let n = 0;
   await assert.rejects(summarize(items, opts(async () => { n++; return new Response('', { status: 500 }); })), /500/);
   assert.equal(n, 3);
+});
+
+test('prompt forbids padding, off-topic picks and guessing from thin text', () => {
+  const prompt = buildPrompt(items.slice(0, 2));
+  assert.match(prompt, /daha az/);
+  assert.match(prompt, /ilgili olmayan/);
+  assert.match(prompt, /tek cümle/);
+});
+
+test('prompt lists already published stories', () => {
+  assert.match(buildPrompt(items.slice(0, 2), ['Eski haber']), /Daha önce yayınlananlar[^]*Eski haber/);
+});
+
+test('a quiet day may give few picks or none', () => {
+  assert.equal(parsePicks(reply(five.slice(0, 1)), items).length, 1);
+  assert.deepEqual(parsePicks('[]', items), []);
 });

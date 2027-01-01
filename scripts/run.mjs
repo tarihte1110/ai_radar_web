@@ -6,14 +6,9 @@ import { summarize } from './gemini.mjs';
 
 const istanbulDate = (now) => now.toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
 
-async function seenUrls(dataDir, today) {
-  const seen = new Set();
-  for (const name of await readdir(dataDir)) {
-    if (!name.endsWith('.json') || name === `${today}.json`) continue;
-    const { items } = JSON.parse(await readFile(path.join(dataDir, name), 'utf8'));
-    for (const item of items) seen.add(canonicalUrl(item.url));
-  }
-  return seen;
+async function history(dataDir, today) {
+  const names = (await readdir(dataDir)).filter((n) => n.endsWith('.json') && n !== `${today}.json`).sort();
+  return Promise.all(names.map(async (n) => JSON.parse(await readFile(path.join(dataDir, n), 'utf8'))));
 }
 
 export async function run({ dataDir = 'data', now = new Date(), sources = SOURCES, fetchImpl = fetch, apiKey, model, retryMs }) {
@@ -22,9 +17,13 @@ export async function run({ dataDir = 'data', now = new Date(), sources = SOURCE
   const { items, errors } = await fetchAll(fetchImpl, sources);
   for (const error of errors) console.error(`source failed: ${error}`);
   if (errors.length === sources.length) throw new Error('all sources failed');
-  const picked = candidates(items, await seenUrls(dataDir, date), now);
+  const past = await history(dataDir, date);
+  const seen = new Set(past.flatMap((b) => b.items.map((i) => canonicalUrl(i.url))));
+  const picked = candidates(items, seen, now, undefined, past.at(-1)?.generatedAt);
   if (!picked.length) return null;
-  const entries = await summarize(picked, { apiKey, model, fetchImpl, retryMs });
+  const published = past.slice(-3).flatMap((b) => b.items.map((i) => i.title));
+  const entries = await summarize(picked, { apiKey, model, fetchImpl, retryMs, published });
+  if (!entries.length) return null;
   const file = path.join(dataDir, `${date}.json`);
   await writeFile(file, JSON.stringify({ date, generatedAt: now.toISOString(), items: entries, errors }, null, 2));
   return file;

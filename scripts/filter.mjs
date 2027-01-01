@@ -1,4 +1,4 @@
-const MAX_AGE_MS = 48 * 3600 * 1000;
+const HOUR = 3600 * 1000;
 
 export function canonicalUrl(url) {
   let u;
@@ -13,7 +13,9 @@ export function canonicalUrl(url) {
   return u.href;
 }
 
-export function candidates(items, seen, now, cap = 150) {
+export function candidates(items, seen, now, cap = 150, since = null) {
+  // 48h normally; after an outage reach back to the last bulletin, at most 7 days.
+  const oldest = Math.max(now - 168 * HOUR, Math.min(now - 48 * HOUR, since ? Date.parse(since) : Infinity));
   const taken = new Set(seen);
   const queues = new Map();
   for (const item of items) {
@@ -21,7 +23,7 @@ export function candidates(items, seen, now, cap = 150) {
     if (!key || taken.has(key)) continue;
     // Trending models are news because they trend now, however old; `seen` stops repeats.
     const fresh = item.source === 'Hugging Face Trending'
-      || (item.published && now - new Date(item.published) <= MAX_AGE_MS);
+      || (item.published && Date.parse(item.published) >= oldest);
     if (!fresh) continue;
     taken.add(key);
     if (!queues.has(item.source)) queues.set(item.source, []);

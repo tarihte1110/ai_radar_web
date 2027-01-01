@@ -58,3 +58,29 @@ test('all sources failing or Gemini failing throws and writes nothing', async ()
     assert.deepEqual(readdirSync(d), []);
   }
 });
+
+test('after an outage the window reaches back to the last bulletin, at most 7 days', async () => {
+  const d = dir();
+  writeFileSync(path.join(d, '2026-12-28.json'), JSON.stringify({ generatedAt: '2026-12-28T04:00:00.000Z', items: [] }));
+  const dated = (n, published) => ({ ...items[0], id: `i${n}`, url: `https://a.com/${n}`, published });
+  const list = [dated(0, '2026-12-29T00:00:00.000Z'), dated(1, '2026-12-27T00:00:00.000Z')];
+  assert.deepEqual(read(await go(d, { sources: sources(list) })).items.map((i) => i.url), ['https://a.com/0']);
+
+  const old = dir();
+  writeFileSync(path.join(old, '2026-12-01.json'), JSON.stringify({ generatedAt: '2026-12-01T04:00:00.000Z', items: [] }));
+  assert.equal(await go(old, { sources: sources([dated(2, '2026-12-20T00:00:00.000Z')]) }), null);
+});
+
+test('recent titles go to the prompt, and an empty pick list writes nothing', async () => {
+  const d = dir();
+  writeFileSync(path.join(d, '2027-01-01.json'), JSON.stringify({ generatedAt: '2027-01-01T04:00:00.000Z', items: [{ url: 'https://b.com/x', title: 'Dünkü haber' }] }));
+  let prompt;
+  const fetchImpl = async (url, init) => {
+    if (url === 'src') return new Response('');
+    prompt = JSON.parse(init.body).contents[0].parts[0].text;
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '[]' }] } }] }));
+  };
+  assert.equal(await go(d, { fetchImpl }), null);
+  assert.match(prompt, /Dünkü haber/);
+  assert.deepEqual(readdirSync(d), ['2027-01-01.json']);
+});

@@ -67,3 +67,14 @@ test('a quiet day may give few picks or none', () => {
   assert.equal(parsePicks(reply(five.slice(0, 1)), items).length, 1);
   assert.deepEqual(parsePicks('[]', items), []);
 });
+
+test('summarize asks for low thinking, logs failures and falls back to the lite model last', async () => {
+  const calls = [];
+  const logs = [];
+  const fake = async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return calls.length < 3 ? new Response('busy', { status: 503 }) : ok(five); };
+  assert.equal((await summarize(items, { ...opts(fake), log: (m) => logs.push(m) })).length, 5);
+  assert.equal(calls[0].body.generationConfig.thinkingConfig.thinkingLevel, 'low');
+  assert.deepEqual(calls.map((c) => c.url.match(/models\/([^:]+)/)[1]), ['m', 'm', 'gemini-flash-lite-latest']);
+  assert.equal(logs.length, 2);
+  assert.match(logs[0], /1\/3.*m.*503.*busy/);
+});

@@ -3,6 +3,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 const CATEGORIES = ['Model', 'Makale', 'Araç', 'Sektör'];
 const FIELDS = ['titleTr', 'summaryTr', 'why'];
 const MAX_PICKS = 15;
+const FALLBACK_MODEL = 'gemini-flash-lite-latest';
 
 export function buildPrompt(items, published = []) {
   const list = items.map(({ id, source, title, excerpt }) => JSON.stringify({ id, source, title, excerpt })).join('\n');
@@ -48,23 +49,27 @@ export function parsePicks(text, items) {
   return entries.slice(0, MAX_PICKS);
 }
 
-export async function summarize(items, { apiKey, model, fetchImpl = fetch, retryMs = 30_000, published = [] }) {
+export async function summarize(items, { apiKey, model, fetchImpl = fetch, retryMs = 30_000, published = [], log = console.error }) {
   const request = {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
       contents: [{ parts: [{ text: buildPrompt(items, published) }] }],
-      generationConfig: { responseMimeType: 'application/json' },
+      // Default thinking can outlast the request timeout on a prompt this size.
+      generationConfig: { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'low' } },
     }),
   };
   for (let attempt = 1; ; attempt++) {
+    const using = attempt === 3 ? FALLBACK_MODEL : model;
+    const started = Date.now();
     try {
-      const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-        { ...request, signal: AbortSignal.timeout(180_000) });
+      const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${using}:generateContent`,
+        { ...request, signal: AbortSignal.timeout(280_000) });
       if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
       const parts = (await res.json()).candidates?.[0]?.content?.parts ?? [];
       return parsePicks(parts.map((p) => p.text ?? '').join(''), items);
     } catch (error) {
+      log(`Gemini attempt ${attempt}/3 (${using}) failed after ${Math.round((Date.now() - started) / 1000)}s: ${error.message}`);
       if (attempt === 3) throw error;
       await sleep(retryMs);
     }

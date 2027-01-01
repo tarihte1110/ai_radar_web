@@ -10,38 +10,48 @@ const home = import.meta.env.BASE_URL;
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" />
   </head>
   <body>
     <header class="top">
       <a class="brand" href={home}>AI Radar</a>
-      <nav><a href={`${home}arsiv`}>Arşiv</a></nav>
+      <nav><a href={`${home}brifing`}>Brifing</a><a href={`${home}arsiv`}>Arşiv</a></nav>
+      <slot name="actions" />
     </header>
     <main><slot /></main>
     <footer>Özetler yapay zekâ ile üretilir ve hata içerebilir. Her maddede orijinal kaynak esastır.</footer>
+    <div id="toast" role="status"></div>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --bg: #f4f6fa; --ink: #162036; --muted: #55617a; --line: #d5dbe8; --accent: #3547c8;
-    --model: #3547c8; --makale: #8a2f8f; --arac: #0b7a6a; --sektor: #9a5b00;
-    --display: 'Bricolage Grotesque', system-ui, sans-serif;
-    --text: 'Source Serif 4', Georgia, serif;
+    --bg: #f3f7f4; --card: #ffffff; --ink: #10201a; --mut: #52675d; --line: #d3e0d9;
+    --model: #0d7a3a; --makale: #0f69a8; --arac: #8a5a00; --sektor: #b8402a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #101624; --ink: #e7ebf5; --muted: #a2adc6; --line: #2b3650; --accent: #9aa8ff;
-      --model: #9aa8ff; --makale: #e59be9; --arac: #5fd3bf; --sektor: #f0b85a;
+      --bg: #0a0f0d; --card: #111a16; --ink: #eaf5ee; --mut: #8da397; --line: #1f2e28;
+      --model: #7cf29c; --makale: #6fc8ff; --arac: #ffd166; --sektor: #ff8f7a;
     }
   }
-  * { box-sizing: border-box; }
-  body { margin: 0 auto; max-width: 46rem; padding: 0 1.25rem 4rem; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 var(--text); overflow-wrap: anywhere; }
-  a { color: var(--accent); text-underline-offset: 0.2em; }
-  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .top { display: flex; justify-content: space-between; align-items: baseline; padding: 1.25rem 0; border-bottom: 1px solid var(--line); font-family: var(--display); }
-  .brand { color: var(--ink); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
-  h1 { font: 700 clamp(1.9rem, 6vw, 2.8rem)/1.1 var(--display); margin: 2.5rem 0 0.5rem; }
-  .note { color: var(--muted); }
-  footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { max-width: 80rem; margin: auto; padding: 1.25rem; background: var(--bg); color: var(--ink); font: 0.95rem/1.55 Manrope, system-ui, sans-serif; overflow-wrap: anywhere; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  button, input { font: inherit; color: inherit; }
+  button, .btn { background: none; border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.5rem 0.9rem; cursor: pointer; text-decoration: none; display: inline-block; }
+  button:hover, .btn:hover { border-color: var(--ink); }
+  button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--model); outline-offset: 2px; }
+  .top { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin-bottom: 1rem; }
+  .brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+  nav { display: flex; gap: 1rem; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.15rem; }
+  .muted { color: var(--mut); }
+  .model { --hue: var(--model); } .makale { --hue: var(--makale); } .arac { --hue: var(--arac); } .sektor { --hue: var(--sektor); }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 800; line-height: 1.2; margin: 1.5rem 0 1rem; }
+  footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--mut); font-size: 0.85rem; }
+  #toast { position: fixed; left: 50%; bottom: 1.25rem; translate: -50% 0; max-width: 90vw; background: var(--ink); color: var(--bg); border-radius: 0.65rem; padding: 0.6rem 1rem; opacity: 0; pointer-events: none; z-index: 9; }
+  #toast.on { opacity: 1; }
 </style>

@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadBulletins, formatDate, shortAuthors } from '../lib/bulletins.js';
+import { tryCommand } from '../lib/reader.js';
+
+const [latest] = loadBulletins();
+const items = latest?.items ?? [];
+const CATEGORIES = { Model: 'model', Makale: 'makale', 'Araç': 'arac', 'Sektör': 'sektor' };
+---
+<Base title="AI Radar: brifing">
+  {items.length === 0 ? (
+    <h1>Brifing için henüz bülten yok</h1>
+  ) : (
+    <div id="deck">
+      <p class="muted"><span>{formatDate(latest.date)}</span> <span id="left"></span></p>
+      <div class="segments" aria-hidden="true">{items.map(() => <i />)}</div>
+
+      {items.map((item, i) => {
+        const command = tryCommand(item);
+        return (
+          <article class={`card box ${CATEGORIES[item.category]}`} data-url={item.url} data-title={item.titleTr} data-source={item.source} hidden={i > 0}>
+            <p class="tag">{item.category}, {i + 1} / {items.length}</p>
+            <h1>{item.titleTr}</h1>
+            <p class="lead">{item.why}</p>
+            <div class="detail" hidden>
+              <p>{item.summaryTr}</p>
+              {command && <button data-copy={command}><code>{command}</code></button>}
+            </div>
+            <p class="credit"><cite>{item.title}</cite><br />{item.source}{item.author && `, ${shortAuthors(item.author)}`}{item.published && `, ${formatDate(item.published)}`}</p>
+            <div class="row">
+              <button data-detail aria-expanded="false">Detayı göster</button>
+              <a class="btn" href={item.url} target="_blank" rel="noopener noreferrer">Orijinalini oku</a>
+            </div>
+          </article>
+        );
+      })}
+
+      <div id="done" hidden>
+        <h1>Bugünlük bu kadar. Güncelsin.</h1>
+        <p id="summary"></p>
+        <ul></ul>
+        <div class="row">
+          <button id="export">Listeyi Markdown olarak kopyala</button>
+          <button id="restart">Baştan başla</button>
+        </div>
+      </div>
+
+      <div class="row controls">
+        <button id="skip">Geç</button>
+        <button id="keep">Sakla</button>
+        <button id="undo">Geri al</button>
+      </div>
+      <p class="muted hint">Sol ok geçer, sağ ok saklar, z geri alır. Kartı kaydırabilirsin.</p>
+    </div>
+  )}
+</Base>
+
+<script>
+  import { createStore } from '../lib/reader.js';
+  import { $, $$, copy, typing, storage } from '../scripts/ui.js';
+
+  const cards = $$('.card');
+  if (cards.length) {
+    const saved = createStore(storage, 'radar:saved');
+    const read = createStore(storage, 'radar:read');
+    const log = [];
+    let index = 0;
+    const kept = () => cards.filter((c) => saved.has(c.dataset.url));
+
+    function render() {
+      cards.forEach((card, i) => {
+        card.hidden = i !== index;
+        card.style.transform = '';
+        $('.detail', card).hidden = true;
+        $('[data-detail]', card).setAttribute('aria-expanded', 'false');
+        $('[data-detail]', card).textContent = 'Detayı göster';
+      });
+      $$('.segments i').forEach((s, i) => {
+        s.className = i < index ? (saved.has(cards[i].dataset.url) ? 'kept' : 'seen') : i === index ? 'now' : '';
+      });
+      const done = index >= cards.length;
+      $('#done').hidden = !done;
+      $('#skip').hidden = $('#keep').hidden = $('.hint').hidden = done;
+      $('#left').textContent = done ? '' : `Yaklaşık ${Math.ceil((cards.length - index) / 2)} dk kaldı`;
+      if (done) {
+        $('#summary').textContent = `${cards.length} gelişmeyi gördün, ${kept().length} tanesi kayıtlı.`;
+        $('#done ul').replaceChildren(...kept().map((card) => {
+          const li = document.createElement('li');
+          li.append(Object.assign(document.createElement('a'), { href: card.dataset.url, target: '_blank', rel: 'noopener noreferrer', textContent: card.dataset.title }));
+          return li;
+        }));
+        $('#export').hidden = !kept().length;
+      }
+    }
+
+    function decide(keep) {
+      if (index >= cards.length) return;
+      const { url, title, source } = cards[index].dataset;
+      log.push({ index, wasSaved: saved.has(url), wasRead: read.has(url) });
+      // "Geç" never removes something saved earlier.
+      if (keep) saved.set(url, { title, source });
+      read.set(url);
+      index++;
+      render();
+    }
+
+    function undo() {
+      const last = log.pop();
+      if (!last) return;
+      index = last.index;
+      const { url } = cards[index].dataset;
+      if (!last.wasSaved) saved.delete(url);
+      if (!last.wasRead) read.delete(url);
+      render();
+    }
+
+    function toggleDetail() {
+      const card = cards[index];
+      if (!card) return;
+      const detail = $('.detail', card);
+      detail.hidden = !detail.hidden;
+      $('[data-detail]', card).setAttribute('aria-expanded', String(!detail.hidden));
+      $('[data-detail]', card).textContent = detail.hidden ? 'Detayı göster' : 'Kısalt';
+    }
+
+    $('#skip').onclick = () => decide(false);
+    $('#keep').onclick = () => decide(true);
+    $('#undo').onclick = undo;
+    $('#restart').onclick = () => { index = 0; log.length = 0; render(); };
+    $('#export').onclick = () => copy(kept().map((c) => `- [${c.dataset.title}](${c.dataset.url}) (${c.dataset.source})`).join('\n'), 'Liste kopyalandı');
+    for (const b of $$('[data-copy]')) b.onclick = () => copy(b.dataset.copy, 'Komut kopyalandı');
+    for (const card of cards) {
+      $('[data-detail]', card).onclick = toggleDetail;
+      let start = null;
+      card.onpointerdown = (e) => {
+        if (e.target.closest('a, button')) return;
+        start = e.clientX;
+        card.setPointerCapture(e.pointerId);
+      };
+      card.onpointermove = (e) => { if (start !== null) card.style.transform = `translateX(${e.clientX - start}px)`; };
+      card.onpointerup = (e) => {
+        if (start === null) return;
+        const dx = e.clientX - start;
+        start = null;
+        if (Math.abs(dx) > 110) decide(dx > 0);
+        else card.style.transform = '';
+      };
+      card.onpointercancel = () => { start = null; card.style.transform = ''; };
+    }
+    addEventListener('keydown', (e) => {
+      if (typing(e)) return;
+      if (e.key === 'ArrowRight') decide(true);
+      else if (e.key === 'ArrowLeft') decide(false);
+      else if (e.key === 'z') undo();
+    });
+    render();
+  }
+</script>
+
+<style>
+  #deck { max-width: 42rem; margin: 1rem auto; }
+  .segments { display: flex; gap: 0.25rem; margin: 0.75rem 0 1.25rem; }
+  .segments i { flex: 1; height: 0.45rem; border-radius: 0.25rem; background: var(--line); }
+  .segments i.seen { background: var(--mut); }
+  .segments i.kept { background: var(--model); }
+  .segments i.now { outline: 2px solid var(--ink); }
+  .card { min-height: 24rem; display: flex; flex-direction: column; gap: 1rem; border-top: 6px solid var(--hue); padding: clamp(1.25rem, 5vw, 2.5rem); touch-action: pan-y; }
+  .card h1 { margin: 0; }
+  .tag { color: var(--hue); font-weight: 600; }
+  .lead { font-size: 1.15rem; }
+  .detail { display: grid; gap: 0.75rem; justify-items: start; }
+  .credit { color: var(--mut); font-size: 0.8rem; margin-top: auto; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .controls { justify-content: center; margin-top: 1.25rem; }
+  .controls button { padding: 0.8rem 1.5rem; font-weight: 600; }
+  .hint { text-align: center; margin-top: 0.75rem; font-size: 0.8rem; }
+  #done ul { list-style: none; margin: 1rem 0; }
+  #done li { border-top: 1px solid var(--line); padding: 0.75rem 0; }
+</style>

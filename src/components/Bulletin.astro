@@ -1,83 +1,191 @@
 ---
 import { formatDate, shortAuthors } from '../lib/bulletins.js';
+import { tryCommand } from '../lib/reader.js';
 
 const { bulletin } = Astro.props;
 const { items, errors = [] } = bulletin;
 const CATEGORIES = { Model: 'model', Makale: 'makale', 'Araç': 'arac', 'Sektör': 'sektor' };
-const names = Object.keys(CATEGORIES);
-
-// Radar: angle = category quarter, distance from centre = rank.
-const blips = items.map((item, i) => {
-  const quarter = names.indexOf(item.category);
-  const peers = items.filter((x) => x.category === item.category);
-  // Golden-ratio steps keep neighbouring ranks of one category far apart.
-  const spread = 0.1 + ((peers.indexOf(item) * 0.618) % 1) * 0.8;
-  const angle = ((quarter + spread) * Math.PI) / 2 - Math.PI / 2;
-  const radius = 26 + (i / Math.max(items.length - 1, 1)) * 66;
-  return { item, rank: i + 1, x: 100 + radius * Math.cos(angle), y: 100 + radius * Math.sin(angle) };
-});
+const counts = {};
+for (const i of items) if (i.topic) counts[i.topic] = (counts[i.topic] ?? 0) + 1;
+const topics = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
 ---
 <h1>{formatDate(bulletin.date)}</h1>
-<p class="note">{items.length} gelişme, önem sırasıyla. Radarda merkeze yakın olan daha önemli.</p>
+<div class="stats">
+  <section class="box">
+    <h2 id="progress-text">{items.length} gelişme</h2>
+    <div class="bar"><i id="progress-bar"></i></div>
+    <p class="muted">Okudukça dolar. Bitince günü kapatmış olursun.</p>
+  </section>
+  {topics.length > 0 && (
+    <section class="box">
+      <h2>Bugün öne çıkan konular</h2>
+      <div class="topics">
+        {topics.map(([topic, n]) => <button data-filter={`t:${topic}`} aria-pressed="false"><b>{n}</b>{topic}</button>)}
+      </div>
+    </section>
+  )}
+</div>
 
-<figure class="radar">
-  <svg viewBox="0 0 200 200" role="group" aria-label="Günün gelişmeleri radarda">
-    {[32, 64, 96].map((r) => <circle cx="100" cy="100" r={r} class="ring" />)}
-    <path d="M4 100H196M100 4V196" class="ring" />
-    {blips.map((b) => (
-      <a href={`#m${b.rank}`} class={CATEGORIES[b.item.category]} aria-label={`${b.rank}. ${b.item.titleTr}`}>
-        <title>{`${b.rank}. ${b.item.titleTr}`}</title>
-        <circle cx={b.x} cy={b.y} r="7.5" class="blip" />
-        <text x={b.x} y={b.y}>{b.rank}</text>
-      </a>
-    ))}
-  </svg>
-  <figcaption>
-    {names.map((name) => <span class={CATEGORIES[name]}>{name}</span>)}
-  </figcaption>
-</figure>
+<div class="filters">
+  <button data-filter="" aria-pressed="true">Hepsi</button>
+  {Object.keys(CATEGORIES).map((c) => <button data-filter={`c:${c}`} aria-pressed="false">{c}</button>)}
+  <button data-filter="saved" aria-pressed="false">Kaydedilenler</button>
+  <button id="short" aria-pressed="false">Kısa görünüm</button>
+</div>
 
-<ol>
-  {items.map((item, i) => (
-    <li id={`m${i + 1}`} class={CATEGORIES[item.category]}>
-      <span class="rank" aria-hidden="true">{i + 1}</span>
-      <article>
-        <h2>{item.titleTr}</h2>
-        <p class="category">{item.category}</p>
-        <p>{item.summaryTr}</p>
-        <p class="why"><strong>Neden önemli:</strong> {item.why}</p>
-        <p class="source">
-          <cite lang="en">{item.title}</cite><br />
-          {item.source}{item.author && `, ${shortAuthors(item.author)}`}{item.published && `, ${formatDate(item.published)}`}
-        </p>
-        <a href={item.url} rel="noopener noreferrer" target="_blank">Orijinalini oku</a>
+<div class="grid">
+  {items.map((item, i) => {
+    const command = tryCommand(item);
+    return (
+      <article class={`box item ${CATEGORIES[item.category]}`} id={`m${i + 1}`} data-url={item.url} data-category={item.category} data-topic={item.topic ?? ''} data-title={item.titleTr} data-source={item.source}>
+        <p class="tag">{item.category}{item.topic && `, ${item.topic}`}</p>
+        <h3>{item.titleTr}</h3>
+        <p class="summary">{item.summaryTr}</p>
+        <p class="why">{item.why}</p>
+        <p class="credit"><cite>{item.title}</cite><br />{item.source}{item.author && `, ${shortAuthors(item.author)}`}{item.published && `, ${formatDate(item.published)}`}</p>
+        <div class="actions">
+          {command && <button data-copy={command}><code>{command}</code></button>}
+          <a class="btn" href={item.url} target="_blank" rel="noopener noreferrer" data-open>Orijinalini oku</a>
+          <button data-save aria-pressed="false">Kaydet</button>
+          <button data-read aria-pressed="false">Okudum</button>
+        </div>
       </article>
-    </li>
-  ))}
-</ol>
+    );
+  })}
+</div>
+<p id="empty" class="muted" hidden>Bu filtrede haber yok.</p>
+<section id="older" class="box" hidden>
+  <h2>Önceki günlerden kaydettiklerin</h2>
+  <ul></ul>
+</section>
 
-{errors.length > 0 && <p class="note">Bu taramada ulaşılamayan kaynaklar: {errors.map((e) => e.split(':')[0]).join(', ')}.</p>}
+{errors.length > 0 && <p class="muted">Bu taramada ulaşılamayan kaynaklar: {errors.map((e) => e.split(':')[0]).join(', ')}.</p>}
 
-<style>
-  .model { --hue: var(--model); }
-  .makale { --hue: var(--makale); }
-  .arac { --hue: var(--arac); }
-  .sektor { --hue: var(--sektor); }
-  .radar { margin: 2rem auto 3rem; max-width: 22rem; }
-  svg { display: block; width: 100%; height: auto; }
-  .ring { fill: none; stroke: var(--line); }
-  .blip { fill: var(--hue); }
-  text { fill: var(--bg); font: 700 7.5px var(--display); text-anchor: middle; dominant-baseline: central; }
-  svg a:hover .blip, svg a:focus-visible .blip { stroke: var(--ink); stroke-width: 2.5; }
-  figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 0.75rem; font: 500 0.9rem var(--display); }
-  figcaption span::before { content: ''; display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.35rem; border-radius: 50%; background: var(--hue); }
-  ol { list-style: none; margin: 0; padding: 0; }
-  li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 0.75rem; padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
-  .rank { font: 700 1.9rem/1.2 var(--display); color: var(--hue); }
-  h2 { font: 700 1.35rem/1.3 var(--display); margin: 0; }
-  li:first-child h2 { font-size: 1.75rem; }
-  .category { margin: 0.25rem 0 0; color: var(--hue); font: 500 0.9rem var(--display); }
-  .why { border-left: 3px solid var(--hue); padding-left: 0.85rem; }
-  .source { color: var(--muted); font-size: 0.9rem; }
-  @media (max-width: 30rem) { li { grid-template-columns: 1fr; gap: 0.25rem; } }
+<dialog id="search" aria-label="Haberlerde ara">
+  <input type="search" placeholder="Konu, başlık ya da kaynak" aria-label="Ara" />
+  <ul></ul>
+</dialog>
+
+<script>
+  import { createStore } from '../lib/reader.js';
+  import { $, $$, copy, storage } from '../scripts/ui.js';
+
+  const saved = createStore(storage, 'radar:saved');
+  const read = createStore(storage, 'radar:read');
+  const cards = $$('.item');
+  let filter = '';
+
+  const matches = (card) => !filter
+    || (filter === 'saved' ? saved.has(card.dataset.url)
+      : filter.startsWith('c:') ? card.dataset.category === filter.slice(2)
+        : card.dataset.topic === filter.slice(2));
+
+  function olderSaved() {
+    const here = new Set(cards.map((c) => c.dataset.url));
+    const rest = saved.entries().filter(([url]) => !here.has(url) && /^https?:\/\//.test(url));
+    $('#older').hidden = filter !== 'saved' || !rest.length;
+    $('#older ul').replaceChildren(...rest.map(([url, v]) => {
+      const li = document.createElement('li');
+      const a = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: v.title });
+      const remove = Object.assign(document.createElement('button'), { textContent: 'Kaldır' });
+      remove.onclick = () => { saved.delete(url); render(); };
+      li.append(a, ` (${v.source}) `, remove);
+      return li;
+    }));
+  }
+
+  function render() {
+    let shown = 0;
+    let done = 0;
+    for (const card of cards) {
+      const url = card.dataset.url;
+      const isRead = read.has(url);
+      const isSaved = saved.has(url);
+      card.hidden = !matches(card);
+      card.classList.toggle('read', isRead);
+      $('[data-read]', card).setAttribute('aria-pressed', String(isRead));
+      $('[data-save]', card).setAttribute('aria-pressed', String(isSaved));
+      $('[data-save]', card).textContent = isSaved ? 'Kaydedildi' : 'Kaydet';
+      shown += card.hidden ? 0 : 1;
+      done += isRead ? 1 : 0;
+    }
+    for (const b of $$('[data-filter]')) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+    $('#progress-text').textContent = `${done} / ${cards.length} okundu`;
+    $('#progress-bar').style.width = `${(done / cards.length) * 100}%`;
+    olderSaved();
+    $('#empty').hidden = shown > 0 || !$('#older').hidden;
+  }
+
+  for (const b of $$('[data-filter]')) b.onclick = () => { filter = filter === b.dataset.filter ? '' : b.dataset.filter; render(); };
+  $('#short').onclick = (e) => e.currentTarget.setAttribute('aria-pressed', String($('.grid').classList.toggle('short')));
+  for (const b of $$('[data-copy]')) b.onclick = () => copy(b.dataset.copy, 'Komut kopyalandı');
+  for (const card of cards) {
+    const { url, title, source } = card.dataset;
+    $('[data-save]', card).onclick = () => { saved.toggle(url, { title, source }); render(); };
+    $('[data-read]', card).onclick = () => { read.toggle(url); render(); };
+    $('[data-open]', card).addEventListener('click', () => { read.set(url); render(); });
+  }
+
+  const dialog = $('#search');
+  const input = $('input', dialog);
+  const lower = (s) => s.toLocaleLowerCase('tr');
+  function find() {
+    const q = lower(input.value);
+    const hits = cards.filter((c) => lower(c.textContent).includes(q)).map((card) => {
+      const li = document.createElement('li');
+      const b = Object.assign(document.createElement('button'), { textContent: card.dataset.title });
+      b.onclick = () => {
+        dialog.close();
+        filter = '';
+        render();
+        card.scrollIntoView({ block: 'center' });
+        card.setAttribute('tabindex', '-1');
+        card.focus();
+      };
+      li.append(b);
+      return li;
+    });
+    $('ul', dialog).replaceChildren(...(hits.length ? hits : [Object.assign(document.createElement('li'), { textContent: 'Eşleşme yok.' })]));
+  }
+  const openSearch = () => { input.value = ''; find(); dialog.showModal(); };
+  $('#open-search')?.addEventListener('click', openSearch);
+  input.oninput = find;
+  dialog.onclick = (e) => { if (e.target === dialog) dialog.close(); };
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!dialog.open) openSearch(); }
+  });
+  render();
+</script>
+
+<style is:global>
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0.75rem; }
+  .stats h2, #older h2 { font-size: 0.95rem; margin-bottom: 0.6rem; }
+  .bar { height: 0.6rem; border-radius: 0.3rem; background: var(--line); overflow: hidden; margin-bottom: 0.6rem; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--model); transition: width 0.3s; }
+  .topics { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .topics b { display: block; font-size: 1.6rem; line-height: 1.2; }
+  .topics button { text-align: left; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.75rem; }
+  .item { grid-column: span 4; display: flex; flex-direction: column; gap: 0.65rem; border-top: 3px solid var(--hue); scroll-margin: 1rem; }
+  .item:first-child { grid-column: 1 / -1; }
+  .item:nth-child(2), .item:nth-child(3) { grid-column: span 6; }
+  .item h3 { font-size: 1.1rem; line-height: 1.35; }
+  .item:first-child h3 { font-size: clamp(1.4rem, 3.5vw, 2.1rem); font-weight: 800; line-height: 1.2; }
+  .item:first-child .summary { font-size: 1.15rem; max-width: 70ch; }
+  .tag { color: var(--hue); font-weight: 600; font-size: 0.85rem; }
+  .why { border-left: 3px solid var(--hue); padding-left: 0.75rem; }
+  .credit { color: var(--mut); font-size: 0.8rem; margin-top: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.85rem; }
+  .short .summary { display: none; }
+  .item.read h3, .item.read .summary, .item.read .why { color: var(--mut); }
+  #older { margin-top: 0.75rem; }
+  #older ul { list-style: none; display: grid; gap: 0.5rem; }
+  dialog { width: min(40rem, 92vw); margin: 10vh auto auto; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 1rem; padding: 0.75rem; }
+  dialog::backdrop { background: #0009; }
+  dialog input { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.7rem; }
+  dialog ul { list-style: none; margin-top: 0.5rem; }
+  dialog li button { width: 100%; text-align: left; border-color: transparent; }
+  @media (max-width: 60rem) { .item, .item:nth-child(n) { grid-column: 1 / -1; } }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>

@@ -1,0 +1,33 @@
+name: daily bulletin
+on:
+  schedule:
+    - cron: "0 4 * * *" # 07:00 Istanbul
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily
+jobs:
+  bulletin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: node --test
+      - run: node scripts/run.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      - name: Commit bulletin
+        run: |
+          git add data 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: daily bulletin"
+          git push

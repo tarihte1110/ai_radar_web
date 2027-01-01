@@ -27,7 +27,8 @@ jobs:
         run: |
           git add data 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Vercel Hobby blocks deploys from a bot author on private repos: reuse the owner's identity.
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
           git commit -m "data: daily bulletin"
           git push

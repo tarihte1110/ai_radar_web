@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { loadBulletins, formatDate, shortAuthors } from '../lib/bulletins.js';
 import { tryCommand } from '../lib/reader.js';
+import Details from '../components/Details.astro';
 
 const [latest] = loadBulletins();
 const items = latest?.items ?? [];
@@ -23,6 +24,7 @@ const items = latest?.items ?? [];
             <p class="lead">{item.why}</p>
             <div class="detail" hidden>
               <p>{item.summaryTr}</p>
+              <Details details={item.details} />
               {command && <button class="pill" data-copy={command}><code>{command}</code></button>}
             </div>
             <p class="credit"><cite>{item.title}</cite><br />{item.source}{item.author && `, ${shortAuthors(item.author)}`}{item.published && `, ${formatDate(item.published)}`}</p>
@@ -167,7 +169,7 @@ const items = latest?.items ?? [];
   .card h1 { margin: 0; }
   .tag { color: var(--acc); font-weight: 600; font-size: 0.8125rem; }
   .lead { font: italic 400 1.35rem/1.45 var(--serif); }
-  .detail { display: grid; gap: 0.75rem; justify-items: start; }
+  .detail { display: grid; gap: 0.75rem; justify-items: start; user-select: text; }
   .credit { color: var(--mut); font-size: 0.75rem; margin-top: auto; }
   .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .controls { justify-content: center; margin-top: 1.5rem; }

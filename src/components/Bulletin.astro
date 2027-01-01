@@ -1,6 +1,7 @@
 ---
 import { formatDate, shortAuthors } from '../lib/bulletins.js';
 import { tryCommand } from '../lib/reader.js';
+import Details from './Details.astro';
 
 const { bulletin } = Astro.props;
 const { items, errors = [] } = bulletin;
@@ -46,6 +47,12 @@ const topics = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
         <h2>{item.titleTr}</h2>
         <p class="summary">{item.summaryTr}</p>
         <p class="why"><span>Neden önemli</span> {item.why}</p>
+        {item.details && (
+          <details class="more">
+            <summary>Detaylı anlatım</summary>
+            <Details details={item.details} />
+          </details>
+        )}
         {command && <button class="command" data-copy={command} title="Komutu kopyala"><code>{command}</code></button>}
         <div class="foot">
           <p class="credit"><a href={item.url} target="_blank" rel="noopener noreferrer" data-open>{item.source} kaynağını oku</a><cite>{item.title}</cite>{item.author && <span>{shortAuthors(item.author)}</span>}{item.published && <span>{formatDate(item.published)}</span>}</p>
@@ -205,6 +212,9 @@ const topics = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
   .actions button[aria-pressed='true'] { background: var(--acc); color: var(--card); }
   .item:first-child .actions button[aria-pressed='true'] { color: var(--feature); }
   .actions [data-save][aria-pressed='true'] path { fill: currentColor; }
+  .more summary { cursor: pointer; font-weight: 600; font-size: 0.875rem; }
+  .more[open] { max-width: 70ch; }
+  .item:has(.more[open]) { grid-column: 1 / -1; }
   .short .summary { display: none; }
   .item.read:not(:first-child) h2, .item.read:not(:first-child) .summary { color: var(--mut); }
 

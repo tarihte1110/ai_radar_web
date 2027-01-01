@@ -1,0 +1,20 @@
+---
+const { details } = Astro.props;
+const text = [['Nedir, ne yeni', details?.whatsNew], ['Nasıl denenir', details?.usage], ['Sınırlamalar', details?.limits]];
+const lists = [['Teknik detaylar', details?.technical], ['Sonuçlar', details?.results]];
+const [whatsNew, usage, limits] = text;
+const blocks = [whatsNew, ...lists, usage, limits].filter(([, v]) => v?.length);
+---
+{blocks.map(([title, value]) => (
+  <section class="detail-block">
+    <h3>{title}</h3>
+    {Array.isArray(value) ? <ul>{value.map((v) => <li>{v}</li>)}</ul> : <p>{value}</p>}
+  </section>
+))}
+
+<style is:global>
+  .detail-block { margin-top: 1rem; }
+  .detail-block h3 { font: 600 0.8125rem 'Schibsted Grotesk', system-ui, sans-serif; color: var(--acc); margin-bottom: 0.25rem; }
+  .detail-block ul { list-style: disc; padding-left: 1.1rem; }
+  .detail-block li { margin-top: 0.2rem; }
+</style>

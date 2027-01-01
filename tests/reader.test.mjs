@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { tryCommand, createStore } from '../src/lib/reader.js';
-import { parsePicks } from '../scripts/gemini.mjs';
 
 const hf = (url) => ({ source: 'Hugging Face Trending', url });
 
@@ -28,10 +27,3 @@ test('createStore keeps values and survives broken storage', () => {
   assert.equal(full.has('a'), true);
 });
 
-test('parsePicks keeps a short lowercase topic, optional', () => {
-  const items = [{ id: 'a', url: 'https://a.com', title: 'T', excerpt: '' }];
-  const pick = { id: 'a', category: 'Model', titleTr: 'B', summaryTr: 'Ö', why: 'N' };
-  assert.equal(parsePicks(JSON.stringify([{ ...pick, topic: ' Ajanlar ' }]), items)[0].topic, 'ajanlar');
-  assert.equal(parsePicks(JSON.stringify([pick]), items)[0].topic, '');
-  assert.equal(parsePicks(JSON.stringify([{ ...pick, topic: 'x'.repeat(80) }]), items)[0].topic, '');
-});

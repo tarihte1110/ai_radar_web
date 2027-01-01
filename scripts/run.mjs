@@ -2,7 +2,8 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { SOURCES, fetchAll } from './sources.mjs';
 import { candidates, canonicalUrl } from './filter.mjs';
-import { summarize } from './gemini.mjs';
+import { select, describe } from './gemini.mjs';
+import { fetchDetail } from './details.mjs';
 
 const istanbulDate = (now) => now.toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
 
@@ -11,7 +12,7 @@ async function history(dataDir, today) {
   return Promise.all(names.map(async (n) => JSON.parse(await readFile(path.join(dataDir, n), 'utf8'))));
 }
 
-export async function run({ dataDir = 'data', now = new Date(), sources = SOURCES, fetchImpl = fetch, apiKey, model, retryMs }) {
+export async function run({ dataDir = 'data', now = new Date(), sources = SOURCES, fetchImpl = fetch, apiKey, model, retryMs, pauseMs }) {
   await mkdir(dataDir, { recursive: true });
   const date = istanbulDate(now);
   const { items, errors } = await fetchAll(fetchImpl, sources);
@@ -22,8 +23,11 @@ export async function run({ dataDir = 'data', now = new Date(), sources = SOURCE
   const picked = candidates(items, seen, now, undefined, past.at(-1)?.generatedAt);
   if (!picked.length) return null;
   const published = past.slice(-3).flatMap((b) => b.items.map((i) => i.title));
-  const entries = await summarize(picked, { apiKey, model, fetchImpl, retryMs, published });
-  if (!entries.length) return null;
+  const options = { apiKey, model, fetchImpl, retryMs };
+  const chosen = await select(picked, { ...options, published });
+  if (!chosen.length) return null;
+  const withText = await Promise.all(chosen.map(async (item) => ({ ...item, fullText: await fetchDetail(item, fetchImpl) })));
+  const entries = await describe(withText, { ...options, pauseMs });
   const file = path.join(dataDir, `${date}.json`);
   await writeFile(file, JSON.stringify({ date, generatedAt: now.toISOString(), items: entries, errors }, null, 2));
   return file;

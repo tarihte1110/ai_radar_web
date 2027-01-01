@@ -14,6 +14,7 @@ function fake({ sourceStatus = 200, geminiStatus = 200 } = {}) {
   const calls = { gemini: 0 };
   const fetchImpl = async (url, init) => {
     if (url === 'src') return new Response('', { status: sourceStatus });
+    if (!url.includes('generativelanguage')) return new Response('', { status: 404 });
     calls.gemini++;
     const ids = [...JSON.parse(init.body).contents[0].parts[0].text.matchAll(/\{"id":"(\w+)"/g)].map((m) => m[1]);
     const picks = ids.map((id) => ({ id, category: 'Model', titleTr: 'B', summaryTr: 'Ö', why: 'N' }));
@@ -21,7 +22,7 @@ function fake({ sourceStatus = 200, geminiStatus = 200 } = {}) {
   };
   return { calls, fetchImpl };
 }
-const go = (dataDir, extra = {}) => run({ dataDir, now, sources: sources(), apiKey: 'k', model: 'm', retryMs: 0, fetchImpl: fake().fetchImpl, ...extra });
+const go = (dataDir, extra = {}) => run({ dataDir, now, sources: sources(), apiKey: 'k', model: 'm', retryMs: 0, pauseMs: 0, fetchImpl: fake().fetchImpl, ...extra });
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
 
 test('file is named by the Istanbul date', async () => {
@@ -29,6 +30,7 @@ test('file is named by the Istanbul date', async () => {
   assert.equal(path.basename(file), '2027-01-02.json');
   assert.equal(read(file).date, '2027-01-02');
   assert.equal(read(file).items.length, 2);
+  assert.ok(read(file).items[0].details);
 });
 
 test('no candidates: nothing written, Gemini not called', async () => {

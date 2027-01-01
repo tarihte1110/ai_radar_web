@@ -1,0 +1,83 @@
+---
+import { formatDate, shortAuthors } from '../lib/bulletins.js';
+
+const { bulletin } = Astro.props;
+const { items, errors = [] } = bulletin;
+const CATEGORIES = { Model: 'model', Makale: 'makale', 'Araç': 'arac', 'Sektör': 'sektor' };
+const names = Object.keys(CATEGORIES);
+
+// Radar: angle = category quarter, distance from centre = rank.
+const blips = items.map((item, i) => {
+  const quarter = names.indexOf(item.category);
+  const peers = items.filter((x) => x.category === item.category);
+  // Golden-ratio steps keep neighbouring ranks of one category far apart.
+  const spread = 0.1 + ((peers.indexOf(item) * 0.618) % 1) * 0.8;
+  const angle = ((quarter + spread) * Math.PI) / 2 - Math.PI / 2;
+  const radius = 26 + (i / Math.max(items.length - 1, 1)) * 66;
+  return { item, rank: i + 1, x: 100 + radius * Math.cos(angle), y: 100 + radius * Math.sin(angle) };
+});
+---
+<h1>{formatDate(bulletin.date)}</h1>
+<p class="note">{items.length} gelişme, önem sırasıyla. Radarda merkeze yakın olan daha önemli.</p>
+
+<figure class="radar">
+  <svg viewBox="0 0 200 200" role="group" aria-label="Günün gelişmeleri radarda">
+    {[32, 64, 96].map((r) => <circle cx="100" cy="100" r={r} class="ring" />)}
+    <path d="M4 100H196M100 4V196" class="ring" />
+    {blips.map((b) => (
+      <a href={`#m${b.rank}`} class={CATEGORIES[b.item.category]} aria-label={`${b.rank}. ${b.item.titleTr}`}>
+        <title>{`${b.rank}. ${b.item.titleTr}`}</title>
+        <circle cx={b.x} cy={b.y} r="7.5" class="blip" />
+        <text x={b.x} y={b.y}>{b.rank}</text>
+      </a>
+    ))}
+  </svg>
+  <figcaption>
+    {names.map((name) => <span class={CATEGORIES[name]}>{name}</span>)}
+  </figcaption>
+</figure>
+
+<ol>
+  {items.map((item, i) => (
+    <li id={`m${i + 1}`} class={CATEGORIES[item.category]}>
+      <span class="rank" aria-hidden="true">{i + 1}</span>
+      <article>
+        <h2>{item.titleTr}</h2>
+        <p class="category">{item.category}</p>
+        <p>{item.summaryTr}</p>
+        <p class="why"><strong>Neden önemli:</strong> {item.why}</p>
+        <p class="source">
+          <cite lang="en">{item.title}</cite><br />
+          {item.source}{item.author && `, ${shortAuthors(item.author)}`}{item.published && `, ${formatDate(item.published)}`}
+        </p>
+        <a href={item.url} rel="noopener noreferrer" target="_blank">Orijinalini oku</a>
+      </article>
+    </li>
+  ))}
+</ol>
+
+{errors.length > 0 && <p class="note">Bu taramada ulaşılamayan kaynaklar: {errors.map((e) => e.split(':')[0]).join(', ')}.</p>}
+
+<style>
+  .model { --hue: var(--model); }
+  .makale { --hue: var(--makale); }
+  .arac { --hue: var(--arac); }
+  .sektor { --hue: var(--sektor); }
+  .radar { margin: 2rem auto 3rem; max-width: 22rem; }
+  svg { display: block; width: 100%; height: auto; }
+  .ring { fill: none; stroke: var(--line); }
+  .blip { fill: var(--hue); }
+  text { fill: var(--bg); font: 700 7.5px var(--display); text-anchor: middle; dominant-baseline: central; }
+  svg a:hover .blip, svg a:focus-visible .blip { stroke: var(--ink); stroke-width: 2.5; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 0.75rem; font: 500 0.9rem var(--display); }
+  figcaption span::before { content: ''; display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.35rem; border-radius: 50%; background: var(--hue); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 0.75rem; padding: 2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+  .rank { font: 700 1.9rem/1.2 var(--display); color: var(--hue); }
+  h2 { font: 700 1.35rem/1.3 var(--display); margin: 0; }
+  li:first-child h2 { font-size: 1.75rem; }
+  .category { margin: 0.25rem 0 0; color: var(--hue); font: 500 0.9rem var(--display); }
+  .why { border-left: 3px solid var(--hue); padding-left: 0.85rem; }
+  .source { color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 30rem) { li { grid-template-columns: 1fr; gap: 0.25rem; } }
+</style>

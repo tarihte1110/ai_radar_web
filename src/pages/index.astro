@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Bulletin from '../components/Bulletin.astro';
+import { loadBulletins } from '../lib/bulletins.js';
+
+const [latest] = loadBulletins();
+---
+<Base title="AI Radar: günlük yapay zekâ bülteni">
+  {latest ? (
+    <>
+      <p id="stale" role="alert" data-at={latest.generatedAt} hidden>Bu bülten 36 saatten eski. Günlük tarama çalışmamış olabilir.</p>
+      <p class="note">Son güncelleme: {new Date(latest.generatedAt).toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Istanbul' })}</p>
+      <Bulletin bulletin={latest} />
+    </>
+  ) : (
+    <>
+      <h1>Henüz bülten yok</h1>
+      <p>İlk günlük tarama çalıştığında bülten burada görünür.</p>
+    </>
+  )}
+</Base>
+
+<script>
+  import { isStale } from '../lib/stale.js';
+  const el = document.getElementById('stale');
+  if (el && isStale(el.dataset.at!, Date.now())) el.hidden = false;
+</script>
+
+<style>
+  #stale { margin-top: 1.5rem; padding: 0.75rem 1rem; border: 2px solid var(--sektor); border-radius: 0.5rem; }
+</style>

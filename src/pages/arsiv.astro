@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadBulletins, formatDate } from '../lib/bulletins.js';
+
+const bulletins = loadBulletins();
+---
+<Base title="AI Radar: arşiv">
+  <h1>Arşiv</h1>
+  {bulletins.length === 0 && <p>Henüz bülten yok.</p>}
+  <ul>
+    {bulletins.map((b) => (
+      <li><a href={`${import.meta.env.BASE_URL}gun/${b.date}`}>{formatDate(b.date)}</a>: {b.items[0]?.titleTr}</li>
+    ))}
+  </ul>
+</Base>

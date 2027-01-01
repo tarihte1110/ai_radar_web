@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Bulletin from '../../components/Bulletin.astro';
+import { loadBulletins } from '../../lib/bulletins.js';
+
+export function getStaticPaths() {
+  return loadBulletins().map((bulletin) => ({ params: { date: bulletin.date }, props: { bulletin } }));
+}
+const { bulletin } = Astro.props;
+---
+<Base title={`AI Radar: ${bulletin.date}`}>
+  <Bulletin bulletin={bulletin} />
+</Base>

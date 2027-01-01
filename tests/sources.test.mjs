@@ -62,3 +62,8 @@ test('fetchAll keeps going when one source fails', async () => {
   assert.equal(errors.length, 1);
   assert.match(errors[0], /bad.*500/);
 });
+
+test('excerpt keeps up to 1000 characters', () => {
+  const [i] = parseFeed(rss(`<title>T</title><link>https://a.com/x</link><description>${'a'.repeat(1500)}</description>`), 'S');
+  assert.equal(i.excerpt.length, 1000);
+});

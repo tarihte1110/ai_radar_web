@@ -3,6 +3,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 const CATEGORIES = ['Model', 'Makale', 'Araç', 'Sektör'];
 const FIELDS = ['titleTr', 'summaryTr', 'why'];
 const MAX_PICKS = 15;
+const MAX_PAPERS = 5;
 const FALLBACK_MODEL = 'gemini-flash-lite-latest';
 
 export function buildPrompt(items, published = []) {
@@ -15,6 +16,9 @@ Kurallar:
 - Yapay zekâ ile ilgili olmayan adayları alma.
 - excerpt boşsa ya da olayı anlatmıyorsa summaryTr tek cümle olsun, yalnızca başlığın söylediğini aktar ve ayrıntının linkte olduğunu belirt.
 - "Daha önce yayınlananlar" listesindeki olayları, başka kaynaktan gelse de seçme.
+- Bir forum gönderisi (Hacker News gibi) ya da kişisel yazıdaki iddiayı genelleme: "bir kullanıcıya göre" gibi kime ait olduğunu belirt, doğrulanmış gibi yazma.
+- excerpt yarıda kesilmiş olabilir. Kesilen kısmı tahminle tamamlama.
+- Seçtiklerinin en fazla 5 tanesi Makale olsun; yeni model, araç ve sektör gelişmelerine yer ayır.
 - Aynı olayı anlatan adaylardan yalnızca birini seç.
 - titleTr: kısa Türkçe başlık. summaryTr: 2-4 cümlelik Türkçe özet, kendi cümlelerinle. why: neden önemli, 1 cümle. Yerleşik teknik terimler İngilizce kalabilir.
 - topic: 1-2 kelimelik Türkçe konu etiketi, küçük harf (örnek: ajanlar, verimlilik, ses). Aynı konudaki maddelerde aynı etiketi kullan.
@@ -35,11 +39,13 @@ export function parsePicks(text, items) {
   if (!Array.isArray(picks)) throw new Error('Gemini reply is not an array');
   const left = new Map(items.map((i) => [i.id, i]));
   const entries = [];
+  let papers = 0;
   for (const p of picks) {
     const item = left.get(p?.id);
     if (!item || !CATEGORIES.includes(p.category)) continue;
     if (!FIELDS.every((f) => typeof p[f] === 'string' && p[f].trim())) continue;
     left.delete(p.id);
+    if (p.category === 'Makale' && ++papers > MAX_PAPERS) continue;
     const { excerpt, ...source } = item;
     const topic = typeof p.topic === 'string' ? p.topic.trim().toLocaleLowerCase('tr') : '';
     entries.push({ ...source, category: p.category, topic: topic.length <= 30 ? topic : '', titleTr: p.titleTr.trim(), summaryTr: p.summaryTr.trim(), why: p.why.trim() });

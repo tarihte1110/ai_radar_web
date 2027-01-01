@@ -78,3 +78,15 @@ test('summarize asks for low thinking, logs failures and falls back to the lite 
   assert.equal(logs.length, 2);
   assert.match(logs[0], /1\/3.*m.*503.*busy/);
 });
+
+test('prompt forbids generalising one post and completing cut text, and limits papers', () => {
+  const prompt = buildPrompt(items.slice(0, 2));
+  assert.match(prompt, /bir kullanıcıya göre/);
+  assert.match(prompt, /yarıda kesilmiş/);
+  assert.match(prompt, /en fazla 5 tanesi Makale/);
+});
+
+test('parsePicks keeps only the first 5 papers', () => {
+  const picks = [...items.slice(0, 8).map((i) => pick(i.id, { category: 'Makale' })), pick('i8')];
+  assert.deepEqual(parsePicks(reply(picks), items).map((e) => e.id), ['i0', 'i1', 'i2', 'i3', 'i4', 'i8']);
+});

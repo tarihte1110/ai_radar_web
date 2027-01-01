@@ -38,7 +38,7 @@ function toItem({ url, title, source, author, published, excerpt }) {
     source,
     author: clean(author) || null,
     published: isoDate(published),
-    excerpt: clean(excerpt).slice(0, 300),
+    excerpt: clean(excerpt).slice(0, 1000),
   };
 }
 

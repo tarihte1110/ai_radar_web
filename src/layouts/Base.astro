@@ -10,11 +10,11 @@ const home = import.meta.env.BASE_URL;
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
   </head>
   <body>
     <header class="top">
-      <a class="brand" href={home}>AI Radar</a>
+      <a class="brand" href={home}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 5"/></svg>AI Radar</a>
       <nav><a href={`${home}brifing`}>Brifing</a><a href={`${home}arsiv`}>Arşiv</a></nav>
       <slot name="actions" />
     </header>
@@ -26,32 +26,35 @@ const home = import.meta.env.BASE_URL;
 
 <style is:global>
   :root {
-    --bg: #f3f7f4; --card: #ffffff; --ink: #10201a; --mut: #52675d; --line: #d3e0d9;
-    --model: #0d7a3a; --makale: #0f69a8; --arac: #8a5a00; --sektor: #b8402a;
+    --bg: #eef0f4; --card: #fff; --ink: #141721; --mut: #626878; --line: rgb(20 23 33 / 0.1);
+    --acc: #2d47d6; --feature: #131b3d; --feature-ink: #f2f4ff; --feature-mut: #a9b2da;
+    --serif: 'Newsreader', Georgia, serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0a0f0d; --card: #111a16; --ink: #eaf5ee; --mut: #8da397; --line: #1f2e28;
-      --model: #7cf29c; --makale: #6fc8ff; --arac: #ffd166; --sektor: #ff8f7a;
+      --bg: #0c0d11; --card: #15171e; --ink: #eceef5; --mut: #969cae; --line: rgb(236 238 245 / 0.1);
+      --acc: #93a5ff; --feature: #1a2148; --feature-ink: #f2f4ff; --feature-mut: #a9b2da;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
-  body { max-width: 80rem; margin: auto; padding: 1.25rem; background: var(--bg); color: var(--ink); font: 0.95rem/1.55 Manrope, system-ui, sans-serif; overflow-wrap: anywhere; }
-  a { color: inherit; text-underline-offset: 0.2em; }
+  body { max-width: 74rem; margin: auto; padding: 0 1.5rem 3rem; background: var(--bg); color: var(--ink); font: 0.9375rem/1.6 'Schibsted Grotesk', system-ui, sans-serif; overflow-wrap: anywhere; }
+  a { color: inherit; text-underline-offset: 0.25em; }
   button, input { font: inherit; color: inherit; }
-  button, .btn { background: none; border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.5rem 0.9rem; cursor: pointer; text-decoration: none; display: inline-block; }
-  button:hover, .btn:hover { border-color: var(--ink); }
-  button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--model); outline-offset: 2px; }
-  .top { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin-bottom: 1rem; }
-  .brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; }
-  nav { display: flex; gap: 1rem; }
-  .box { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.15rem; }
+  button { background: none; border: 0; cursor: pointer; }
+  .btn, .pill { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--line); border-radius: 99rem; padding: 0.45rem 1rem; text-decoration: none; transition: border-color 0.15s, background-color 0.15s; }
+  .btn:hover, .pill:hover { border-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+  .top { display: flex; flex-wrap: wrap; gap: 1.75rem; align-items: center; padding: 1.5rem 0; }
+  .brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; text-decoration: none; }
+  .brand svg { color: var(--acc); }
+  nav { display: flex; gap: 1.25rem; color: var(--mut); }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--ink); }
   .muted { color: var(--mut); }
-  .model { --hue: var(--model); } .makale { --hue: var(--makale); } .arac { --hue: var(--arac); } .sektor { --hue: var(--sektor); }
-  h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 800; line-height: 1.2; margin: 1.5rem 0 1rem; }
-  footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--mut); font-size: 0.85rem; }
-  #toast { position: fixed; left: 50%; bottom: 1.25rem; translate: -50% 0; max-width: 90vw; background: var(--ink); color: var(--bg); border-radius: 0.65rem; padding: 0.6rem 1rem; opacity: 0; pointer-events: none; z-index: 9; }
+  h1 { font: 400 clamp(2rem, 5vw, 3.25rem)/1.1 var(--serif); letter-spacing: -0.015em; margin: 1.5rem 0 1rem; }
+  footer { margin-top: 4rem; color: var(--mut); font-size: 0.8125rem; }
+  #toast { position: fixed; left: 50%; bottom: 1.25rem; translate: -50% 0; max-width: 90vw; background: var(--ink); color: var(--bg); border-radius: 99rem; padding: 0.6rem 1.25rem; opacity: 0; pointer-events: none; z-index: 9; transition: opacity 0.2s; }
   #toast.on { opacity: 1; }
+  ul { list-style: none; }
 </style>

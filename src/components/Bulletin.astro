@@ -9,45 +9,50 @@ const counts = {};
 for (const i of items) if (i.topic) counts[i.topic] = (counts[i.topic] ?? 0) + 1;
 const topics = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
 ---
-<h1>{formatDate(bulletin.date)}</h1>
-<div class="stats">
-  <section class="box">
-    <h2 id="progress-text">{items.length} gelişme</h2>
+<div class="masthead">
+  <h1>{formatDate(bulletin.date)}</h1>
+  <div class="progress">
+    <span id="progress-text">{items.length} gelişme</span>
     <div class="bar"><i id="progress-bar"></i></div>
-    <p class="muted">Okudukça dolar. Bitince günü kapatmış olursun.</p>
-  </section>
-  {topics.length > 0 && (
-    <section class="box">
-      <h2>Bugün öne çıkan konular</h2>
-      <div class="topics">
-        {topics.map(([topic, n]) => <button data-filter={`t:${topic}`} aria-pressed="false"><b>{n}</b>{topic}</button>)}
-      </div>
-    </section>
-  )}
+  </div>
 </div>
 
-<div class="filters">
-  <button data-filter="" aria-pressed="true">Hepsi</button>
-  {Object.keys(CATEGORIES).map((c) => <button data-filter={`c:${c}`} aria-pressed="false">{c}</button>)}
-  <button data-filter="saved" aria-pressed="false">Kaydedilenler</button>
-  <button id="short" aria-pressed="false">Kısa görünüm</button>
+<div class="toolbar">
+  <div class="filters" role="group" aria-label="Kategori">
+    <button data-filter="" aria-pressed="true">Hepsi</button>
+    {Object.keys(CATEGORIES).map((c) => <button data-filter={`c:${c}`} aria-pressed="false">{c}</button>)}
+    <button data-filter="saved" aria-pressed="false">Kaydedilenler</button>
+  </div>
+  <button id="short" class="pill" aria-pressed="false">Kısa görünüm</button>
 </div>
+
+{topics.length > 0 && (
+  <div class="topics" role="group" aria-label="Öne çıkan konular">
+    {topics.map(([topic, n]) => <button data-filter={`t:${topic}`} aria-pressed="false">{topic}<sup>{n}</sup></button>)}
+  </div>
+)}
 
 <div class="grid">
   {items.map((item, i) => {
     const command = tryCommand(item);
     return (
-      <article class={`box item ${CATEGORIES[item.category]}`} id={`m${i + 1}`} data-url={item.url} data-category={item.category} data-topic={item.topic ?? ''} data-title={item.titleTr} data-source={item.source}>
-        <p class="tag">{item.category}{item.topic && `, ${item.topic}`}</p>
-        <h3>{item.titleTr}</h3>
+      <article class="item" id={`m${i + 1}`} data-url={item.url} data-category={item.category} data-topic={item.topic ?? ''} data-title={item.titleTr} data-source={item.source}>
+        {i === 0 && (
+          <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+            {[30, 55, 80, 105, 130, 155].map((r) => <circle cx="200" cy="0" r={r} />)}
+          </svg>
+        )}
+        <p class="meta"><span class="rank">{i + 1}</span><span class="category">{item.category}</span>{item.topic && <span class="topic">{item.topic}</span>}</p>
+        <h2>{item.titleTr}</h2>
         <p class="summary">{item.summaryTr}</p>
-        <p class="why">{item.why}</p>
-        <p class="credit"><cite>{item.title}</cite><br />{item.source}{item.author && `, ${shortAuthors(item.author)}`}{item.published && `, ${formatDate(item.published)}`}</p>
-        <div class="actions">
-          {command && <button data-copy={command}><code>{command}</code></button>}
-          <a class="btn" href={item.url} target="_blank" rel="noopener noreferrer" data-open>Orijinalini oku</a>
-          <button data-save aria-pressed="false">Kaydet</button>
-          <button data-read aria-pressed="false">Okudum</button>
+        <p class="why"><span>Neden önemli</span> {item.why}</p>
+        {command && <button class="command" data-copy={command} title="Komutu kopyala"><code>{command}</code></button>}
+        <div class="foot">
+          <p class="credit"><a href={item.url} target="_blank" rel="noopener noreferrer" data-open>{item.source} kaynağını oku</a><cite>{item.title}</cite>{item.author && <span>{shortAuthors(item.author)}</span>}{item.published && <span>{formatDate(item.published)}</span>}</p>
+          <div class="actions">
+            <button data-save aria-pressed="false" aria-label="Kaydet" title="Kaydet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
+            <button data-read aria-pressed="false" aria-label="Okudum" title="Okudum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          </div>
         </div>
       </article>
     );
@@ -87,7 +92,7 @@ const topics = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
     $('#older ul').replaceChildren(...rest.map(([url, v]) => {
       const li = document.createElement('li');
       const a = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: v.title });
-      const remove = Object.assign(document.createElement('button'), { textContent: 'Kaldır' });
+      const remove = Object.assign(document.createElement('button'), { textContent: 'Kaldır', className: 'pill' });
       remove.onclick = () => { saved.delete(url); render(); };
       li.append(a, ` (${v.source}) `, remove);
       return li;
@@ -105,7 +110,6 @@ const topics = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
       card.classList.toggle('read', isRead);
       $('[data-read]', card).setAttribute('aria-pressed', String(isRead));
       $('[data-save]', card).setAttribute('aria-pressed', String(isSaved));
-      $('[data-save]', card).textContent = isSaved ? 'Kaydedildi' : 'Kaydet';
       shown += card.hidden ? 0 : 1;
       done += isRead ? 1 : 0;
     }
@@ -158,34 +162,64 @@ const topics = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
 </script>
 
 <style is:global>
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0.75rem; }
-  .stats h2, #older h2 { font-size: 0.95rem; margin-bottom: 0.6rem; }
-  .bar { height: 0.6rem; border-radius: 0.3rem; background: var(--line); overflow: hidden; margin-bottom: 0.6rem; }
-  .bar i { display: block; height: 100%; width: 0; background: var(--model); transition: width 0.3s; }
-  .topics { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .topics b { display: block; font-size: 1.6rem; line-height: 1.2; }
-  .topics button { text-align: left; }
-  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
-  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.75rem; }
-  .item { grid-column: span 4; display: flex; flex-direction: column; gap: 0.65rem; border-top: 3px solid var(--hue); scroll-margin: 1rem; }
-  .item:first-child { grid-column: 1 / -1; }
-  .item:nth-child(2), .item:nth-child(3) { grid-column: span 6; }
-  .item h3 { font-size: 1.1rem; line-height: 1.35; }
-  .item:first-child h3 { font-size: clamp(1.4rem, 3.5vw, 2.1rem); font-weight: 800; line-height: 1.2; }
-  .item:first-child .summary { font-size: 1.15rem; max-width: 70ch; }
-  .tag { color: var(--hue); font-weight: 600; font-size: 0.85rem; }
-  .why { border-left: 3px solid var(--hue); padding-left: 0.75rem; }
-  .credit { color: var(--mut); font-size: 0.8rem; margin-top: auto; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.85rem; }
+  .masthead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin: 1.5rem 0 2rem; }
+  .masthead h1 { margin: 0; }
+  .progress { min-width: 12rem; font-size: 0.8125rem; color: var(--mut); }
+  .bar { height: 3px; margin-top: 0.5rem; background: var(--line); }
+  .bar i { display: block; width: 0; height: 100%; background: var(--acc); transition: width 0.3s; }
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.125rem; background: var(--card); border-radius: 1.5rem; padding: 0.25rem; }
+  .filters button { padding: 0.4rem 0.95rem; border-radius: 99rem; color: var(--mut); }
+  .filters button:hover { color: var(--ink); }
+  .filters button[aria-pressed='true'], #short[aria-pressed='true'], .topics button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .topics { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 1.5rem; color: var(--mut); }
+  .topics button { padding: 0.2rem 0.7rem; border-radius: 99rem; }
+  .topics sup { margin-left: 0.2rem; font-size: 0.7em; }
+
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .item { position: relative; overflow: hidden; grid-column: span 2; display: flex; flex-direction: column; gap: 0.9rem; background: var(--card); border-radius: 1.25rem; padding: 1.6rem; scroll-margin: 1rem; }
+  .item:nth-child(2), .item:nth-child(3) { grid-column: span 3; }
+  .item:first-child { grid-column: 1 / -1; background: var(--feature); color: var(--feature-ink); padding: clamp(1.75rem, 5vw, 3.5rem); gap: 1.25rem; --mut: var(--feature-mut); --acc: #b7c3ff; --line: rgb(255 255 255 / 0.16); }
+  .rings { position: absolute; top: 0; right: 0; width: min(55%, 24rem); opacity: 0.18; pointer-events: none; }
+  .item > :not(.rings) { position: relative; }
+  .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; font-size: 0.8125rem; }
+  .rank { font: italic 400 1.5rem/1 var(--serif); color: var(--mut); }
+  .category { color: var(--acc); font-weight: 600; }
+  .topic { color: var(--mut); }
+  .item h2 { font: 500 1.4rem/1.22 var(--serif); letter-spacing: -0.01em; }
+  .item:nth-child(2) h2, .item:nth-child(3) h2 { font-size: 1.75rem; }
+  .item:first-child h2 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.08; max-width: 20ch; }
+  .item:first-child .summary { font-size: 1.1rem; max-width: 60ch; }
+  .why { font: italic 400 1.05rem/1.5 var(--serif); color: var(--mut); max-width: 60ch; }
+  .why span { font: 600 0.8125rem 'Schibsted Grotesk', sans-serif; color: var(--ink); margin-right: 0.35rem; }
+  .item:first-child .why span { color: var(--feature-ink); }
+  .command { align-self: flex-start; text-align: left; font-size: 0.8125rem; background: var(--line); border-radius: 0.5rem; padding: 0.35rem 0.7rem; }
+  .foot { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .credit { display: flex; flex-direction: column; font-size: 0.75rem; line-height: 1.5; color: var(--mut); }
+  .credit a { color: var(--ink); font-size: 0.875rem; font-weight: 500; }
+  .item:first-child .credit a { color: var(--feature-ink); }
+  .actions { display: flex; gap: 0.25rem; }
+  .actions button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--mut); }
+  .actions button:hover { background: var(--line); color: inherit; }
+  .actions svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .actions button[aria-pressed='true'] { background: var(--acc); color: var(--card); }
+  .item:first-child .actions button[aria-pressed='true'] { color: var(--feature); }
+  .actions [data-save][aria-pressed='true'] path { fill: currentColor; }
   .short .summary { display: none; }
-  .item.read h3, .item.read .summary, .item.read .why { color: var(--mut); }
-  #older { margin-top: 0.75rem; }
-  #older ul { list-style: none; display: grid; gap: 0.5rem; }
-  dialog { width: min(40rem, 92vw); margin: 10vh auto auto; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 1rem; padding: 0.75rem; }
-  dialog::backdrop { background: #0009; }
-  dialog input { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.7rem; }
-  dialog ul { list-style: none; margin-top: 0.5rem; }
-  dialog li button { width: 100%; text-align: left; border-color: transparent; }
-  @media (max-width: 60rem) { .item, .item:nth-child(n) { grid-column: 1 / -1; } }
+  .item.read:not(:first-child) h2, .item.read:not(:first-child) .summary { color: var(--mut); }
+
+  #empty, #older { margin-top: 1rem; }
+  #older { background: var(--card); border-radius: 1.25rem; padding: 1.6rem; }
+  #older h2 { font: 500 1.4rem var(--serif); margin-bottom: 0.75rem; }
+  #older li { padding: 0.5rem 0; }
+  dialog { width: min(40rem, 92vw); margin: 12vh auto auto; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 1.25rem; padding: 0.75rem; }
+  dialog::backdrop { background: rgb(8 10 20 / 0.6); backdrop-filter: blur(4px); }
+  dialog input { width: 100%; background: var(--bg); border: 0; border-radius: 0.75rem; padding: 0.85rem 1rem; }
+  dialog ul { margin-top: 0.5rem; }
+  dialog li { padding: 0.15rem 0; }
+  dialog li button { width: 100%; text-align: left; padding: 0.5rem 0.75rem; border-radius: 0.6rem; font: 400 1.1rem/1.35 var(--serif); }
+  dialog li button:hover { background: var(--line); }
+  @media (max-width: 62rem) { .item, .item:nth-child(n + 2) { grid-column: span 3; } }
+  @media (max-width: 42rem) { .item, .item:nth-child(n) { grid-column: 1 / -1; } }
   @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>

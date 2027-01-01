@@ -6,7 +6,7 @@ import { loadBulletins } from '../lib/bulletins.js';
 const [latest] = loadBulletins();
 ---
 <Base title="AI Radar: günlük yapay zekâ bülteni">
-  {latest && <button slot="actions" id="open-search" class="search-open">Ara (Ctrl+K)</button>}
+  {latest && <button slot="actions" id="open-search" class="search-open pill">Ara (Ctrl+K)</button>}
   {latest ? (
     <>
       <p id="stale" role="alert" data-at={latest.generatedAt} hidden>Bu bülten 36 saatten eski. Günlük tarama çalışmamış olabilir.</p>
@@ -16,7 +16,7 @@ const [latest] = loadBulletins();
   ) : (
     <>
       <h1>Henüz bülten yok</h1>
-      <section class="box">
+      <section class="intro">
         <p>Günlük tarama her sabah 07:00 civarında (İstanbul) çalışır. İlk tarama bitince günün gelişmeleri burada görünür.</p>
         <p class="muted">Taranan kaynaklar: OpenAI, Google DeepMind, Mistral, Meta Engineering, Hugging Face, Hacker News, Simon Willison ve arXiv.</p>
       </section>
@@ -32,5 +32,6 @@ const [latest] = loadBulletins();
 
 <style>
   #stale { margin-top: 1rem; padding: 0.75rem 1rem; border: 2px solid var(--sektor); border-radius: 0.65rem; }
+  .intro { max-width: 40rem; background: var(--card); border-radius: 1.25rem; padding: 1.75rem; display: grid; gap: 0.75rem; }
   .search-open { margin-left: auto; color: var(--mut); }
 </style>

@@ -5,7 +5,6 @@ import { tryCommand } from '../lib/reader.js';
 
 const [latest] = loadBulletins();
 const items = latest?.items ?? [];
-const CATEGORIES = { Model: 'model', Makale: 'makale', 'Araç': 'arac', 'Sektör': 'sektor' };
 ---
 <Base title="AI Radar: brifing">
   {items.length === 0 ? (
@@ -18,17 +17,17 @@ const CATEGORIES = { Model: 'model', Makale: 'makale', 'Araç': 'arac', 'Sektör
       {items.map((item, i) => {
         const command = tryCommand(item);
         return (
-          <article class={`card box ${CATEGORIES[item.category]}`} data-url={item.url} data-title={item.titleTr} data-source={item.source} hidden={i > 0}>
+          <article class="card" data-url={item.url} data-title={item.titleTr} data-source={item.source} hidden={i > 0}>
             <p class="tag">{item.category}, {i + 1} / {items.length}</p>
             <h1>{item.titleTr}</h1>
             <p class="lead">{item.why}</p>
             <div class="detail" hidden>
               <p>{item.summaryTr}</p>
-              {command && <button data-copy={command}><code>{command}</code></button>}
+              {command && <button class="pill" data-copy={command}><code>{command}</code></button>}
             </div>
             <p class="credit"><cite>{item.title}</cite><br />{item.source}{item.author && `, ${shortAuthors(item.author)}`}{item.published && `, ${formatDate(item.published)}`}</p>
             <div class="row">
-              <button data-detail aria-expanded="false">Detayı göster</button>
+              <button class="pill" data-detail aria-expanded="false">Detayı göster</button>
               <a class="btn" href={item.url} target="_blank" rel="noopener noreferrer">Orijinalini oku</a>
             </div>
           </article>
@@ -40,15 +39,15 @@ const CATEGORIES = { Model: 'model', Makale: 'makale', 'Araç': 'arac', 'Sektör
         <p id="summary"></p>
         <ul></ul>
         <div class="row">
-          <button id="export">Listeyi Markdown olarak kopyala</button>
-          <button id="restart">Baştan başla</button>
+          <button class="pill" id="export">Listeyi Markdown olarak kopyala</button>
+          <button class="pill" id="restart">Baştan başla</button>
         </div>
       </div>
 
       <div class="row controls">
-        <button id="skip">Geç</button>
-        <button id="keep">Sakla</button>
-        <button id="undo">Geri al</button>
+        <button class="pill" id="skip">Geç</button>
+        <button class="pill" id="keep">Sakla</button>
+        <button class="pill" id="undo">Geri al</button>
       </div>
       <p class="muted hint">Sol ok geçer, sağ ok saklar, z geri alır. Kartı kaydırabilirsin.</p>
     </div>
@@ -158,22 +157,23 @@ const CATEGORIES = { Model: 'model', Makale: 'makale', 'Araç': 'arac', 'Sektör
 </script>
 
 <style>
-  #deck { max-width: 42rem; margin: 1rem auto; }
-  .segments { display: flex; gap: 0.25rem; margin: 0.75rem 0 1.25rem; }
-  .segments i { flex: 1; height: 0.45rem; border-radius: 0.25rem; background: var(--line); }
+  #deck { max-width: 44rem; margin: 1rem auto; }
+  .segments { display: flex; gap: 0.3rem; margin: 0.75rem 0 1.25rem; }
+  .segments i { flex: 1; height: 3px; background: var(--line); }
   .segments i.seen { background: var(--mut); }
-  .segments i.kept { background: var(--model); }
-  .segments i.now { outline: 2px solid var(--ink); }
-  .card { min-height: 24rem; display: flex; flex-direction: column; gap: 1rem; border-top: 6px solid var(--hue); padding: clamp(1.25rem, 5vw, 2.5rem); touch-action: pan-y; }
+  .segments i.kept { background: var(--acc); }
+  .segments i.now { background: var(--ink); }
+  .card { min-height: 28rem; display: flex; flex-direction: column; gap: 1.25rem; background: var(--feature); color: var(--feature-ink); border-radius: 1.5rem; padding: clamp(1.75rem, 6vw, 3.25rem); touch-action: pan-y; --mut: var(--feature-mut); --acc: #b7c3ff; --line: rgb(255 255 255 / 0.18); }
   .card h1 { margin: 0; }
-  .tag { color: var(--hue); font-weight: 600; }
-  .lead { font-size: 1.15rem; }
+  .tag { color: var(--acc); font-weight: 600; font-size: 0.8125rem; }
+  .lead { font: italic 400 1.35rem/1.45 var(--serif); }
   .detail { display: grid; gap: 0.75rem; justify-items: start; }
-  .credit { color: var(--mut); font-size: 0.8rem; margin-top: auto; }
+  .credit { color: var(--mut); font-size: 0.75rem; margin-top: auto; }
   .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .controls { justify-content: center; margin-top: 1.25rem; }
-  .controls button { padding: 0.8rem 1.5rem; font-weight: 600; }
-  .hint { text-align: center; margin-top: 0.75rem; font-size: 0.8rem; }
-  #done ul { list-style: none; margin: 1rem 0; }
-  #done li { border-top: 1px solid var(--line); padding: 0.75rem 0; }
+  .controls { justify-content: center; margin-top: 1.5rem; }
+  .controls button { padding: 0.75rem 1.75rem; font-weight: 500; }
+  #keep { background: var(--ink); color: var(--bg); }
+  .hint { text-align: center; margin-top: 0.9rem; font-size: 0.75rem; }
+  #done ul { margin: 1rem 0; }
+  #done li { border-top: 1px solid var(--line); padding: 0.85rem 0; font: 400 1.15rem var(--serif); }
 </style>

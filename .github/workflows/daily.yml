@@ -1,7 +1,9 @@
 name: daily bulletin
 on:
   schedule:
-    - cron: "0 4 * * *" # 07:00 Istanbul
+    # GitHub saat başındaki zamanlamaları geciktirir ya da atlar; ikinci satır yedektir.
+    - cron: "17 4 * * *" # 07:17 Istanbul
+    - cron: "47 6 * * *" # 09:47 Istanbul (yedek)
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,7 +21,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --test
-      - run: node scripts/run.mjs
+      - run: |
+          # Yedek zamanlama, bugünün bülteni varsa yeniden üretmez.
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -f "data/$(TZ=Europe/Istanbul date +%F).json" ]; then
+            echo "bugünün bülteni hazır"
+          else
+            node scripts/run.mjs
+          fi
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}

@@ -69,11 +69,11 @@ test('requests ask for low thinking, send the key as a header, log failures and 
   assert.equal(calls[0].init.headers['x-goog-api-key'], 'k');
   assert.doesNotMatch(calls[0].url, /key=/);
   assert.deepEqual(calls.map((c) => c.url.match(/models\/([^:]+)/)[1]), ['m', 'm', 'gemini-flash-lite-latest']);
-  assert.match(logs[0], /1\/3.*m.*503.*busy/);
+  assert.match(logs[0], /1\/5.*m.*503.*busy/);
 });
 
-test('gives up after 3 requests', async () => {
+test('gives up after 5 requests', async () => {
   let n = 0;
   await assert.rejects(select(items, opts(async () => { n++; return new Response('', { status: 500 }); })), /500/);
-  assert.equal(n, 3);
+  assert.equal(n, 5);
 });

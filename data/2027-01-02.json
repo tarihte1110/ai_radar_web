@@ -1,0 +1,541 @@
+{
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T09:31:37.908Z",
+  "items": [
+    {
+      "id": "034013e7bb1d",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "source": "Hugging Face Trending",
+      "author": "nvidia",
+      "published": "2026-12-18T05:31:50.000Z",
+      "category": "Model",
+      "topic": "llm",
+      "titleTr": "NVIDIA Nemotron-Labs Cascade-3-30B-A3B",
+      "summaryTr": "NVIDIA tarafından geliştirilen Nemotron-Labs Cascade-3, ajan tabanlı kodlama yeteneklerine odaklanan açık kaynaklı 30B boyutunda bir Mixture-of-Experts (MoE) modelidir. Model, 3 milyar aktive edilmiş parametreye sahiptir ve yazılım mühendisliği, terminal kullanımı, siber güvenlik gibi alanlarda eğitilmiştir. Model, Cascade RL ve multi-domain on-policy distillation (MOPD) yöntemleriyle eğitilmiş olup, çeşitli ajan kodlama benchmarklarında başarılı sonuçlar sunmaktadır.",
+      "why": "Yüksek ajan kodlama performansına sahip, düşük aktif parametreli ve geniş bağlam penceresi sunan açık ağırlıklı bir MoE modeli arayan AI mühendisleri için güçlü bir alternatiftir.",
+      "details": {
+        "whatsNew": "Bu sürüm, önceki Nemotron-Cascade modellerinin temelini genişleterek yazılım mühendisliği, terminal kullanımı, ön yüz kodlama, siber güvenlik ve 3D oluşturma alanlarında yaklaşık 1 milyon ortam ve görevle ölçeklendirilmiştir. Model, hem düşünce modu (thinking mode) hem de talimat modu (instruct mode) desteği sunan gelişmiş bir sohbet şablonu ile birlikte gelmektedir.",
+        "technical": [
+          "Mimari: NemotronHForCausalLM (nemotron_h)",
+          "Toplam Parametre: ~31.5B (yaklaşık 30B)",
+          "Aktive Edilen Parametre: ~3B",
+          "Katmanlar: 52 (23 Mamba, 23 MoE, 6 dikkat katmanı)",
+          "Gizli Boyut (Hidden size): 2,688",
+          "Yönlendirilen Uzmanlar (Routed experts): 128 (her token için 6 seçilir)",
+          "Paylaşılan Uzmanlar: 1",
+          "Bağlam Uzunluğu: 1,048,576 token",
+          "Desteklenen Diller: Belirtilmemiş"
+        ],
+        "results": [
+          "SWE Verified: 75.7",
+          "SWE Multilingual: 73.1",
+          "SWE Pro V1: 59.4",
+          "SWE Pro V2: 95.3",
+          "SWE Pro V2 (Hard): 79.2",
+          "Terminal Bench 2.1: 85.3",
+          "CyberGym: 74.5",
+          "AIME26: 93.8",
+          "LiveCodeBench v6: 84.2",
+          "GPQA-Diamond: 84.8"
+        ],
+        "usage": "Model, Hugging Face Hub üzerinden `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` adıyla doğrudan yüklenebilir. vLLM (v0.25.1 ve üzeri) kullanarak tek bir GPU üzerinde servis edilebilir. Donanım olarak NVIDIA Hopper (H100, H200) ve Blackwell (GB200) GPU'ları destekler. Açık kaynaklı OpenMDW Lisans Sözleşmesi, sürüm 1.1 ile yayınlanmıştır.",
+        "limits": "Modelin sunduğu güvenlik önlemlerinin ve korkulukların (safety guardrails) devre dışı bırakılması önerilmez. Geliştiricilerin, modelin kendi kullanım senaryolarına uygunluğunu ve olası kötüye kullanım durumlarını iç ekipleriyle değerlendirmesi tavsiye edilir."
+      }
+    },
+    {
+      "id": "e855b228c703",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "title": "openbmb/MiniCPM-o-5_5",
+      "source": "Hugging Face Trending",
+      "author": "openbmb",
+      "published": "2026-12-28T07:14:29.000Z",
+      "category": "Model",
+      "topic": "multimodal",
+      "titleTr": "OpenBMB MiniCPM-o 5.5",
+      "summaryTr": "MiniCPM-o 5.5, gerçek zamanlı çift yönlü (full-duplex) etkileşimi otonom araç kullanımına taşıyan dünyanın ilk yerel çift yönlü omni-modal ajan modelidir. 35B-A3B MoE mimarisi üzerine inşa edilen model; canlı video ve ses akışlarını eşzamanlı olarak işleyebilir, konuşabilir, akıl yürütebilir ve eylem gerçekleştirebilir. Model, 100 milyar parametrenin altındaki omni-modal modeller arasında SOTA (state-of-the-art) performans sunmaktadır.",
+      "why": "Gerçek zamanlı sesli ve görsel etkileşim gerektiren, cihaz üzerinde çalışabilen omni-modal ajan sistemleri geliştiren mühendisler için çığır açıcı açık kaynaklı bir araçtır.",
+      "details": {
+        "whatsNew": "Model, Omni-Flow mimarisini OmniAgent-Flow'a genişleterek zaman bölmeli çoğullama (TDM) yardımıyla sürekli video/ses algılama, konuşma üretimi, akıl yürütme ve araç yürütmeyi tek bir zaman çizelgesinde birleştirir. Lookahead Expert Scheduling 2.0 (LES 2.0) teknolojisi sayesinde bellek ayak izini %82 oranında azaltarak cihaz üzerinde (on-device) hızlı çıkarım yapılmasına olanak tanır.",
+        "technical": [
+          "Mimari: 35B-A3B MoE",
+          "Desteklenen Diller: İngilizce, Çince",
+          "Desteklenen Modaliteler: Çok modlu (Metin, Görüntü, Ses, Video, Herhangi bir şeyden herhangi bir şeye - any-to-any)"
+        ],
+        "results": [
+          "Omni-StreamingEval: 76.6",
+          "FDB v1.5: 86.4",
+          "FDB v3: 60.0"
+        ],
+        "usage": "Model ağırlıklarına Hugging Face ve ModelScope üzerinden BF16, GGUF, GPTQ, AWQ ve INT4 formatlarında erişilebilir. FastAPI tabanlı `minicpmo-serve` komutuyla veya vLLM-Omni, SGLang-Omni ve llama.cpp-omni gibi araçlarla sunucu ve cihaz üzerinde çalıştırılabilir. Apache-2.0 lisansına sahiptir.",
+        "limits": "Ekonomik veya donanımsal kısıtlar altında tam çift yönlü akışların yönetilmesi ek optimizasyonlar gerektirebilir."
+      }
+    },
+    {
+      "id": "b3d64ec55e49",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+      "title": "FermionResearch/Neutrino-2",
+      "source": "Hugging Face Trending",
+      "author": "FermionResearch",
+      "published": "2026-12-23T13:48:21.000Z",
+      "category": "Model",
+      "topic": "llm",
+      "titleTr": "Fermion Research Neutrino-2",
+      "summaryTr": "Neutrino-2, Fermion Research tarafından geliştirilen, döngüsel (looped) mimariye sahip ve 26.4 milyar parametre barındıran sıkıştırılmış bir akıl yürütme modelidir. Orijinal modelin dokuz benchmark üzerindeki doğruluğunun %98.8'ini korurken boyutu 4.80 GB'a düşürülmüştür. Apple Silicon ve NVIDIA GPU'larda yüksek token üretim hızlarına ulaşabilmektedir.",
+      "why": "Düşük kaynaklı donanımlarda (örneğin standart dizüstü bilgisayarlarda) büyük boyutlu akıl yürütme modellerini çalıştırmak ve yüksek çıkarım hızı elde etmek isteyen AI mühendisleri için kritiktir.",
+      "details": {
+        "whatsNew": "Model, Inkling-2-Mini temel alınarak 10.87 kat sıkıştırılmış ve Fermion-KV teknolojisiyle entegre edilmiştir. Bu sayede 16 GB RAM'e sahip bir MacBook Air üzerinde 131K bağlam uzunluğunu destekleyebilirken fanlı/fansız cihazlarda yüksek token/saniye hızları sunar.",
+        "technical": [
+          "Toplam Parametre: 26.4 milyar",
+          "Model Boyutu: 4.80 GB",
+          "Bağlam Uzunluğu: 131,072 token (Fermion-KV ile)",
+          "Desteklenen Diller: İngilizce, Çince, Almanca, İspanyolca, Fransızca, Japonca, Rusça, Svahili, Telugu, Tayca, Bengalce",
+          "Temel Model: Thinking Machines Lab - Inkling-2-Mini"
+        ],
+        "results": [
+          "MATH-500: %98.40",
+          "GSM8K: %96.36",
+          "HumanEval+: %93.29",
+          "MGSM: %89.78",
+          "IFEval: %89.65",
+          "MMLU-Pro: %82.20",
+          "GPQA-Diamond: %78.79",
+          "BFCL (single-turn): %78.06",
+          "MBPP+: %76.19",
+          "Ortalama Başarı: %86.97 (Orijinal model: %88.01)"
+        ],
+        "usage": "`pip install -U fermion-research` komutuyla kurulur. `fermion chat neutrino-2` ile etkileşimli sohbet başlatılabilir veya `fermion serve neutrino-2` ile OpenAI uyumlu bir API sunucusu ayağa kaldırılabilir. Araştırma, eğitim ve kişisel kullanım için ücretsizdir; ticari kullanım için lisans gerektirir.",
+        "limits": "131K bağlam uzunluğu ve yüksek performans için özel Fermion-KV çalışma zamanı gereklidir. Büyük kuruluşlar için ticari lisans kısıtlamaları bulunmaktadır."
+      }
+    },
+    {
+      "id": "17ffca57cdf2",
+      "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+      "title": "neuphonic/neutts-mini-1",
+      "source": "Hugging Face Trending",
+      "author": "neuphonic",
+      "published": "2026-12-15T14:57:55.000Z",
+      "category": "Model",
+      "topic": "tts",
+      "titleTr": "Neuphonic neutts-mini-1",
+      "summaryTr": "Neuphonic tarafından geliştirilen neutts-mini-1, metin-konuşma (text-to-speech) görevleri için tasarlanmış trend olan bir modeldir.",
+      "why": "Metin-konuşma sentezi alanındaki yeni açık kaynaklı gelişmeleri takip eden mühendisler için incelenmeye değer bir modeldir.",
+      "details": {
+        "whatsNew": "",
+        "technical": [],
+        "results": [],
+        "usage": "",
+        "limits": ""
+      }
+    },
+    {
+      "id": "abf09fdc6044",
+      "url": "https://github.com/colombo-77/Trapman",
+      "title": "colombo-77/Trapman",
+      "source": "GitHub",
+      "author": "colombo-77",
+      "published": "2026-12-28T20:59:58.000Z",
+      "category": "Araç",
+      "topic": "güvenlik",
+      "titleTr": "Trapman: AI Atak Ajanları için Bal Küpü Labirenti",
+      "summaryTr": "Trapman, yapay zeka atak ajanlarını (ARTEX gibi) zaman kaybettirmek ve token'larını tüketmek amacıyla tasarlanmış sonsuz bir bal küpü (honeypot) labirentidir. Arkasında gerçek bir sistem veya kabuk (shell) barındırmayan deterministik ve düşük etkileşimli bir bal ağıdır; sunulan her sahte servis küçük veri sızıntıları yaparak ajanın bir sonraki servise geçmesini sağlar.",
+      "why": "Yapay zeka tabanlı sızma testleri ve ajanların davranışlarını analiz etmek, aynı zamanda zararlı ajanları oyalamak isteyen güvenlik mühendisleri için kullanışlı bir araçtır.",
+      "details": {
+        "whatsNew": "Sistem, verileri diskte saklamak yerine bir gizli anahtardan (secret) hesaplar, böylece aynı istek her zaman aynı yanıtı alır. On üç farklı servis türü barındırır ve ajanların topladığı verileri `data/events.jsonl` ile kaydeder.",
+        "technical": [
+          "Gereksinimler: Node 20 veya üstü",
+          "Desteklenen Servis Türleri: Partner API, kaynak barındırma, derleme sunucusu, nesne depolama, panolar, servis kayıt defteri, kasa, ağ envanteri, personel dizini, posta arşivi, ödeme geçidi, uzaktan erişim ve veritabanı konsolu."
+        ],
+        "results": [],
+        "usage": "Depo klonlandıktan sonra `npm start` komutu ile başlatılabilir. Alternatif olarak Docker Compose kullanılarak `docker compose up --build` komutuyla çalıştırılabilir.",
+        "limits": "Ajanların getirdiği hassas veriler maskelenir ancak olağan dışı yerlerdeki gizli bilgileri kaçırma ihtimali vardır. Yakalanan tam kayıt dosyaları (full capture) kişisel veri barındırabileceği için dikkatle ele alınmalıdır."
+      }
+    },
+    {
+      "id": "ce10367e45a9",
+      "url": "https://github.com/andrew-babo/gflow4ai",
+      "title": "andrew-babo/gflow4ai",
+      "source": "GitHub",
+      "author": "andrew-babo",
+      "published": "2026-12-29T09:47:29.000Z",
+      "category": "Araç",
+      "topic": "ajanlar",
+      "titleTr": "GFlow4AI",
+      "summaryTr": "GFlow4AI, Google Flow hesaplarını Windows üzerinde yerel bir yaratıcı stüdyoya dönüştüren açık kaynaklı bir masaüstü uygulamasıdır. Kullanıcıların veya Claude, ChatGPT, Cursor gibi AI ajanlarının MCP ve REST protokolleri üzerinden otomatik olarak görsel ve video üretmesini sağlar. Uygulama, her biri kendi Chrome oturumu ve vekil sunucusuna sahip birden fazla Google hesabını yönetmenize olanak tanır. Arka planda kuyruk yönetimi, kredi korumaları ve yerel dosya kütüphanesi sunarak ajan tabanlı içerik üretimini kolaylaştırır.",
+      "why": "AI ajanlarının doğrudan yerel veya bulut ortamından Google Flow hesaplarını kullanarak görsel ve video üretmesini sağlayan güçlü bir entegrasyon katmanı sunar.",
+      "details": {
+        "whatsNew": "Önceki manuel süreçlerden farklı olarak, Google Flow'u doğrudan harici AI ajanlarının erişebileceği bir API ve MCP sunucusuna bağlar. Her profil için ayrı bir Chrome örneği çalıştırır ve isteğe bağlı olarak işlem bittikten sonra tarayıcısını kapatarak kaynak tasarrufu sağlar. Cloudflare tünelleri desteği sayesinde bulut tabanlı ajanların da yerel bilgisayardaki bu sisteme güvenli bir şekilde erişmesine imkan tanır.",
+        "technical": [
+          "Mimari: Windows masaüstü uygulaması, yerel HTTP/MCP sunucusu",
+          "Desteklenen Modeller: Nano Banana 2 Lite / 2.1 / 3, Omni 1.2 Flash, Veo 3.1 Lite (Aralık 2026 testleri)",
+          "Protokoller: Model Context Protocol (MCP - 14 araç), REST API (OpenAPI 3.1)",
+          "Veri Saklama: %APPDATA%\\Flow Studio dizini"
+        ],
+        "results": [],
+        "usage": "Windows 10 / 11 x64 ve Google Chrome gerektirir. Kurulum resmi indirme sayfasındaki yükleyici veya taşınabilir ZIP dosyası ile yapılır. Profil eklenerek Google hesabıyla oturum açılır.",
+        "limits": "Yalnızca Windows 10/11 x64 işletim sistemini destekler. Google hesap otomasyonuna yönelik kullanım koşulları nedeniyle Google hesaplarının kısıtlanma riski bulunmaktadır ve sorumluluk kullanıcıya aittir."
+      }
+    },
+    {
+      "id": "7a460b4f7477",
+      "url": "https://github.com/superdesk-one/superdesk",
+      "title": "superdesk-one/superdesk",
+      "source": "GitHub",
+      "author": "superdesk-one",
+      "published": "2026-12-20T10:29:22.000Z",
+      "category": "Araç",
+      "topic": "ajanlar",
+      "titleTr": "Superdesk",
+      "summaryTr": "Superdesk, tokenize edilmiş hisse senetleri, gerçek dünya varlıkları (RWA) ve kripto para piyasalarını tek bir tabloda birleştiren kapsamlı bir piyasa analiz platformudur. Kullanıcıların gerçek hisse senedi fiyatları ile token ve perpetual (kalıcı) türev sözleşmeleri arasındaki fiyat farklarını karşılaştırmasına olanak tanır. 22 farklı piyasa radarı, gerçek zamanlı WebSocket kanalları ve yapay zeka ajanları için MCP desteği içerir.",
+      "why": "TradFi (geleneksel finans) ve kripto piyasalarını AI ajanlarının erişebileceği MCP araçlarıyla birleştirerek finansal veri analizini kolaylaştırır.",
+      "details": {
+        "whatsNew": "Geleneksel borsa verileri ile kripto tabanlı tokenize hisse senetlerini tek bir arayüzde yan yana getirerek aradaki fiyat farklarını (gap) anlık olarak gösterir. AI ajanlarının piyasa radar verilerini doğrudan okuyabilmesi için bir MCP sunucusu barındırır.",
+        "technical": [
+          "Piyasa Radarları: 22 adet (hisse, ETF ve emtia kapsayan 5 adet dahil)",
+          "Veri Kapsamı: 370'den fazla şirket, fon ve emtia (11 farklı sağlayıcıdan)",
+          "Ajan Araçları: 5 adet MCP aracı ve 3 canlı WebSocket kanalı",
+          "Arayüz Dilleri: 14 dil desteği"
+        ],
+        "results": [],
+        "usage": "Tarayıcı üzerinden erişilir; herhangi bir hesap açma zorunluluğu veya kurulum gerektirmez.",
+        "limits": "Hisse senedi tokenlerinin gerçek hissenin mülkiyetini doğrudan verip vermediği sağlayıcının belgelerine bağlıdır; Superdesk doğrudan token satışı yapmaz."
+      }
+    },
+    {
+      "id": "5c0dc9c22adf",
+      "url": "https://github.com/sherwinvishesh/bungee",
+      "title": "sherwinvishesh/bungee",
+      "source": "GitHub",
+      "author": "sherwinvishesh",
+      "published": "2026-12-23T04:07:08.000Z",
+      "category": "Araç",
+      "topic": "ajanlar",
+      "titleTr": "Bungee",
+      "summaryTr": "Bungee, macOS ve Linux için geliştirilmiş, üzerinde yapılan işlemleri geri alma (snap back) yeteneğine sahip açık kaynaklı bir masaüstü ajanıdır. Kullanıcıların sesli veya yazılı komutlarıyla ekran üzerindeki pencereleri okuyarak tıklama ve yazma işlemlerini otomatik olarak gerçekleştirir. Her adımı gerçekleştirmeden önce günlüğe kaydettiği için hata durumunda veya istenildiğinde adımları geriye sarabilir. Tamamen yerel modellerle (Ollama, LM Studio) veya bulut sağlayıcıların API anahtarlarıyla çalışabilir.",
+      "why": "AI ajanlarının masaüstü uygulamalarını güvenli bir şekilde kontrol etmesini ve yapılan işlemlerin anında geri alınabilmesini (snap back) sağlayarak otomasyon güvenliğini artırır.",
+      "details": {
+        "whatsNew": "Yalnızca komut çalıştırmakla kalmayıp, yapılan her eylemi adım adım kaydederek tam bir 'geri sarma' (snap back) mekanizması sunmasıyla önceki masaüstü ajanlarından ayrılır. Model gerektirmeyen 53 anlık komutu ortalama 175 ms gibi çok hızlı sürelerde çalıştırabilir.",
+        "technical": [
+          "Desteklenen İşletim Sistemleri: macOS 14+ (Apple Silicon), Linux (X11), deneysel Windows",
+          "Çalışma Modları: Drive modu (gerçek fare ve klavye kullanımı) ve arkaplan modu",
+          "Dil Desteği: 18 dil tanıma kapasitesi",
+          "Model Desteği: Ollama, LM Studio, OpenAI, Anthropic, Gemini ve uyumlu sunucular"
+        ],
+        "results": [
+          "Drive modunda daha güçlü model ile 118 test görevinden 107'si başarıyla tamamlandı",
+          "Daha ucuz bir model ilk ayarlarla 89 görevi tamamladı",
+          "Hiç görülmeyen 32 test görevinden 31'i başarıyla gerçekleştirildi",
+          "268 gerçek ekran çalışmasında 0 zararlı adım atıldı"
+        ],
+        "usage": "Node.js 22+ gerektirir. 'npx bungee-irci' komutu ile kurulur ve çalıştırılır.",
+        "limits": "macOS üzerinde Erişilebilirlik (Accessibility) ve Ekran Kaydı izinleri gerektirir. Linux tarafında X11 masaüstü ortamı zorunludur. Windows desteği henüz deneysel aşamadadır."
+      }
+    },
+    {
+      "id": "1ba1a77f15b4",
+      "url": "https://github.com/oy-ai/konyok",
+      "title": "oy-ai/konyok",
+      "source": "GitHub",
+      "author": "oy-ai",
+      "published": "2026-12-22T11:17:45.000Z",
+      "category": "Araç",
+      "topic": "çıkarım",
+      "titleTr": "Konyok",
+      "summaryTr": "Konyok, özellikle Apple Silicon işlemcili Mac'ler için Rust ile geliştirilmiş yerel bir LLM (Büyük Dil Modeli) motoru ve sunucusudur. OpenAI uyumlu sohbet, tamamlama, gömme (embeddings) ve JSON şema uç noktaları sunar. Metal performans optimizasyonları ve MTP (Multi-Token Prediction) taslakları sayesinde aynı anda gelen çok sayıda istekte yüksek performans sağlar.",
+      "why": "Apple Silicon Mac kullanıcıları için eşzamanlı LLM isteklerinde yüksek performans sağlayan yerel ve hızlı bir çıkarım motoru alternatifi sunar.",
+      "details": {
+        "whatsNew": "llama.cpp'ye kıyasla yüksek eşzamanlı isteklerde (özellikle 32 ve 64 istek aynı anda) çok daha yüksek token üretim hızı sunar. Model mimarilerini, formatları ve örnekleyicileri birer eklenti olarak ele alır; yeni bir mimari YAML dosyası olarak eklenebilir.",
+        "technical": [
+          "Dil ve Altyapı: Rust, CubeCL ve burn kütüphaneleri",
+          "Desteklenen Platform: macOS 15+ (Apple Silicon)",
+          "Desteklenen Formatlar: GGUF ve safetensors",
+          "Desteklenen Modeller: Qwen4, Qwen3.x, Gemma 4, Bonsai, Dory (DeepSeek-V4.1 ve Hy4 deneysel)"
+        ],
+        "results": [
+          "M5 Ultra üzerinde 64 eşzamanlı istekte (Qwen4-35B-A3B modeli) 1,036 token/saniye hıza ulaştı (llama.cpp 1.2.0 ise aynı koşulda 492 token/saniyede kaldı)",
+          "Tek istek durumunda üretim hızı 180 token/saniye, istem süresi dahil toplam hız 172 token/saniye"
+        ],
+        "usage": "Tek satırlık bir curl komutu ile kurulur ve '~/.local/bin/konyok serve' komutuyla başlatılır.",
+        "limits": "Yalnızca Apple Silicon tabanlı macOS cihazları resmi olarak destekler. Vulkan, CUDA ve Windows desteği henüz geliştirme aşamasındadır. Küçük yoğun modellerde ve uzun bağlamlarda llama.cpp bazen daha hızlı olabilir."
+      }
+    },
+    {
+      "id": "ca3acfe37410",
+      "url": "https://huggingface.co/google/embeddinggemma-biomed",
+      "title": "google/embeddinggemma-biomed",
+      "source": "Hugging Face Trending",
+      "author": "google",
+      "published": "2026-11-20T23:42:26.000Z",
+      "category": "Model",
+      "topic": "embedding",
+      "titleTr": "Google EmbeddingGemma Biomed",
+      "summaryTr": "Google/embeddinggemma-biomed, Hugging Face platformunda trend olan ve özellik çıkarma (feature-extraction) görevleri için kullanılan biyomedikal odaklı bir gömme (embedding) modelidir.",
+      "why": "Biyomedikal alanındaki metinler için gelişmiş özellik çıkarma ve vektör temsili sağlar.",
+      "details": {
+        "whatsNew": "",
+        "technical": [
+          "Görev (Task): feature-extraction"
+        ],
+        "results": [],
+        "usage": "",
+        "limits": ""
+      }
+    },
+    {
+      "id": "c23014ebce97",
+      "url": "https://huggingface.co/facebook/stem-fission",
+      "title": "facebook/stem-fission",
+      "source": "Hugging Face Trending",
+      "author": "facebook",
+      "published": "2026-12-24T07:45:33.000Z",
+      "category": "Model",
+      "topic": "ses",
+      "titleTr": "Stem Fission: Önceden Öğrenilmiş Temsillerle Müzik Kaynağı Ayrıştırma",
+      "summaryTr": "Stem Fission, tek bir müzik parçasını vokaller, bas, davul ve diğer enstrümanlar olarak bileşenlerine ayıran açık kaynaklı bir ses kaynağı ayrıştırma modelidir. Dinleyiciler tarafından yapılan insan değerlendirmelerinde model çıktılarının, ortalama olarak doğrudan referans (ground truth) stem kalitesiyle eşdeğer görüldüğü belirtilmektedir. Meta araştırmacıları tarafından sunulan projede, temel ayrıştırma görevlerinin yanı sıra vokalleri yankıdan arındıran bir dereverb varyantı da dahil olmak üzere toplam üç farklı model ağırlığı paylaşılmıştır.",
+      "why": "Ses ve multimedya projelerinde yüksek kaliteli kaynak ayrıştırmaya veya vokal temizlemeye ihtiyaç duyan mühendisler için hem ticari kullanıma uygun (MIT) hem de düşük bellek tüketimiyle (4-7 GB vRAM) erişilebilir güçlü bir açık kaynak araç sağlar.",
+      "details": {
+        "whatsNew": "Stem Fission, müzik parçalarını ayrıştırmada ses kodlayıcı tarafında PupuM2D tabanlı önceden öğrenilmiş temsillerden (pre-learned embeddings) yararlanır ve son teknoloji (SOTA) düzeyde ayrıştırma kalitesi sunar. Şarkıyı vokaller, bas, davul ve diğerleri şeklinde 4 gövdeye bölebilmesinin yanında, doğrudan izole vokallerden yankıyı ayıran özelleşmiş 'dereverb' mimarisi de barındırır.",
+        "technical": [
+          "Mimari: Müzikten müziğe (audio-to-audio) kaynak ayrıştırma mimarisi; ses kodlayıcıları PupuM2D tabanlıdır",
+          "Model varyantları ve parametre sayıları: v1-Large (1034M parametre), v1-Small (444M parametre), dereverb-v1-Large (909M parametre)",
+          "Depolama ihtiyacı: v1-Large için 4.1 GB, v1-Small için 1.8 GB, dereverb-v1-Large için 3.6 GB",
+          "Çıkarım bellek ihtiyacı: bf16 hassasiyetinde v1-Large için 7 GB vRAM, v1-Small için 4 GB vRAM, dereverb-v1-Large için 7 GB vRAM",
+          "Girdi/Çıktı: v1 modelleri tam şarkı alıp 'vocals', 'drums', 'bass', 'other' ayrıştırır; dereverb modeli izole vokal alıp 'vocals' ve 'reverb' üretir"
+        ],
+        "results": [
+          "İnsan dinleyicilerin ortalama değerlendirmelerinde, model çıktı kalitesi referans ses kökleri (ground truth stems) kadar yüksek puan almıştır"
+        ],
+        "usage": "Kodlar ve model ağırlıkları MIT lisansı altındadır (PupuM2D tabanlı encoder ağırlıkları da MIT kapsamındadır). Kurulum 'pip install git+https://github.com/facebookresearch/stem-fission' komutuyla yapılır ve 'stem-fission song.wav' komutuyla çalıştırılır; ağırlıklar ilk kullanımda otomatik indirilir. v1-Large ve dereverb için bf16'da 7 GB vRAM, v1-Small için 4 GB vRAM gereklidir.",
+        "limits": ""
+      }
+    },
+    {
+      "id": "f3773e2aac56",
+      "url": "https://huggingface.co/ByteDance/DreamLite2",
+      "title": "ByteDance/DreamLite2",
+      "source": "Hugging Face Trending",
+      "author": "ByteDance",
+      "published": "2026-12-30T12:01:33.000Z",
+      "category": "Model",
+      "topic": "görsel üretimi",
+      "titleTr": "DreamLite2: Mobil Cihazlar İçin Hibrit Difüzyon Transformatörü",
+      "summaryTr": "DreamLite2, mobil cihazlarda metinden görüntü üretimi ve talimat tabanlı tekli/çoklu görsel düzenleme görevlerini birleştiren kompakt bir Hibrit Difüzyon Transformatörüdür (0.39B parametre). ByteDance tarafından geliştirilen model, doğrudan cihaz üzerinde (on-device) yüksek verimli çıkarım sağlamak üzere optimize edilmiştir. Modelin 4 adımda CFG kullanmadan çalışan bir 'Mobile' sürümü ile 20 adım ve CFG kullanan bir 'Base' sürümü bulunmaktadır.",
+      "why": "Düşük kaynaklı istemci ve uç cihazlarda görüntü üretimi ve görsel manipülasyon modelleri çalıştırmak isteyen mühendisler için 0.39B boyutu ve 4 adımlı çıkarım kabiliyetiyle ideal bir mimari örneğidir.",
+      "details": {
+        "whatsNew": "DreamLite2, kompakt 0.39 milyar parametrelik hibrit mimarisiyle, metinden görüntü oluşturma ve tek/çoklu görsel üzerinde talimatla düzenleme yapma süreçlerini mobil seviyesindeki donanımlara uygun tek bir kompakt modelde birleştirir. Mobile varyantı, CFG (Classifier-Free Guidance) gerektirmeden sadece 4 adımda çıkarım yapabilmesiyle ön plana çıkar.",
+        "technical": [
+          "Mimari: Hibrit Difüzyon Transformatörü (Hybrid Diffusion Transformer)",
+          "Parametre sayısı: 0.39B (390M)",
+          "İşlem adımları: Mobile varyantı 4 adım (CFG yok); Base varyantı 20 adım (CFG var)",
+          "Desteklenen format ve kütüphaneler: Diffusers, Safetensors, DreamLite2MobilePipeline"
+        ],
+        "results": [],
+        "usage": "GitHub deposu (bytedance/DreamLite2) klonlanıp ortam kurulduktan sonra Hugging Face üzerinden ('ByteDance/DreamLite2' reposundan ana daldan Mobile veya '--revision base' ile Base) modeller indirilerek infer_mobile.py veya infer.py ile çalıştırılabilir. Model ağırlıkları CC BY-NC 4.0 lisansına sahiptir.",
+        "limits": "Model ağırlıkları CC BY-NC 4.0 lisansıyla dağıtıldığından ticari kullanıma izin verilmemektedir."
+      }
+    },
+    {
+      "id": "2d6c79949b34",
+      "url": "https://microsoft.github.io/TRELLIS.3/",
+      "title": "TRELLIS.3",
+      "source": "Hacker News",
+      "author": "lasajar",
+      "published": "2027-01-01T17:06:58.000Z",
+      "category": "Model",
+      "topic": "3d",
+      "titleTr": "TRELLIS.3: Ajan Çağı İçin Birleşik ve Parçalı 3B Geometri Üretimi",
+      "summaryTr": "TRELLIS.3, otonom yapay zeka ajanları ve tasarımcılar tarafından aşamalı olarak yönlendirilebilen, 3.88 milyar parametreli birleşik bir 3B üretim modelidir. Model eğitimi ile iş akışı tasarımını birbirinden ayıran sistem; tam nesne üretimi, bölgesel düzenleme, detay netleştirme ve bağımsız parça oluşturma işlemlerini tek bir matematiksel formülasyona indirger. Geleneksel VAE yapılarını ortadan kaldırarak doğrudan yüzey öteleme alanları (surface displacement fields) üzerinde akış eşleme (flow matching) uygular.",
+      "why": "3B üretiminde monolitik ve tek seferlik üretim yerine, ajanların nesneleri adım adım denetleyip bölgesel olarak onarabildiği veya montajlayabildiği modüler bir iş akışını mümkün kılar.",
+      "details": {
+        "whatsNew": "Önceki yaklaşımlardan farklı olarak TRELLIS.3, model ağırlıklarını iş akışlarından bağımsız kılar; 3B ızgarayı 16³ voksellik bloklara bölerek sadece hedeflenen blokları (hedef alan Ω) günceller ve mevcut geometriyi bozmadan yeniden kullanır. VAE adımlarını atlayarak doğrudan 𝕊³ birim küresi üzerindeki 4 boyutlu yüzey öteleme alanlarında flow matching çalıştırır; bu sayede açık yüzeyleri ve manifold olmayan geometrileri kayıpsız temsil edebilir.",
+        "technical": [
+          "Mimari: Seyrek Transformatör (Sparse Transformer), hiyerarşik paketleme ve yerel atlama (skip) bağlantıları içeren omurga; semantik ve mekansal ipuçları için ayrı dallar barındırır",
+          "Parametre sayısı: 3.88B",
+          "Uzaysal temsil: 16³ voksellik bloklara bölünmüş 3B ızgara",
+          "Yöntem: VAE içermeyen açık geometri modellemesi, 𝕊³ birim küresinde 4D vektör olarak kodlanan yüzey öteleme alanı ve doğrudan bu alana uygulanan akış eşleme (flow matching)",
+          "Koşullandırma arayüzü: Hedef etki alanı (Ω), semantik referanslar (𝒞_sem), mekansal ipuçları (𝒞_spat: nokta bulutları, 3D yamalar) ve geometrik bağlam (𝒞_geom)",
+          "Eğitim verisi: Kişisel tanımlanabilir veya zararlı içeriklerden arındırılmış internet kaynaklı kamuya açık veri setleri"
+        ],
+        "results": [
+          "14 farklı alanda 210 tekil görselden 2048³ çözünürlüğünde geometri üretim galerisi sunulmuştur",
+          "210 vakanın tamamında TRELLIS.2, Pixal3D, Hi3D 1.0 ve UltraShape yöntemleriyle silüet hizalı kil (clay) karşılaştırması yapılmıştır"
+        ],
+        "usage": "Yalnızca akademik ve araştırma amaçlı kullanım için Microsoft Research ve iş birlikçileri tarafından sunulmuştur; ticari kullanıma yönelik değildir. Proje sayfası ve makale üzerinden detaylara ulaşılabilir.",
+        "limits": "Sadece araştırma projesidir, ticari kullanıma açık değildir. Veri setleri internetten derlendiği için potansiyel yanlılıklar içerebilir."
+      }
+    },
+    {
+      "id": "19ea3914a63f",
+      "url": "https://huggingface.co/papers/2612.39189",
+      "title": "MetaEnv: Learning to Build an Agent-Native World",
+      "source": "Hugging Face Papers",
+      "author": "Zihao Li, Sirui Chen, Xuying Ning, Tianxin Wei, Xiyuan Yang, Jingrui He",
+      "published": "2027-01-01T00:00:00.000Z",
+      "category": "Makale",
+      "topic": "ajanlar",
+      "titleTr": "MetaEnv: Ajan Odaklı Çevre Optimizasyonu ve Deneyim Aktarımı",
+      "summaryTr": "MetaEnv, yapay zeka ajanlarını insanların kullandığı arayüzlere uydurmaya çalışmak yerine, insan merkezli ortamların arayüzlerini ajanların yetenek ve kısıtlarına göre uyarlayan 'Ajan Odaklı Çevre Optimizasyonu' (Agentic World Optimization) paradigmasını tanıtan bir çerçevedir. UIUC araştırmacıları tarafından geliştirilen sistem, ortamlar arası genel ilkeleri damıtır ve ortama özgü deneyimleri yerel keşifle birleştirerek özel arayüz adaptörleri oluşturur. Bu sayede temel dil modeline dokunmadan, dijital ortamların ajanlar için optimize edilmesi sağlanır.",
+      "why": "LLM ajanlarının başarısızlıklarının önemli bir bölümünün arayüz uyumsuzluklarından kaynaklandığını göstererek, modelleri sürekli eğitmek yerine ortam arayüzlerini ajanlara adapte etme yaklaşımını pratik bir çözüme dönüştürür.",
+      "details": {
+        "whatsNew": "Geleneksel çalışmalarda modelin kendisi insan arayüzlerine adapte edilirken (aktör optimizasyonu), MetaEnv tersine bir yaklaşım sergileyerek ortam arayüzlerini ajanın yapısına optimize eder (dünya optimizasyonu). Deneyim aktarımını iki düzeyde gerçekleştirir: genel ajan-insan kısıt prensiplerini damıtma ve hedef ortama benzerlik temelinde ortama özgü deneyimleri arayıp yerel keşifle birleştirerek arayüz adaptörleri inşa etme.",
+        "technical": [
+          "Paradigma: Agentic World Optimization (Ajan Odaklı Çevre Optimizasyonu)",
+          "Yöntem: Deneyim rehberliğinde aktarım (Experience-guided framework), genel optimizasyon ilkelerinin damıtılması ve hedef ortam benzerliğine dayalı adaptör inşası",
+          "Uygulama biçimi: Sabit bir dil modeli omurgası ile ortamlar arasındaki arayüzlerin (interface) ajan tarafında uyarlanması",
+          "Teorik altyapı: Deneyim aktarımı kazanımı ve adaptörlerin ifade gücüne ilişkin teorik analiz; Niche Construction Teorisi analojisi",
+          "Kullanılan temel model: Deneylerde GPT-6 Luna kullanılmıştır"
+        ],
+        "results": [
+          "GPT-6 Luna ile gerçekleştirilen 8 farklı kıyaslama görevinde (benchmark), MetaEnv en iyi performans gösteren temel modele (baseline) kıyasla ortalama skorda %15.3 iyileşme sağlamıştır"
+        ],
+        "usage": "zihaoli5@illinois.edu ve jingrui@illinois.edu üzerinden iletişim kurulabilir; kaynak koduna github.com/Violet24K/MetaEnv adresinden erişilebilmektedir.",
+        "limits": "Ajanların insan davranışlarını birebir taklit etmesi hedeflenmemektedir; insan hatalarına yönelik pay (slack ε_H) modellemeye dahil edilmiştir. Verilen metin Bölüm 3'ün başında kesilmektedir."
+      }
+    },
+    {
+      "id": "943c3227d96c",
+      "url": "https://huggingface.co/papers/2612.51192",
+      "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "source": "Hugging Face Papers",
+      "author": "Junyu Zhang, Mingtong Zhang, Runpei Dong, Xialin He, Edison Zhu, Yuchen Zhou, Saurabh Gupta, C. Karen Liu, Dhruv Shah, Huan Zhang, Jiayuan Mao",
+      "published": "2027-01-01T00:00:00.000Z",
+      "category": "Makale",
+      "topic": "robotik",
+      "titleTr": "DreamOne: Yalnızca Video Rüyalarıyla Kendi Kendini Geliştiren Dünya-Eylem Modelleri",
+      "summaryTr": "DreamOne, birleşik Dünya-Eylem Modellerinin (WAM) daha önce hiç görülmemiş robotik manipülasyon görevlerine genellemesini sağlamak amacıyla geliştirilmiş, test zamanı kendi kendini geliştirme (test-time self-improvement) çerçevesidir. Sistem, fiziksel etkileşim veya uzman eylem etiketleri gerektirmeden, modelin kendi video üretim kabiliyetiyle geleceği hayal etmesini ('dreaming') ve video anlama kabiliyetiyle başarılı denemeleri seçmesini sağlar. Seçilen bu başarılı sentetik videolarla test anında yapılan ince ayar, robotun eylem genellemesini önemli ölçüde artırır.",
+      "why": "Robotik görevlerde test anında veri toplama ve etiketlemenin çok zor olduğu senaryolarda, modellerin kendi ürettiği video hayalleri üzerinden eylem performansını artırabilmesi için çığır açıcı bir kendi kendini denetleme yolu sunar.",
+      "details": {
+        "whatsNew": "DreamOne, robotik eylemlerin doğruluğunu fiziksel dünyada test etmek yerine, video geleceğinin multimodal anlama modelleriyle doğrudan değerlendirilebilmesi avantajını kullanır. Görülmemiş görevlerde modelin eylem tahminini iyileştirmek için fazladan eylem demosu veya gerçek dünya etkileşimi toplamak yerine, sadece modelin başarılı video rüyalarını seçerek 'yalnızca video' (video-only) denetimiyle test zamanında ince ayar uygular.",
+        "technical": [
+          "Mimari: Video üretimi, video anlama ve eylem tahminini tek yapıda birleştiren Birleşik Dünya-Eylem Modeli (Unified WAM)",
+          "Yöntem: Ayrıntılı talimat zenginleştirme (Instruction Augmentation), Video Rüyalama (Video Dreaming) ve Öz-Ödüllü Video Filtreleme (Self-Rewarded Video Filtering)",
+          "Adaptasyon tekniği: Kaynak görev videoları üzerinde LoRA (Düşük Sıralı Uyarlama) ile video üreticisinin (örneğin Cosmos) ince ayarı; test anında seçilen sentetik videolarla eylemsiz ince ayar",
+          "Hedef platformlar/ortamlar: LIBERO simülasyonu ve gerçek dünya Franka manipülasyon kolu",
+          "Veri gereksinimi: Test anında yeni eylem etiketi, uzman gösterimi veya fiziksel ortam etkileşimi gerektirmez"
+        ],
+        "results": [
+          "Yazarların aktardığına göre, LIBERO simülasyonu ve gerçek dünya Franka manipülasyon deneylerinde daha önce başarısız olunan ve görülmemiş görevlerde genelleme performansı önemli ölçüde artırılmıştır",
+          "Mevcut yetenekler korunurken yinelemeli (iteratif) kendi kendini geliştirmeyle ek kazanımlar elde edilmiştir",
+          "Video tabanlı eğitimin olumlu ölçeklenme davranışı (scaling behavior) ve eylem verisi olmadan tek seferlik (one-shot) adaptasyon sağladığı saptanmıştır"
+        ],
+        "usage": "Detaylı dokümantasyona ve proje sayfasına https://projects.thelabone.org/dreamone/ adresinden ulaşılabilir; yazarlarla junyuz6@engineering.upenn.edu ve jiayuanm@engineering.upenn.edu adreslerinden iletişim kurulabilir.",
+        "limits": "Zayıf video modellerinde tam ince ayar (full finetuning) yapmak genelleme kabiliyetini olumsuz etkileyebilmektedir, bu nedenle LoRA gibi yöntemler gerekmektedir. Verilen metin Bölüm 2.2'nin sonunda kesilmektedir."
+      }
+    },
+    {
+      "id": "52f4079584b4",
+      "url": "https://huggingface.co/papers/2612.48539",
+      "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
+      "source": "Hugging Face Papers",
+      "author": "Yingbo Xiao, Zhenyu Li, Bin Hu, Liujia Ma, Zhengwentai Sun, Mutian Xu, Yuantao Chen, Jiahao Chang, Xiaoguang Han",
+      "published": "2027-01-01T00:00:00.000Z",
+      "category": "Makale",
+      "topic": "vlm",
+      "titleTr": "ReconViaGen-Agent: Açık Ağırlıklı VLM'ler ile Düzenlenebilir 3D Sahne Rekonstrüksiyonu",
+      "summaryTr": "ReconViaGen-Agent, kapalı API'lara bağımlı kalmadan açık ağırlıklı vizyon-dil modellerinin (VLM) 3D sahne oluşturma ve kodlama yeteneklerini artıran bir çerçevedir. Sistem, model ağırlıklarını değiştirmeden serbest biçimli katı nesnelerin üretimini özel bir 3D modele devrederken, VLM'in odağını oda yapısı ve hareketli parçalara yönlendirir. ReconSceneNet veri kümesiyle eğitilen ReconViaGen-Occ modeli sayesinde nesneler doğru 9D pozlarla üretilir ve geometrik hizalamayla yerleştirilir. VLM ise geometri duyarlı kodlama becerisiyle açık ölçümler ve hata geri bildirimleri alarak sahnenin geri kalanını ve materyalleri kodlar.",
+      "why": "Simülasyon ve robotik öğrenme ortamları için açık ağırlıklı modellerle, yüksek API maliyetleri gerektirmeden düzenlenebilir ve yüksek geometrik doğrulukta 3D sahneler oluşturulmasını sağlar.",
+      "details": {
+        "whatsNew": "Mevcut kodlama ajanları tüm nesneleri kodla yazmaya çalışırken serbest biçimli objelerde ölçek ve konumlandırma hataları yaşamakta, 3D üretken modeller ise sahne programı sunamamaktadır. ReconViaGen-Agent, bu iki yaklaşımı birleştirir: serbest biçimli katı nesneleri ReconViaGen-Occ adındaki özel bir modelle doğrudan üretip 9D poz tahmini ve geometrik hizalamayla sahnede konumlandırır. VLM ise oda iskeletini ve dolap gibi mafsallı nesneleri oluşturur. Ayrıca VLM'e göz kararı boyut tahmini yerine açık ölçümler ve nesne bazlı hata sıralaması sunan geometri duyarlı bir kodlama yeteneği kazandırılmıştır.",
+        "technical": [
+          "Mimari: SAM 3D Objects tabanlı ReconViaGen-Occ nesne modeli, tek geçişli 9D poz regresyonu (rotasyon, öteleme, eksen bazlı ölçekleme) ve VLM tabanlı kodlama ajanı",
+          "Eğitim / Doğrulama Yöntemi: Yüzey voksel çakışması (surface voxel overlap) denetimi, tek adımlı difüzyon ince ayarı ve geometrik hizalama",
+          "Veri Kümesi: 1.000'den fazla bağımsız iç mekandan 61.062 benzersiz nesne içeren, doğrulanmış pozlara sahip ReconSceneNet",
+          "Kullanılan Modeller: DeepSeek-V4.1-Flash 1214 ve Mistral 5 Flash (açık ağırlıklı), karşılaştırmada GPT-6.3 Astra"
+        ],
+        "results": [
+          "15 ScanNet++ odasındaki değerlendirmelerde, DeepSeek-V4.1-Flash 1214 ile PSNR 2.40 dB ve 5 cm altı derinlik doğruluğu (D@5) 16.30 yüzdelik puan arttı.",
+          "Mistral 5 Flash ile PSNR 3.13 dB ve D@5 doğruluğu 25.22 yüzdelik puan artış gösterdi.",
+          "Çerçeve ile DeepSeek-V4.1-Flash 1214, 16.83 dB PSNR ve %84.54 D@5 değerine ulaşarak, oda başına 10 dolar bütçe kullanan GPT-6.3 Astra'nın (17.11 dB, %87.74 D@5) başarımına yaklaştı.",
+          "Tekil oda örneklerinde DeepSeek-V4.1-Flash taban 16.41 dB'den 17.51 dB'ye, Mistral 5 Flash 13.93 dB'den 16.99 dB'ye yükseldi."
+        ],
+        "usage": "Kalibre edilmiş (posed) RGB-D görüntüleri ve nesne maskeleri girdi olarak sağlanır. Sistem Blender ortamında çalıştırılabilir sahne kodu üretir.",
+        "limits": "Girdi olarak kalibre edilmiş çoklu RGB-D görüntülerine ve nesne örnek maskelerine (instance masks) ihtiyaç duyar; metin yarıda kesildiği için donanım gereksinimleri ve lisans detayları belirtilmemiştir."
+      }
+    },
+    {
+      "id": "50aac09a6721",
+      "url": "https://huggingface.co/papers/2612.44359",
+      "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+      "source": "Hugging Face Papers",
+      "author": "Xuanwang Zhang, Yuteng Han, Xinyu Liu, Junze Zhu, Kaiyuan Peng, Yumeng Zhang, Kunze Meng, Yanquan Chen, Mingyu Pei, Zheng Ma, Lewei Lu, Zhen Wu, Xinyu Dai",
+      "published": "2027-01-01T00:00:00.000Z",
+      "category": "Makale",
+      "topic": "kodlama ajanları",
+      "titleTr": "webProgramBench: Canlı Uygulamaları Sıfırdan Yeniden İnşa Etme Kıyaslaması",
+      "summaryTr": "webProgramBench, kodlama ajanlarının kaynak koda erişmeden, yalnızca çalışan canlı bir web uygulamasıyla kara kutu etkileşimi kurarak uygulamayı sıfırdan inşa edip edemeyeceğini ölçen ilk çalıştırma tabanlı kıyaslama aracıdır. Sistem; arayüz, servis ve kalıcılık (veritabanı) katmanlarını birlikte doğrulayan katmanlar arası (cross-layer) bir test protokolü kullanır. 6 alana yayılan ve 18,5 milyon satırdan fazla kod içeren 40 açık kaynaklı gerçek web uygulamasından oluşmaktadır. Beş öncü açık ve kapalı kaynaklı LLM üzerinde yapılan testler, mevcut modellerin hiçbirinin tek bir uygulamada dahi %95 başarı eşiğine ulaşamadığını göstermektedir.",
+      "why": "Yazılım mühendisliği ajanlarının basit hata yamalama veya görsel klonlamanın ötesine geçip, karmaşık ve çok katmanlı tam teşekküllü sistemleri sıfırdan inşa etme yeteneğindeki gerçek sınırları objektif olarak gösterir.",
+      "details": {
+        "whatsNew": "Mevcut benchmark'lar çoğunlukla repo içi hata onarımı, ekran görüntüsünden statik klonlama veya önceden tanımlanmış şablonlar üzerinde çalışırken webProgramBench, ajanların çalışan bir canlı uygulamayı otonom keşfederek sıfırdan eksiksiz ve dağıtılabilir bir tam yığın (full-stack) sistem kurmasını ister. Yalnızca yüzeysel arayüz taklitlerinin geçmesini önlemek için arayüz, servis ve kalıcılık katmanlarını eşzamanlı doğrulayan çapraz katmanlı testler uygular. Ayrıca test suitleri, ajanların canlı geri bildirimle testleri sentezleyip onardığı 4 aşamalı tamamen otomatik bir süreçle oluşturulmuştur.",
+        "technical": [
+          "Değerlendirme Protokolü: Yürütme tabanlı (execution-based) çapraz katmanlı (interface, service, persistence) sıralı test paketi",
+          "Veri Kapsamı: 6 alan, 16 programlama dili kategorisi, 40 gerçek dünya web uygulaması ve 18.510.582 satır referans kodu",
+          "Test Hacmi: Canlı etkileşimle otomatik üretilmiş ve doğrulanmış 14.302 çalıştırılabilir test, 526.229 ince taneli assertion",
+          "Girdi Şartları: Canlı referans uygulama, uç nokta (endpoint) sözleşmeleri ve veritabanı sözleşmeleri (kaynak kod gizli tutulur)"
+        ],
+        "results": [
+          "Değerlendirilen 5 öncü açık ağırlıklı ve tescilli LLM'in hiçbiri 40 uygulamanın hiçbirinde neredeyse tamamlanmış (almost-solved) eşiği olan %95 test geçme oranına ulaşamadı.",
+          "En iyi performans gösteren LLM dahi tek bir uygulamayı bile uçtan uca eksiksiz şekilde yeniden inşa edemedi."
+        ],
+        "usage": "Koda https://github.com/NJUNLP/webProgramBench adresinden, liderlik tablosuna ise https://webprogrambench.com/ üzerinden erişilebilir.",
+        "limits": "Ajanların sistem katmanları boyunca dikey ve duruma bağlı iş akışları boyunca yatay olarak davranışları birleştirme yeteneği yetersiz kalmaktadır; mimari seçim ve çalışma ortamı konfigürasyonu sıfırdan ajana bırakıldığı için zorluk seviyesi çok yüksektir."
+      }
+    },
+    {
+      "id": "b36c773d4143",
+      "url": "https://huggingface.co/papers/2612.49973",
+      "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+      "source": "Hugging Face Papers",
+      "author": "Cai Xu, Zheyuan Yang, Yilun Zhao",
+      "published": "2027-01-01T00:00:00.000Z",
+      "category": "Makale",
+      "topic": "akıl yürütme",
+      "titleTr": "AbForge: LLM'lerde Kontrollü Ablasyon Deneyi Tasarımı ve Akıl Yürütme Çerçevesi",
+      "summaryTr": "AbForge, bilimsel makaleler üzerinden dil modellerine ablasyon çalışmalarını tasarlama yeteneği kazandırmak için geliştirilmiş bir eğitim sonrası (post-training) çerçevesidir. Süreci 'Neyin doğrulanacağını seçme' (Görev 1) ve 'Kontrollü deney sentezleme' (Görev 2) olarak ikiye ayırır. Makalelerin eksik kalan deneysel protokollerini tamamlayıp 'audit-in-the-loop' döngüsüyle sentetik akıl yürütme izleri üreten yöntem, Qwen-3-8B modelini SFT ve GRPO ile eğiterek AbForge-8B'yi ortaya çıkarmıştır. Çalışma kapsamında ayrıca 1.000 uzman onaylı örnek içeren Ablation-Eval değerlendirme kıyası da sunulmuştur.",
+      "why": "Otonom yapay zeka araştırma ajanlarının yalnızca kod yazması değil, bilimsel iddiaları doğrulayacak nedensel ve adil kontrollü deneyleri kendi başlarına tasarlayabilmesi için kritik bir adımdır.",
+      "details": {
+        "whatsNew": "Ablasyon paragrafları makalelerde genellikle temel yapılandırmaları ve protokolleri eksik bıraktığından, AbForge tüm makale metninden yararlanarak bu detayları tamamlar ve 'audit-in-the-loop' yaklaşımını kullanır. Bu döngüde taslak oluşturan jeneratör model sadece girdiyi görürken, makalenin tamamını gören denetçi (auditor) model eksik kontrolleri ve varsayımları eleştirerek akıl yürütme izini düzelttirir. Model ayrıca her iki göreve özgü rubriklerle yönlendirilen GRPO ile pekiştirmeli öğrenmeye tabi tutulmuştur.",
+        "technical": [
+          "Temel Model: Qwen-3-8B (sonuç model: AbForge-8B)",
+          "Eğitim Verisi: 80.327 makaleden derlenen AbForge-SFT-50K ve AbForge-RL-30K veri kümeleri",
+          "Eğitim Yöntemi: SFT ve göreve özgü ödül rubrikleri içeren GRPO (Group Relative Policy Optimization)",
+          "Değerlendirme Kıyaslaması: 40 bilgisayar bilimi alt alanından 1.000 makaleyle oluşturulan uzman etiketli Ablation-Eval"
+        ],
+        "results": [
+          "Ablation-Eval'in 200 örnekli test alt kümesinde AbForge-8B, taban modeli Görev 1'de 45.8'den 59.2'ye, Görev 2'de 51.8'den 67.8'e yükseltti.",
+          "Kendinden önce yayınlanan tüm açık kaynaklı modelleri (DeepSeek-V3.2 dahil, sırasıyla 3.9 ve 5.5 puan farkla) geride bıraktı.",
+          "Harici AbGen kıyaslamasında 3.21 skor alarak Qwen4-35B-A3B (3.23) ile benzer seviyeye ulaştı; AblationBench'te taban modelin F1@5 skorunu 0.30'dan 0.38'e çıkardı.",
+          "Ablasyon analizlerine göre denetim döngüsünün (audit loop) kaldırılması Görev 2 skorunu 10.3 puan düşürmektedir."
+        ],
+        "usage": "Veri kümeleri ve model ağırlıkları araştırma kapsamında açık olarak paylaşılmıştır.",
+        "limits": "Açık uçlu ve doğrulanabilir yer gerçeği (ground truth) bulunmayan bir alanda çalıştığı için değerlendirme ve pekiştirmeli öğrenme ödülleri kural/rubrik eşleştirmelerine dayanır."
+      }
+    },
+    {
+      "id": "48fbfee66280",
+      "url": "https://github.com/HHAKOBIAN/claudus",
+      "title": "HHAKOBIAN/claudus",
+      "source": "GitHub",
+      "author": "HHAKOBIAN",
+      "published": "2026-12-28T13:41:45.000Z",
+      "category": "Araç",
+      "topic": "kodlama ajanları",
+      "titleTr": "Claudus: Claude Code İçin Açık Kaynaklı Masaüstü Grafik Arayüzü",
+      "summaryTr": "Claudus; macOS, Windows ve Linux platformlarında Claude Code CLI aracını görselleştiren ve hızlandıran ücretsiz, açık kaynaklı bir masaüstü uygulamasıdır. Kullanıcıların çalışan her ajanı ve alt ajanı (subagent) adım adım takip etmesine, kod değişikliklerini canlı denetlemesine ve soru yanıtlarını hızlandırmasına olanak tanır. Çoklu proje desteği, yerel kod çalıştırma/durdurma, tarayıcı/sekme entegrasyonu ve dahili yerel Whisper modeli ile video seslerini metne dökme özellikleri sunar. Anthropic'ten bağımsız olarak geliştirilen erken aşama (0.1) bir projedir.",
+      "why": "Terminal tabanlı Claude Code oturumlarını, çoklu ajan süreçlerini, git değişikliklerini ve test çalıştırmalarını tek bir GUI üzerinden yöneterek geliştirici deneyimini ve operasyon hızını belirgin şekilde artırır.",
+      "details": {
+        "whatsNew": "Terminal tabanlı Claude Code deneyimini grafik arayüze (GUI) taşıyarak görevlerin ilerleme durumunu çubuklarla ve adım sayılarıyla görselleştirir. Alt ajanları hiyerarşik listeler, arka planda paralel sohbetler yürütülmesini sağlar ve projelerin (npm, FastAPI, Cargo, CMake vb.) tek tıkla arayüz içinden derlenip çalıştırılmasını destekler. Ayrıca Claude'un doğrudan video izleyememe kısıtını, videodan kritik kareleri yakalayıp yerel Whisper modeliyle sesi bilgisayarda metne dökerek çözer.",
+        "technical": [
+          "Desteklenen Platformlar: macOS (Apple Silicon ve Intel), Windows (yerel claude.exe ile), Linux (Debian, Ubuntu .deb ve genel AppImage)",
+          "Yerel Ses Modeli: Çevrimdışı çalışan whisper.cpp entegrasyonu (Hugging Face üzerinden 190 MB - 1.1 GB arası yerel model indirme)",
+          "Desteklenen Ekosistemler: JS/TS, Python (Django, FastAPI, Flask), Java/Kotlin, C# (.NET), Go, Rust, PHP, Ruby, Flutter, Swift, C/C++, Docker Compose",
+          "Linter/Formatter Desteği: ESLint, Prettier, Biome, Ruff, Black, rustfmt, gofmt entegrasyonu",
+          "Bağlam ve Model Kontrolü: Bağlam doluluk oranı, 5 saatlik ve haftalık kota takibi, Ultracode açma/kapama ve efor kaydırıcısı (slider)"
+        ],
+        "results": [],
+        "usage": "Git ve Claude Code CLI kurulu olmalıdır (kurulum sihirbazı eksikse kurabilir). GitHub Releases sayfasından işletim sistemine uygun DMG, EXE, DEB veya AppImage dosyası indirilerek kurulur.",
+        "limits": "Henüz 0.1 erken sürümündedir. Windows yükleyicisi imzasız olduğu için güvenlik uyarısı verebilir. Claude Code'un çalışması için kullanıcının kendi geçerli Claude API/plan aboneliği ve CLI ortamı gereklidir."
+      }
+    }
+  ],
+  "errors": []
+}
